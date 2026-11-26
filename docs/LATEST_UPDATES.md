@@ -1,35 +1,32 @@
-# Latest Updates: Personal AI Agent Ecosystem (November 2026)
+# Latest Updates: Personal AI Agent Ecosystem (through November 2026)
 
 English | **[中文](LATEST_UPDATES.zh-CN.md)**
 
-> Tracking major changes across 11 claw ecosystem platforms, 18 external frameworks, 5 CLI coding agents, and 1 human digital twin platform — architecture innovations, protocol-driven benchmarking, release-cadence analysis, and security hardening across the local and cloud agent landscape (Nov 2026).
+> Tracking major changes across 11 claw ecosystem platforms, 18 external frameworks, 5 CLI coding agents, and 1 human digital twin platform. November 2026 platform movement and benchmark findings come first, followed by the standing per-platform reference, which is unchanged since the previous revision of this page (August 20, 2026).
 
 ---
-
 ## 2026-11
 
 _Updated on 2026-11-26_
 
+**Coverage.** Platform movement comes from the two weekly submodule tracker runs — **Nov 2 → Nov 13** ([report](reports/weekly/2026-11-13-submodule-weekly.md)) and **Nov 13 → Nov 20** ([report](reports/weekly/2026-11-20-submodule-weekly.md)) — across the 8 tracked projects. Nov 20 → 26 has not been tracked yet, and the Chinese version of this page has not been refreshed for November.
+
 **Key Findings:**
 
-- **openclaw**: Shipped **7 tags across 3 parallel release lines** in one week (Nov 13–20). `v2026.11.6` patch release: 386 PRs, 157 contributors. Themes: turn durability through Gateway restarts, subagent result deduplication, ChatGPT/GPT-6.2 alignment, security hardening (credential redaction, SecretRef preservation). `v2026.11.10-beta.1` opens next train on the same day as `.6`.
-- **nanobot**: **100 commits, no tag** — WebUI sprint week. Composer palettes, reconnect semantics, malformed-hostname rejection before DNS. Config file support added for long-run benchmarking.
-- **nanoclaw**: `v2026.11.0` beta.3 → rc.3 in six days. **Pins Codex 0.169.0** for ChatGPT OAuth (upstream removed chat wire API Feb 2026). Add-codex/OneCLI hardening, 64 KiB AGENTS.md cap.
-- **zeroclaw**: Post-`v0.9.0` security hardening — 21 commits, **6 RustSec advisory patches**, MCP SSE confinement, access control tightening, SOP fail-closed mode, Anthropic `output_config.effort` support.
-- **goclaw**: `v3.15.0-beta.247` → `.250`, 4 accounting-grade fixes (Ollama tool schema shapes, Gemini thinking tokens, Claude CLI cache tokens, cron overlap prevention).
-- **ironclaw / clawteam / maxclaw**: **Still dormant** — no commits since Sep 29, Nov 7, Jun 13 respectively.
+- **OpenClaw** — about 6,400 commits across the two windows (4,019 + 2,353) and **7 tags in the Nov 13–20 week**: `v2026.11.5-beta.3`/`beta.4`, `v2026.11.4`, `v2026.11.5`, `v2026.11.6`, a `v2026.10.33` backport on the October line, and `v2026.11.10-beta.1`. `v2026.11.6` alone carries 386 PRs and 157 contributors. Themes: turns surviving Gateway restarts, lower startup memory, credential redaction and SecretRef preservation, ChatGPT/GPT-6.2 alignment.
+- **NanoBot** — `v0.4.1` (Nov 6), then 100+ commits with no further tag: a breaking refactor that retires the global shared session, subagent performance work, a WebUI sprint, and malformed hostnames rejected before DNS resolution.
+- **ZeroClaw** — major `v0.9.0` (Nov 11, first since `v0.8.7` on Oct 27) with pairing-free OIDC login and a docs-book rewrite, then a hardening sweep: six RustSec advisory patches, MCP SSE endpoints confined to the server origin, read access required before uploads and edits, fail-closed SOP decisions.
+- **NanoClaw** — `v2026.11.0` from `beta.1` (Nov 9) to `rc.3` (Nov 19). Pins **Codex 0.169.0** so ChatGPT logins can use GPT-6.2.
+- **GoClaw** — nine betas (`v3.15.0-beta.242` → `.250`): Mattermost channel, Anthropic context-window mapping, Codex streamed tool-call ordering, provider usage accounting, cron overlap prevention.
+- **IronClaw, MaxClaw** — no commits. **ClawTeam** — documentation only (13 README commits adding a Bilibili link).
 
----
+### Benchmark research: protocol sensitivity is a model property
 
-### Major Research: Protocol Split (Nov 18–23)
+Two experiments this month changed how the test platform ranks harnesses.
 
-The week's defining finding: **a harness ranking is a (model × harness × task-shape) tensor**. Any leaderboard collapsing it to one axis measures the collapse, not the agents.
+**Two-tier comparison (Nov 18).** The same four drivers — hermes, aider, kimi_code, reasonix — ran five tasks against the local `qwen36-35b-mtp` and the cloud `glm-5.3`: 80 runs. On the local model the `refactor-multi` structural check ("this formula may appear at most once across the repo") failed for all four drivers (0/8). On glm-5.3, hermes passed it 2/2 and reasonix 1/2, while kimi_code and aider still failed both repeats. Aider moved the other way on `legacy-migrate`: 2/2 local, 0/2 cloud. The report's reading: for the drivers that kept failing, the limit was how the harness conveys the constraint to the model, not raw model capability.
 
-**Experiment 1 — Two-tier model×harness interaction (Nov 18):**
-Same 4 drivers (hermes, aider, kimi_code, reasonix), 5 tasks, 2 models: local qwen36-35b-mtp vs cloud glm-5.3. 80 runs total. Local tier 40/40 PASS. Cloud tier 33/40 — **aider inverts** (passed local, failed cloud on legacy-migrate). `refactor-multi` structural check (percentage formula appears at most once) kills all 4 drivers on the 35B (0/8), but hermes clears it on glm-5.3 (2/2). The bottleneck for kimi_code and aider isn't model capability — it's how the harness communicates quality-shape constraints.
-
-**Experiment 2 — Protocol decomposition on coder-30b (Nov 23):**
-Same model, same 5 tasks, **7 harnesses**. Dividing line: native function-calling (tools schema → `tool_calls`) vs text protocol (prose diffs → parse prose). Results:
+**Protocol decomposition (Nov 21–23).** A source-level pass over all 29 tracked repositories classified each harness by how it drives the model — **17 native function-calling, 1 pure text (aider), 5 hybrid, 4 frameworks, 2 riding a host or not inspectable** ([taxonomy report](reports/harness-function-calling-taxonomy.md)). Two grids on `qwen3-coder-30b` then tested the classification; the 7-harness one:
 
 | harness | protocol | passes (of 10) |
 |---|---|---:|
@@ -38,59 +35,48 @@ Same model, same 5 tasks, **7 harnesses**. Dividing line: native function-callin
 | nanobot | native | 6 |
 | openclaw | native | 6 |
 | goclaw | native | 3 |
-| aider | **text** | **0** |
-| kimi_code | native* | **0** |
+| aider | text | 0 |
+| kimi_code | native | 0 |
 
-**Native camp: 27/50. Text camp: 0/20.** On the 35B generalist, all 4 original drivers scored 8/10 — protocol didn't matter. **Protocol sensitivity is a model property, not a harness property.**
+Native harnesses scored 27/50, aider 0/10 and kimi_code 0/10. On the 35B generalist the four original drivers had all scored 8/10 regardless of protocol, so sensitivity to the protocol is a property of the coder model, not of the harness. The report keeps two things open: kimi_code is native by source yet has passed nothing across two grids, and the task ranking reshuffles with the model — `legacy-migrate` fell from 8/8 on the 35B to 1/14, while `refactor-multi` rose from 0/8 to 3/14.
 
-**The kimi-code paradox:** kimi-code is native by source (`kosong → openai-common` pipeline with full `tool_calls`). Yet across two grids it has never passed a single run. Native protocol is necessary but not sufficient — something in its prompt stack or local-provider gating keeps the tools from being honored.
+Sources: [Nov 18 post](/allclaws/blog/2026/11/18/the-model-harness-interaction/) · [Nov 23 post](/allclaws/blog/2026/11/23/protocol-split-function-calling/) · [taxonomy report](reports/harness-function-calling-taxonomy.md).
 
-**Task reshuffle by model:**
+### Test platform changes
 
-| task | 35B (4 drivers) | coder-30b (7 drivers) |
-|---|---:|---:|
-| gh-issue-001 | 8/8 | 10/10 |
-| triage-burndown | 8/8 | 9/14 |
-| feature-crud | 8/8 | 4/14 |
-| legacy-migrate | **8/8** | **1/14** |
-| refactor-multi | **0/8** | **3/14** |
-
-`legacy-migrate` (six-module ORM migration) collapses to a single pass on coder-30b. `refactor-multi` — the structural-constraint task *no driver solved on the 35B* — gets cracked 3 times by 3 different native harnesses, once each, never twice. A coder model trades breadth for depth.
-
-### Harness Function-Calling Taxonomy (Nov 21–22)
-
-All 29 tracked repositories classified by how they drive the model. Full source-verified after materialization (2026-11-22):
-
-| Category | Count | Harnesses |
-|---|---|---|
-| **A. Native function-calling** | 17 | hermes, codex, openhuman, eliza, agentscope, ironclaw, zeroclaw, nanobot, kimi-cli, browser-use, goclaw, kimi-code, reasonix, rocketride-server, openclaw, maxclaw, hiclaw |
-| **B. Pure text protocol** | 1 | aider (SEARCH/REPLACE + editblock/udiff) — the lone survivor of the diff era |
-| **C. Dual-track hybrid** | 5 | qwen-agent (native primary, `<tool_call>` fallback), agent-zero (text-first + LiteLLM native), zeroclaw (SOP/bash-grammar subsys), openworker, claw-ai-lab |
-| **D. Frameworks/workflow engines** | 4 | agentscope, dify, praisonai, metagpt — protocol selected by provider config |
-| **E. Rider/uninspectable** | 2 | clawteam (OpenClaw extension), copilot-cli (closed-source installer), nanoclaw (SDK-level, pending) |
-
-**Key insight:** The ecosystem overwhelmingly bets on native function-calling (17/29). Aider is the sole text-protocol outlier — and also the worst performer on coder-30b (0/10). Hybrid dual-track (qwen-agent, agent-zero) trades weak-model compatibility for inherited text-protocol failure modes.
-
-### Test Platform: Long-Running Benchmarks (Nov)
-
-- **Two-tier architecture** operational: local (qwen36-35b-mtp @ fleet router :8000) + cloud (glm-5.3 via Zhipu coding-plan).
-- **Tier-1 expansion** (Nov 25): Added nanobot, goclaw, openclaw longrun drivers. Total drivers: 7.
-- **Local tier migration** to fleet router (192.168.3.26:8000) — single endpoint proxying all fleet models. `local_model.env` updated as single source of truth.
-- **Task closure** (Nov 13): S1/S2/S4 closed. S3/S4 hard tier: feature-crud and legacy-migrate.
-- **Report pass-rate fix** — now reads runner's actual score layout.
-- **Scratch isolation** — worktrees now outside the repo by default.
+- **Two-tier long-run grid** — a cloud tier (glm-5.3) was added beside the local tier ([Nov 14 post](/allclaws/blog/2026/11/14/test-platform-first-cohort-closed/)).
+- **Local tier moved to the fleet router** (Nov 20) — `LOCAL_MODEL_BASE` in `test_framework/longrun/local_model.env` now points at `http://192.168.3.26:8000/v1`.
+- **Three more drivers** (Nov 22) — nanobot, goclaw and openclaw joined the driver set, which brought the Nov 23 grid to 7 harnesses.
+- Task verification was made self-contained and path-portable, and scratch worktrees are now created outside the repo by default.
 
 ---
-
 ## Cross-Cutting Themes
 
-### November 2026 additions (building on April–October trends):
+April-May 2026 revealed four defining trends shaping the ecosystem:
 
-16. **Release-Cadence Multi-Track** — OpenClaw runs three release lines in parallel (October backport + November stable patches + next train beta, all same day). Cadence at monorepo scale isn't speed anymore; it's lane discipline.
-17. **Protocol Sensitivity as Model Property** — The protocol split findings prove that how a harness drives a model matters more than the harness itself. Aider fails on coder-30b via text protocol while clearing every task on the 35B generalist. Protocol compatibility is a necessary, not sufficient, condition.
-18. **GPT-6.2 + Codex 0.169 Alignment** — OpenClaw refreshed ChatGPT model lists and GPT-6.2 cache tests while NanoClaw pinned Codex 0.169.0 for ChatGPT OAuth. Both converge on the same upstream OpenAI release wave from opposite directions — dependency gravity at work.
-19. **Security Hardening Wave** — ZeroClaw's RustSec sweep (6 advisories), MCP SSE confinement, SOP fail-closed access control. The ecosystem's Rust-native projects are leading on security; OpenClaw's credential redaction and SecretRef preservation match the trend.
-20. **Local Fleet Router Adoption** — Test framework longrun tier migrated from direct model connections (8080) to the fleet router (8000) as single endpoint. Enables model-level load balancing and unified discovery via `GET /v1/models`.
+1. **The MCP Debate Intensified** — Model Context Protocol gained enterprise adoption (IronClaw, GoClaw, ZeroClaw) but faced resistance from local-first agents (NanoClaw) over 20-30% token overhead
+2. **"Self-Improving" Claims Under Scrutiny** — Hermes-Agent source code analysis revealed procedural memory ≠ autonomous learning; distinction now widely recognized
+3. **Enterprise vs 1PC Fork** — Clear divergence between enterprise-automation (governance, cloud, MCP) and personal-force-multiplier (speed, local, CLI) paradigms
+4. **External Framework Recognition** — SmolAgents, LangGraph, CrewAI, AutoGen, Swarms, OpenAgents, OpenFang, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride added for ecosystem comparison
+5. **Agent Harnesses Category Added** — UltraWorkers toolchain (claw-code, oh-my-codex, clawhip, oh-my-openagent) recognized as distinct infrastructure layer
+6. **CLI Coding Agents Added** — aider (~68K stars, git-aware AI pair programming), copilot-cli (GitHub Copilot terminal agent), reasonix (DeepSeek-native coding agent, ~11.3K stars) added as new category
+7. **Human Digital Twin Added** — openhuman (Rust, 人类数字孪生) added as academic/research platform
+8. **MoonshotAI Platforms Added** — kimi-cli (Python, CLI coding agent, ~8.8K stars, ACP support) and kimi-code (TypeScript, next-gen agent framework, ~1.4K stars, MCP + plugin architecture) added
+9. **AgentScope Added** — AgentScope (Python, Alibaba DAMO Academy, ~25.8K stars) added as 9th external framework; distributed multi-agent collaboration with message hub and pipeline workflows
+10. **Eliza Added** — Eliza (TypeScript, eliza-os, MIT) added as 10th external framework; multi-platform AI agent framework with plugin architecture
+11. **Agent Zero Added** — Agent Zero (Python, frdel, MIT) added as 11th external framework; autonomous AI agent framework with tool-use capabilities
+12. **PraisonAI Added** — PraisonAI (Python, MervinPraison, MIT) added as 12th external framework; multi-agent LLM framework with low-code workflow builder
+13. **Rocketride Added** — Rocketride (TypeScript, nearai, MIT) added as 13th external framework; near.ai agent server for autonomous task execution
+14. **browser-use Added (August 2026)** — browser-use (Python, MIT, ~110K stars) added as 18th external framework and platform #35; first computer-use (browser) representative per governance Q4-7 ruling. Chromium CDP agent loop, typed action schemas, ships as MCP server
+15. **Harness Ecosystems Expanded (August 2026)** — DeepSeek Harness (dsh, first-party frontier-vendor harness on Cordis plugin-tree composition) and Pi (Earendil Works, self-extensible harness) added as harness ecosystems #6-7; Pi Tier 2, dsh Tier 3 until 1.0
+
+**November 2026 additions:**
+
+16. **Release cadence went multi-track** — OpenClaw backported to its October line, patched November stable and opened the next train's beta in the same week ([Nov 20 post](/allclaws/blog/2026/11/20/weekly-highlights-release-train-week/)).
+17. **Protocol sensitivity is a model property** — a harness ranking only holds for the (model × harness × task) cell it was measured in; see the benchmark research above.
+18. **One upstream release wave, many ripples** — OpenClaw refreshed ChatGPT model lists and GPT-6.2 cache tests while NanoClaw pinned Codex 0.169.0 for ChatGPT logins.
+19. **Confinement work** — ZeroClaw confined MCP SSE endpoints to the server origin and made SOP decisions fail closed; OpenClaw redacted inline credentials and preserved SecretRef-backed keys.
+20. **Local test tier behind a fleet router** — the long-run benchmark's local tier now reaches its models through one router endpoint instead of per-model ports.
 
 ---
 
@@ -105,14 +91,14 @@ Completed research beyond platform tracking — full roadmap status in [ROADMAP.
 - [x] China AI agent ecosystem deep-dive (14 projects, 350K+ combined stars) — [reports/china-agent-ecosystem-2026.md](reports/china-agent-ecosystem-2026.md)
 - [x] Harness engineering comparison — [reports/harness-engineering-comparison.md](reports/harness-engineering-comparison.md)
 - [x] Protocol wars analysis (Q4-5) — MCP/ACP/A2A layering, not war — [reports/protocol-wars-2026.md](reports/protocol-wars-2026.md)
-- [x] Platform governance & quality thresholds (Q4-6) — three-tier tracking model, Tier-1 cap of 35 — [governance.md](docs/governance.md)
-- [x] Category coverage gap-closure (Q4-7) — 6 candidates evaluated, browser-use admitted as #35 (first computer-use representative) — [docs/governance.md](docs/governance.md)
-- [x] Long-running agent benchmarks (Q4-4) — ✅ completed Oct 8; tier-1 expanded Nov 25 with nanobot/goclaw/openclaw drivers — [reports/long-running-benchmarks-2026.md](docs/reports/long-running-benchmarks-2026.md)
-- [x] **Harness function-calling taxonomy** — 29/29 repos classified by protocol (17 native, 1 text, 5 hybrid, 4 framework, 2 rider) — [docs/reports/harness-function-calling-taxonomy.md](docs/reports/harness-function-calling-taxonomy.md)
-- [x] **Two-tier model×harness interaction benchmark** — local 35B vs cloud glm-5.3, 80 runs, protocol sensitivity proven as model property — [blog/2026/11/18/the-model-harness-interaction.md](blog/2026/11/18/the-model-harness-interaction.md) + [blog/2026/11/23/protocol-split-function-calling.md](blog/2026/11/23/protocol-split-function-calling.md)
-- [x] **Weekly release-cadence tracking** — automated submodule tracking + manual analysis (8 projects, weekly reports since Nov 13) — [docs/reports/weekly/](docs/reports/weekly/)
+- [x] Platform governance & quality thresholds (Q4-6) — three-tier tracking model, Tier-1 cap of 35 — [governance.md](governance.md)
+- [x] Category coverage gap-closure (Q4-7) — 6 candidates evaluated, browser-use admitted as #35 (first computer-use representative)
+- [x] Long-running agent benchmarks (Q4-4) — ✅ completed Oct 8: 30 runs, 6 platforms × 4 scenarios, fatigue protocol operational, ~$0.40 spend, weekly CI merged — [long-running-benchmarks-2026.md](reports/long-running-benchmarks-2026.md)
 
----
+**Additional November research (not on the H2 roadmap):**
+
+- [x] **Harness function-calling taxonomy** — all 29 tracked repositories classified by drive protocol (17 native, 1 text, 5 hybrid, 4 framework, 2 host-ridden or not inspectable) — [harness-function-calling-taxonomy.md](reports/harness-function-calling-taxonomy.md)
+- [x] **Two-tier and protocol-split benchmark grids** — local 35B against cloud glm-5.3, then 7 harnesses on coder-30b; figures in the tables below, sources in the November section
 
 ## Test & Benchmark Results
 
@@ -120,7 +106,7 @@ Completed research beyond platform tracking — full roadmap status in [ROADMAP.
 
 | Platform | Language | Files | Result |
 |----------|----------|-------|--------|
-| Openclaw | TypeScript | 5,941 .ts | 13/13 pass |
+| Openclaw | TypeScript | 5941 .ts | 13/13 pass |
 | ClawTeam | Python | 75 .py | 12/13 pass |
 | GoClaw | Go | 524 .go | 11/14 pass |
 | IronClaw | Rust | 287 .rs | 14/14 pass |
@@ -132,35 +118,708 @@ Completed research beyond platform tracking — full roadmap status in [ROADMAP.
 | Hermes-Agent | Python | ~60 .py | 11/13 pass |
 | Claw-AI-Lab | Python | ~50 .py | 11/13 pass |
 
-**Runtime benchmarks (v3.0 Python engine): 140 metrics across 26 platforms** — cold start, memory, latency, binary size, N=5 sampling with statistics. Latest numbers live in CI artifacts (`benchmark-suite.yml`, daily); methodology in [test_framework/docs/runtime_benchmark_methodology.md](test_framework/docs/runtime_benchmark_methodology.md).
-
-**Long-running two-tier benchmarks (Nov 2026):**
-
-| Tier | Model | Drivers | Runs | Key Finding |
-|---|---|---|---|---|
-| Local | qwen36-35b-mtp (57.9 tok/s, MTP spec decode) | 4→7 (hermes, aider, kimi_code, reasonix, nanobot, goclaw, openclaw) | 40→70 | All 4 original drivers 8/10 on local; protocol independence on generalist |
-| Cloud | glm-5.3 (Zhipu coding-plan) | 4 (hermes, aider, kimi_code, reasonix) | 40 | Aider inverts (pass→fail on legacy-migrate); hermes clears structural check on cloud only |
-| Local × coder-30b | qwen3-coder-30b (router :8000) | 7 | 70 | Protocol split total: native 27/50 vs text 0/20. kimi-code paradox (native by source, 0/10 in practice) |
+**Runtime benchmarks (v3.0 Python engine): 140 metrics across 26 platforms** — cold start, memory, latency, binary size, N=5 sampling with statistics. Latest numbers live in CI artifacts (`benchmark-suite.yml`, daily); methodology in [test_framework/docs/runtime_benchmark_methodology.md](../test_framework/docs/runtime_benchmark_methodology.md).
 
 **Static repository metrics (April 12, 2026): 182 metrics across 13 platforms**
 
 | Platform | Repo Size (KB) | Source Files | Source LOC | Dependencies | Test Files |
-|----------|----------------|-------------|-----------|--------------|------------|
+|----------|----------------|-------------|-----------|--------------|-----------|
 | Openclaw | 193,592 | 5,760 .ts | 146,967 | 73 npm | 2,227 |
+| ClawTeam | 19,728 | 75 .py | 13,407 | 16 pip | 26 |
+| GoClaw | 21,848 | 501 .go | 92,815 | 149 go | 38 |
+| IronClaw | 23,216 | 362 .rs | 191,946 | 51 cargo | 48 |
+| Maxclaw | 18,880 | 118 .go | 30,499 | 33 go | 45 |
+| NanoClaw | 19,768 | 51 .ts | 10,606 | 14 npm | 17 |
+| Nanobot | 66,200 | 88 .py | 18,960 | 49 pip | 26 |
+| Zeroclaw | 24,640 | 259 .rs | 161,169 | 45 cargo | 18 |
+| HiClaw | ~25,000 | ~400 .go | ~35,000 | ~40 go | ~30 |
+| Hermes-Agent | ~8,000 | ~60 .py | ~8,000 | ~15 pip | ~12 |
+| Claw-AI-Lab | ~10,000 | ~50 .py | ~7,000 | ~25 pip | ~8 |
+
+
+**Long-run benchmark grids (November 2026):**
+
+| Grid | Model | Harnesses | Runs | Result |
+|---|---|---|---|---|
+| Local tier (Nov 18 post) | `qwen36-35b-mtp` | hermes, aider, kimi_code, reasonix | 40 | 32/40 — each driver 8/10; `refactor-multi` 0/8 |
+| Cloud tier (Nov 18 post) | `glm-5.3` (Zhipu coding-plan) | hermes, aider, kimi_code, reasonix | 40 | 33/40 — hermes 10/10, reasonix 9/10, kimi_code 8/10, aider 6/10 |
+| coder-30b, 4 harnesses (Nov 21) | `qwen3-coder-30b` | hermes, reasonix, kimi_code, aider | 40 | 13/40 — hermes 7/10, reasonix 6/10, kimi_code 0/10, aider 0/10 |
+| coder-30b, 7 harnesses (Nov 23 post) | `qwen3-coder-30b` | the four above plus nanobot, openclaw, goclaw | 70 | 27/70 — reasonix, hermes, nanobot, openclaw 6/10 each; goclaw 3/10; aider and kimi_code 0/10 |
+
+_Source note: the Nov 18 post's headline gives the local tier as 40/40, but its per-driver table sums to 32/40 once `refactor-multi` (0/8) is included; the table figures are shown here._
+---
+
+## Agent Harnesses & Toolchains
+
+> **New Category:** Agent harnesses sit below agent platforms, providing execution runtime, coordination, and observability.
+
+### UltraWorkers Toolchain
+
+**Philosophy:** *"Humans set direction; claws perform the labor."*
+
+#### claw-code (Rust)
+- **Repository:** [ultraworkers/claw-code](https://github.com/ultraworkers/claw-code)
+- **Status:** Active (~100K stars claimed)
+- **Overview:** Clean-room rewrite of Claude Code agent harness architecture
+- **Key Stats:** 48,599 LOC Rust, 9 crates, 40 tool specs (April 2026)
+- **9-Lane Parity:** Bash validation, file-tool, TaskRegistry, team/cron, MCP lifecycle, LSP client, permission enforcement
+
+#### oh-my-codex (Node.js)
+- **Repository:** [Yeachan-Heo/oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex)
+- **Role:** Workflow layer for OpenAI Codex CLI
+- **Canonical Workflows:** `$deep-interview`, `$ralplan`, `$team`, `$ralph`
+
+#### clawhip (Rust)
+- **Repository:** [Yeachan-Heo/clawhip](https://github.com/Yeachan-Heo/clawhip)
+- **Role:** Event and notification router (v0.3.0)
+- **Key Features:** Typed event model, multi-delivery router, source extraction
+
+#### oh-my-openagent (Node.js)
+- **Repository:** [code-yeongyu/oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent)
+- **Role:** Multi-agent coordination (Architect → Executor → Reviewer convergence)
+
+**Full Analysis:** [architecture/agent_harnesses.md](../architecture/agent_harnesses.md)
 
 ---
 
-## Weekly Blog Posts
+## OpenClaw
 
-- **[The Protocol Split: One Model, Seven Harnesses, One Dividing Line](blog/2026/11/23/protocol-split-function-calling/) (Nov 23)** — Native vs text protocol benchmark on coder-30b; protocol sensitivity proven as model property; kimi-code paradox.
-- **[The Model×Harness Interaction Nobody Saw Coming](blog/2026/11/18/the-model-harness-interaction/) (Nov 18)** — Two-tier local-vs-cloud comparison; hermes clears structural check on glm-5.3 only; aider inverts.
-- **[Weekly Highlights: The Release-Train Week](blog/2026/11/20/weekly-highlights-release-train-week/) (Nov 20)** — OpenClaw 7 tags in 3 parallel lines; NanoClaw beta→RC; ZeroClaw security sweep; NanoBot WebUI sprint.
-- **[The Model×Harness Interaction (中文版)](blog/2026/11/18/the-model-harness-interaction/) (Nov 18)** — Chinese translation.
-- **[Weekly Highlights: The Release-Train Week (中文版)](blog/2026/11/20/weekly-highlights-release-train-week-zh/) (Nov 20)** — Plain Chinese rewrite.
+**TypeScript | ~340K stars | v2026.4.x — May 2026**
+
+**Status:** Foundation governance transition continues following creator's OpenAI joining
+
+### Architecture Evolution
+- Channel plugin ecosystem expansion (WhatsApp, Discord, Teams, Matrix)
+- MCP integration via adapter pattern (not native)
+- Native app platform growth (iOS/Android/macOS)
+
+### New Features (April-May Highlights)
+- Additional LLM provider integrations
+- Enhanced streaming reliability
+- Skill marketplace growth
+- Webhook security improvements
+
+### Security
+- Continued CVE remediation from March disclosures
+- Container execution options enhanced
 
 ---
 
-*Last updated: November 26, 2026*
+## ZeroClaw
+
+**Rust | ~29K stars | v0.7.5 — May 2026**
+
+### Status: Performance Leader
+- **<5MB RAM, <10ms cold start** benchmark maintained
+- Most efficient runtime in ecosystem
+
+### New Features
+- MCP adapter integration (stdio/SSE)
+- Enhanced session state management
+- Multi-room channel improvements
+
+---
+
+## IronClaw
+
+**Rust | Rapid growth | v1.0.0 — August 2026**
+
+**Status:** Shipped 1.0 — v1.0.0 tagged 2026-07-27, hardening through August (300+ commits/month, API-verified). Tracking branch fixed: `staging` → `main` (upstream default switched; staging frozen since May)
+
+### Architecture Evolution
+- Typed e2e provider journeys (composed from typed facts)
+- Notification automation with persisted auth gates
+- Extension output ownership enforcement
+
+### Historical (pre-1.0)
+- Multi-tenant auth maturity, layered memory system, WASM extension ecosystem
+- MCP adapter integration (non-native approach), risk-based command approval
+
+### Security
+- Continued cargo-d enforcement
+- Supply chain auditing
+
+---
+
+## GoClaw
+
+**Go | ~1.3K stars | lite-v3.9.1 — May 2026**
+
+### Architecture Evolution
+- Agent Teams coordination maturity
+- Lane-based scheduler refinement
+- MCP integration (stdio/SSE/streamable-http)
+
+### New Features
+- Knowledge graph enhancements
+- OpenTelemetry export expansion
+- Additional channels and providers
+
+### Enterprise Pattern
+- Multi-tenant PostgreSQL architecture
+- Cloud deployment optimizations
+
+---
+
+## NanoClaw
+
+**TypeScript | Active dev | Docker Partnership — March-May 2026**
+
+### Status: MCP Skeptic
+- Explicitly avoiding MCP overhead
+- Container-first security model
+- ~4,000 LOC core philosophy
+
+### Position
+- **MCP resistance**: Token cost concerns for local deployment
+- Direct tool execution preferred
+- Docker sandbox alliance continued
+
+---
+
+## Nanobot
+
+**Python | ~37K stars | v0.2.0 — May 2026**
+
+### Architecture Evolution
+- Agent runtime decomposition maturity
+- litellm removal completed
+- HookContext standardization
+
+### New Features
+- Channel expansion (12+)
+- LLM provider growth
+- Token-based memory refinement
+
+### Security
+- Supply chain security focus
+- Email injection protection
+
+---
+
+## ClawTeam-OpenClaw
+
+**Python | ~884 stars | v0.2.x+ — May 2026**
+
+### Multi-Agent Coordination
+- Leader-worker orchestration pattern
+- Per-agent session isolation
+- ZeroMQ P2P transport optionality
+
+### New Features
+- Web dashboard improvements
+- Team template expansion
+- Plan approval workflows
+
+---
+
+## Maxclaw
+
+**Go + TypeScript | ~189 stars | v0.1.x+ — May 2026**
+
+### Personal-Force-Multiplier Pattern
+- Local-first deployment
+- Monorepo-aware context
+- Desktop UI + Web UI
+
+### New Features
+- Sub-session spawning
+- Browser automation
+- Systemd deployment
+
+---
+
+## HiClaw
+
+**Go + Shell | Active dev | v1.1.1 — April 2026**
+
+**Status:** Enterprise multi-agent runtime
+
+### Architecture: Manager-Workers Pattern
+- Kubernetes-style declarative resources
+- Multi-agent orchestration
+- Shell-based extensibility
+
+### Key Features
+- Declarative resource definitions
+- Agent lifecycle management
+- Enterprise deployment focus
+
+---
+
+## Hermes-Agent
+
+**Python | Research-backed | v2026.5.16 — May 2026**
+
+**Status:** Claims Verification Complete
+
+### What Exists
+- ✅ Skill curation system
+- ✅ Cross-session memory (FTS5 + LLM)
+- ✅ MCP integration
+- ✅ Skills Hub
+
+### What's Missing
+- ❌ Autonomous skill improvement
+- ❌ RL-based learning
+- ❌ Performance tracking
+
+### Verdict
+**Procedural memory ≠ autonomous learning** — "self-improving" claims overstated
+
+---
+
+## Claw-AI-Lab
+
+**Python | Academic | Active dev**
+
+**Status:** Educational research platform
+
+### Focus
+- AI agent education
+- Research experimentation
+- Academic collaboration
+
+---
+
+## CLI Coding Agents
+
+> **New Category:** AI-powered terminal-based coding assistants that pair-program with developers directly in the CLI.
+
+### aider
+
+**Python | ~68K stars | v0.86.3.dev — May 2026**
+
+**Status:** Active — Most popular AI pair programming tool
+
+### Overview
+aider is an AI pair programming tool that works in your terminal, enabling developers to pair-program with LLMs to edit code in local git repositories. It supports Claude, GPT-4, and other models.
+
+### Key Features
+- **Git-aware** — Automatically creates commits with sensible messages
+- **Multi-model** — Supports Claude, GPT-4, DeepSeek, and 20+ LLMs via API or local models
+- **Code-gen paradigm** — AI edits code directly in your repo
+- **Whole-repo context** — Can understand entire codebase
+- **Map/Architecture modes** — Cost-effective strategies for large codebases
+
+### Architecture
+- **Language:** Python
+- **Entry Point:** `aider` CLI
+- **Architecture Pattern:** REPL pair-programming with git integration
+- **MCP Status:** None
+- **Deployment:** Local (pip install)
+- **LLM Support:** 20+ providers (Claude, GPT-4, DeepSeek, local via ollama)
+
+---
+
+### copilot-cli
+
+**TypeScript | GitHub-native | v1.0.49 — May 2026**
+
+**Status:** Active — GitHub's official CLI agent
+
+### Overview
+copilot-cli is GitHub's Copilot-powered terminal agent that brings AI assistance directly to the command line. Built with ACP (Agent Communication Protocol) for structured interactions.
+
+### Key Features
+- **GitHub-native** — Deep integration with GitHub workflows
+- **ACP protocol** — Agent Communication Protocol for structured terminal interactions
+- **Terminal integration** — Works natively in shell environments
+- **GitHub ecosystem** — Leverages GitHub Copilot infrastructure
+
+### Architecture
+- **Language:** TypeScript
+- **Entry Point:** CLI
+- **Architecture Pattern:** Terminal agent with ACP protocol
+- **MCP Status:** GitHub-native (ACP protocol)
+- **Deployment:** npm install
+
+---
+
+### reasonix
+
+**TypeScript | ~11.3K stars | May 2026**
+
+**Status:** Active — DeepSeek-native coding agent
+
+### Overview
+reasonix (DeepSeek-Reasonix) is a DeepSeek-native AI coding agent for the terminal. Engineered around prefix-cache stability for low token costs across long sessions, it achieves ~99.82% cache hit rates. Built with Ink (React for CLI) for its TUI.
+
+### Key Features
+- **DeepSeek R1/v4 optimized** — Purpose-built for DeepSeek's reasoning models
+- **Prefix-cache invariant** — Engineered for maximum prefix-cache stability
+- **SEARCH/REPLACE edits** — Focused edit strategy for precision code changes
+- **99.82% cache hit rates** — Low token costs across long coding sessions
+- **TUI with Ink** — React-based terminal UI
+- **Monorepo (npm)** — TypeScript architecture, Node ≥ 22
+
+### Architecture
+- **Language:** TypeScript (Node ≥ 22)
+- **Entry Point:** `reasonix` CLI (npm package: `reasonix`)
+- **Architecture Pattern:** CLI-first terminal coding agent
+- **MCP Status:** None
+- **Deployment:** npm install (`npm install -g reasonix`)
+- **LLM Support:** DeepSeek (R1, v4)
+- **License:** MIT
+
+---
+
+## openhuman
+
+**Rust | Academic/Research | v0.53.49-staging — May 2026**
+
+**Status:** Active — Research platform
+
+### Overview
+openhuman is a Rust-based Human Digital Twin platform (人类数字孪生) designed for creating digital representations of humans for research and simulation purposes.
+
+### Key Features
+- **Human Digital Twin** — Digital representation paradigm
+- **Rust-native** — High performance and memory safety
+- **Academic/research focus** — Scientific simulation and modeling
+- **Staging branch active** — Active development on staging
+
+### Architecture
+- **Language:** Rust
+- **Entry Point:** Application binary
+- **Architecture Pattern:** Digital twin simulation platform
+- **MCP Status:** N/A
+- **Deployment:** Local
+
+---
+
+## Kimi CLI
+
+**Python | ~8.8K stars | Apache-2.0 — May 2026**
+
+**Status:** Active — MoonshotAI's CLI coding agent
+
+### Overview
+kimi-cli is MoonshotAI's CLI-based coding agent. Python-based with ACP (Agent Communication Protocol) support and a terminal TUI interface for interactive coding sessions.
+
+### Key Features
+- **Python-based** — Pure Python implementation for extensibility
+- **ACP support** — Agent Communication Protocol for structured interactions
+- **Terminal TUI** — Interactive terminal user interface
+- **MoonshotAI integration** — Optimized for Moonshot AI models
+
+### Architecture
+- **Language:** Python
+- **Entry Point:** CLI
+- **Architecture Pattern:** Terminal coding agent with TUI
+- **MCP Status:** ACP support
+- **Deployment:** pip install
+- **LLM Support:** MoonshotAI (Kimi)
+- **License:** Apache-2.0
+
+---
+
+## Codex CLI
+
+**Rust | ~86.9K stars | Apache-2.0 — May 2026**
+
+**Status:** Active — OpenAI's official CLI coding agent
+
+### Overview
+
+codex is OpenAI's lightweight coding agent that runs in your terminal. Built in Rust for performance, it provides sandboxed execution for safe code operations. The highest-star CLI coding agent tracked by AllClaws.
+
+### Key Features
+- **Rust-native** — High-performance implementation in Rust
+- **Sandboxed execution** — Safe code operations with isolation
+- **Lightweight** — Minimal footprint terminal agent
+- **OpenAI integration** — Optimized for OpenAI models (GPT-4, o-series)
+
+### Architecture
+- **Language:** Rust
+- **Entry Point:** CLI
+- **Architecture Pattern:** Terminal coding agent with sandboxed execution
+- **MCP Status:** None
+- **Deployment:** Binary install
+- **LLM Support:** OpenAI (GPT-4, o-series)
+- **License:** Apache-2.0
+
+---
+
+## Kimi Code
+
+**TypeScript | ~1.4K stars | MIT — May 2026**
+
+**Status:** Active — MoonshotAI's next-gen agent framework
+
+### Overview
+kimi-code is MoonshotAI's next-generation agent framework. A TypeScript monorepo with plugin architecture and MCP (Model Context Protocol) support for building extensible AI agent systems.
+
+### Key Features
+- **Plugin architecture** — Extensible plugin system for custom capabilities
+- **MCP support** — Model Context Protocol for tool/context integration
+- **TypeScript monorepo** — Modern, type-safe implementation
+- **Next-gen framework** — Designed for building multi-purpose AI agents
+
+### Architecture
+- **Language:** TypeScript
+- **Entry Point:** Application
+- **Architecture Pattern:** Plugin-based agent framework
+- **MCP Status:** Native
+- **Deployment:** npm install
+- **LLM Support:** MoonshotAI (Kimi)
+- **License:** MIT
+
+---
+
+## External Frameworks (New Tracking)
+
+### SmolAgents (Hugging Face)
+**Python | ~26.7K stars | ~1K LOC core**
+
+- Code-gen paradigm (agents write Python)
+- Minimal viable framework reference
+- Comparison: Nanobot tool-calling vs SmolAgents code-gen
+
+### LangGraph
+**Python/TS | Enterprise adoption**
+
+- Graph-based orchestration
+- Stateful workflows
+- Enterprise pattern comparison
+
+### CrewAI
+**Python | Role-playing focus**
+
+- Autonomous agents with roles
+- Multi-agent coordination
+- Enterprise use cases
+
+### AutoGen
+**Python | Microsoft origin**
+
+- Conversational agent framework
+- Multi-agent dialogue patterns
+- Enterprise integration
+
+### Swarms
+**Python | ~5K stars | Enterprise focus**
+
+- Enterprise orchestration
+- Cloud deployment patterns
+- Governance framework alignment
+
+### OpenAgents
+**TypeScript | Distributed networks**
+
+- Distributed agent architecture
+- Cloud-native design
+- Network-based coordination
+
+### OpenFang
+**Rust | ~17.6K stars | v0.6.9 — May 2026**
+
+**Status:** Active — Agent OS
+
+### Overview
+OpenFang is a Rust-based Agent OS deployed as a single binary (~32MB, 137K LOC across 14 crates). It uses a "Hands" architecture — autonomous capability packages for specific tasks — and supports 27 LLM providers with 123+ models. OpenClaw-compatible (SKILL.md, ClawHub).
+
+### Key Features
+- **7 pre-built Hands** — Lead, Clip, Researcher, Collector, Predictor, Twitter, Browser
+- **Single binary** — Cross-platform deployment (macOS, Linux, Windows)
+- **27 LLM providers, 123+ models** — Broadest provider coverage
+- **Web dashboard** — Built-in management UI
+- **WhatsApp gateway** — Native messaging integration
+- **OpenClaw-compatible** — SKILL.md format, ClawHub, `migrate --from openclaw`
+- **Guardrails** — Purchase approval gates for sensitive actions
+
+### Architecture
+- **Language:** Rust
+- **Entry Point:** Single binary
+- **Architecture Pattern:** Agent OS with Hands (autonomous capability packages)
+- **MCP Status:** Adapter (topic tagged)
+- **Deployment:** Cross-platform single binary (~32MB)
+- **LLM Support:** 27 providers, 123+ models
+- **Database:** SQLite
+
+---
+
+## AgentScope
+
+**Python | ~25.8K stars | Apache-2.0 — May 2026**
+
+**Status:** Active — Alibaba DAMO Academy's multi-agent framework
+
+### Overview
+AgentScope is a distributed multi-agent framework developed by Alibaba DAMO Academy. It provides a message hub architecture for agent communication and pipeline-based workflows for composing multi-agent collaboration patterns. Designed for both research and production use.
+
+### Key Features
+- **Distributed multi-agent collaboration** — Agents communicate via a centralized message hub
+- **Message hub architecture** — Decoupled agent communication through message passing
+- **Pipeline workflows** — Composable pipeline patterns for structuring multi-agent interactions
+- **Python-native** — Pure Python implementation for research extensibility
+- **Production-ready** — Supports distributed deployment scenarios
+
+### Architecture
+- **Language:** Python
+- **Entry Point:** Python API
+- **Architecture Pattern:** Distributed multi-agent with message hub + pipeline workflows
+- **MCP Status:** N/A
+- **Deployment:** pip install
+- **LLM Support:** Multiple providers
+- **License:** Apache-2.0
+
+---
+
+## Eliza
+
+**TypeScript | MIT — May 2026**
+
+**Status:** Active — Multi-platform AI agent framework
+
+### Overview
+Eliza is a TypeScript-based multi-platform AI agent framework developed by eliza-os. It provides a plugin architecture for building AI agents that can operate across multiple platforms and communication channels.
+
+### Key Features
+- **Multi-platform support** — Agents can operate across Discord, Telegram, Twitter, and more
+- **Plugin architecture** — Extensible plugin system for custom capabilities
+- **TypeScript-native** — Modern, type-safe implementation
+- **MIT licensed** — Open-source with permissive licensing
+
+### Architecture
+- **Language:** TypeScript
+- **Entry Point:** Application
+- **Architecture Pattern:** Plugin-based multi-platform agent framework
+- **MCP Status:** N/A
+- **Deployment:** npm install
+- **License:** MIT
+
+---
+
+## Agent Zero
+
+**Python | MIT — May 2026**
+
+**Status:** Active — Autonomous AI agent framework
+
+### Overview
+Agent Zero is a Python-based autonomous AI agent framework developed by frdel. It provides tool-use capabilities for building agents that can autonomously perform tasks using various tools and APIs.
+
+### Key Features
+- **Autonomous operation** — Agents can work independently toward goals
+- **Tool-use capabilities** — Built-in support for using tools and APIs
+- **Python-native** — Pure Python implementation for extensibility
+- **MIT licensed** — Open-source with permissive licensing
+
+### Architecture
+- **Language:** Python
+- **Entry Point:** Python API
+- **Architecture Pattern:** Autonomous agent with tool-use
+- **MCP Status:** N/A
+- **Deployment:** pip install
+- **License:** MIT
+
+---
+
+## PraisonAI
+
+**Python | MIT — May 2026**
+
+**Status:** Active — Multi-agent LLM framework
+
+### Overview
+PraisonAI is a Python-based multi-agent LLM framework developed by MervinPraison. It features a low-code workflow builder for creating multi-agent systems with minimal configuration.
+
+### Key Features
+- **Low-code workflow builder** — Create multi-agent workflows with minimal coding
+- **Multi-agent orchestration** — Coordinate multiple agents for complex tasks
+- **Python-native** — Pure Python implementation
+- **MIT licensed** — Open-source with permissive licensing
+
+### Architecture
+- **Language:** Python
+- **Entry Point:** Python API / CLI
+- **Architecture Pattern:** Multi-agent LLM framework with low-code workflows
+- **MCP Status:** N/A
+- **Deployment:** pip install
+- **License:** MIT
+
+---
+
+## Rocketride
+
+**TypeScript | MIT — May 2026**
+
+**Status:** Active — near.ai agent server
+
+### Overview
+Rocketride is a TypeScript-based agent server developed by nearai for the near.ai platform. It provides a server-side runtime for autonomous task execution by AI agents.
+
+### Key Features
+- **Server-side runtime** — Runs agents in a server environment
+- **Autonomous task execution** — Agents can perform tasks autonomously
+- **TypeScript-native** — Modern, type-safe implementation
+- **near.ai integration** — Built for the near.ai ecosystem
+
+### Architecture
+- **Language:** TypeScript
+- **Entry Point:** Server application
+- **Architecture Pattern:** Agent server for autonomous task execution
+- **MCP Status:** N/A
+- **Deployment:** npm install
+- **License:** MIT
+
+---
+
+## Fork Analysis: Personal vs Enterprise
+
+| Aspect | Personal-Force-Multiplier | Enterprise-Automation |
+|--------|-------------------------|----------------------|
+| **Primary Concern** | Speed, cost | Governance, compliance |
+| **Deployment** | Local, single-user | Cloud, multi-tenant |
+| **Tool Access** | CLI, direct execution | MCP, protocols |
+| **Examples** | OpenClaw, Nanobot, SmolAgents, Maxclaw, IronClaw, ZeroClaw, NanoClaw | LangGraph, Swarms, HiClaw, GoClaw, CrewAI, AutoGen, AgentScope |
+
+---
+
+## Comparative Snapshot
+
+| Project | Stars | Language | MCP Status | Pattern |
+|---------|-------|----------|-----------|---------|
+| OpenClaw | ~340K | TypeScript | Adapter | Personal |
+| ZeroClaw | ~29K | Rust | Adapter | Personal |
+| IronClaw | Growing | Rust | Adapter | Personal/Enterprise |
+| GoClaw | ~1.3K | Go | Adapter | Enterprise |
+| Nanobot | ~37K | Python | None | Personal |
+| NanoClaw | N/A | TypeScript | Resistant | Personal |
+| ClawTeam | ~884 | Python | None | Personal |
+| Maxclaw | ~189 | Go+TS | None | Personal |
+| HiClaw | N/A | Go+Shell | Adapter | Enterprise |
+| Hermes-Agent | N/A | Python | Native | Personal |
+| Claw-AI-Lab | N/A | Python | N/A | Academic |
+| SmolAgents | ~26.7K | Python | N/A | Personal |
+| LangGraph | N/A | Py/TS | N/A | Enterprise |
+| CrewAI | N/A | Python | N/A | Enterprise |
+| AutoGen | N/A | Python | N/A | Enterprise |
+| Swarms | ~5K | Python | N/A | Enterprise |
+| OpenAgents | N/A | TypeScript | N/A | Enterprise |
+| OpenFang | ~17.6K | Rust | Adapter | Personal |
+| aider | ~68K | Python | None | Personal |
+| copilot-cli | N/A | TypeScript | ACP | Personal |
+| reasonix | ~11.3K | TypeScript | None | Personal |
+| openhuman | N/A | Rust | N/A | Academic |
+| Kimi CLI | ~8.8K | Python | ACP | Personal |
+| Kimi Code | ~1.4K | TypeScript | Native | Personal/Enterprise |
+| Codex CLI | ~86.9K | Rust | None | Personal |
+| AgentScope | ~25.8K | Python | N/A | Enterprise |
+| Eliza | N/A | TypeScript | N/A | Personal/Enterprise |
+| Agent Zero | N/A | Python | N/A | Personal |
+| PraisonAI | N/A | Python | N/A | Personal/Enterprise |
+| Rocketride | N/A | TypeScript | N/A | Enterprise |
+| OpenWorker | ~9.8K | Python/Rust | Native | Personal/Enterprise |
+| Dify | ~150K | TypeScript/Python | Native | Enterprise |
+| MetaGPT | ~69K | Python | N/A | Enterprise |
+| Qwen-Agent | ~16K | Python | Native | Personal/Enterprise |
+| browser-use | ~110K | Python | Native (server) | Personal |
+
+---
+
+*Last updated: November 26, 2026 (November section; the reference sections below are unchanged since the August 20, 2026 revision)*
 *Part of: AllClaws Personal AI Agent Ecosystem Research*
 *Platforms tracked: 35 (11 claw ecosystem + 18 external frameworks + 5 CLI coding agents + 1 human digital twin)*
 *Next update: December 2026*
