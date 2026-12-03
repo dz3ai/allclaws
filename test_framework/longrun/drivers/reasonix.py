@@ -38,7 +38,7 @@ Non-interactive invocation verified from source (2026-10-06), cmd/reasonix:
 Graceful degrade: no Go toolchain is installed on this host (verified
 2026-10-06) — prepare() raises PrepareError naming `go` when bin/reasonix is
 absent and shutil.which("go") finds nothing. argv construction stays
-smoke-testable via a stubbed _binary_path (kimi_cli.py precedent).
+smoke-testable via a stubbed _binary_path (aider.py precedent).
 """
 
 from __future__ import annotations

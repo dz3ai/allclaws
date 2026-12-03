@@ -11,6 +11,6 @@ bash "$FRAMEWORK_DIR/tasks/verify_task.sh" \
 cd "$FRAMEWORK_DIR"
 rm -rf benchmark_results/longrun   # gitignored; runner recreates
 /usr/bin/python3 -m longrun.cli run \
-  --drivers aider,codex,kimi_cli \
+  --drivers aider,codex,reasonix \
   --tasks gh-issue-001,refactor-multi,feature-crud \
   --dry-run 2>&1 | tail -2

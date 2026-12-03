@@ -67,14 +67,6 @@
       "status": "active",
       "notes": "public repo changelog-only"
     },
-    "coding-agents/cli-agents/kimi-cli": {
-      "default_branch": "main",
-      "active_branch": "main",
-      "stable_branches": [],
-      "release_patterns": ["[0-9]*"],
-      "status": "archived",
-      "notes": "superseded by kimi-code (2026-09-22)"
-    },
     "coding-agents/cli-agents/reasonix": {
       "default_branch": "studio",
       "active_branch": "studio",

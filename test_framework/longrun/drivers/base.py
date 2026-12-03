@@ -109,7 +109,7 @@ class DriverBase(abc.ABC):
     """Base class for all platform drivers.
 
     Class attributes every driver MUST set:
-        name   - registry name (matches module filename, e.g. "kimi_cli")
+        name   - registry name (matches module filename, e.g. "kimi_code")
         binary - absolute path (or PATH-resolvable name) of the agent CLI
     """
 

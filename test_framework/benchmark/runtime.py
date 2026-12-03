@@ -669,7 +669,7 @@ class RuntimeBenchmark:
         We measure static metrics (source size, dependency count) and,
         if the binary is available, cold-start time via --version/--help.
         """
-        cli_platforms = ["kimi-cli", "kimi-code", "codex",
+        cli_platforms = ["kimi-code", "codex",
                          "reasonix", "rocketride-server"]
         for p in cli_platforms:
             if p in self.skip or p not in self.platforms:

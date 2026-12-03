@@ -14,7 +14,7 @@ The 35 platforms divide into four groups:
 
 - **Claw Ecosystem (11):** Platforms originating within or closely associated with the Claw/OpenClaw ecosystem.
 - **External Frameworks (18):** Industry-reference frameworks tracked for ecosystem comparison.
-- **CLI Coding Agents (5):** AI-powered terminal-based coding assistants (aider, reasonix, copilot-cli, kimi-cli, codex).
+- **CLI Coding Agents (4):** AI-powered terminal-based coding assistants (aider, reasonix, copilot-cli, codex).
 - **Human Digital Twin (1):** Academic/research platform (openhuman).
 
 ### Key Cross-Cutting Patterns (August 2026)
@@ -41,7 +41,7 @@ The 35 platforms divide into four groups:
 
 | Field | Description | Examples |
 |-------|-------------|----------|
-| **Personal-Force-Multiplier** | Single user or small team; CLI-first; local deployment | OpenClaw, Nanobot, SmolAgents, Maxclaw, ZeroClaw, NanoClaw, aider, copilot-cli, kimi-cli, codex |
+| **Personal-Force-Multiplier** | Single user or small team; CLI-first; local deployment | OpenClaw, Nanobot, SmolAgents, Maxclaw, ZeroClaw, NanoClaw, aider, copilot-cli, codex |
 | **Enterprise-Automation** | Multi-user; cloud-deployed; governance focus | GoClaw, LangGraph, Swarms, HiClaw, CrewAI, AutoGen |
 | **Personal/Enterprise (Hybrid)** | Spans both paradigms | IronClaw |
 | **Academic** | Research and education focused | Claw-AI-Lab, openhuman |
@@ -1492,7 +1492,7 @@ graph TD
     B --> K[Done / final answer]
 ```
 
-## Part 3: CLI Coding Agents (5 Platforms)
+## Part 3: CLI Coding Agents (4 Platforms)
 
 ---
 
@@ -1638,52 +1638,6 @@ graph TD
 
 ---
 
-## kimi-cli
-
-**Classification:** Python | ~8.8K stars | Personal-Force-Multiplier
-**Repository:** [github.com/MoonshotAI/kimi-cli](https://github.com/MoonshotAI/kimi-cli)
-**Status:** Active
-
-### Overview
-
-MoonshotAI's CLI coding agent featuring ACP (Agent Communication Protocol) support and a terminal TUI interface. Brings Moonshot's Kimi AI capabilities directly to the command line for AI-assisted coding workflows.
-
-### Key Principles
-
-- ACP protocol support for structured terminal interactions
-- Terminal TUI for rich in-terminal experience
-- MoonshotAI ecosystem integration
-- Apache-2.0 open source license
-
-### Core Architecture
-
-- **Language:** Python
-- **Entry Point:** CLI
-- **Architecture Pattern:** Terminal coding agent with TUI
-- **Key Modules:** ACP client, TUI renderer, code editor, file system access
-- **MCP Status:** N/A
-- **Deployment:** Local CLI
-- **LLM Support:** MoonshotAI (Kimi)
-- **Memory:** Session-based
-- **Database:** None
-- **Security:** Local-only execution
-- **Testing:** Not specified
-
-### Architecture Diagram
-
-```mermaid
-graph TD
-    A[CLI Entry] --> B[TUI Renderer]
-    B --> C[Kimi LLM]
-    A --> D[ACP Client]
-    D --> E[Agent Communication]
-    A --> F[Code Editor]
-    F --> G[File System Access]
-    A --> H[Session Manager]
-```
-
----
-
 ## codex
 
 **Classification:** Rust | ~86.9K stars | Personal-Force-Multiplier
@@ -1796,7 +1750,6 @@ graph TD
 | openhuman | Rust | Academic | N/A |
 | OpenFang | Rust | Personal-Force-Multiplier | ~17.6K |
 | kimi-code | TypeScript | Personal-Force-Multiplier | ~1.4K |
-| kimi-cli | Python | Personal-Force-Multiplier | ~8.8K |
 | codex | Rust | Personal-Force-Multiplier | ~86.9K |
 | eliza | TypeScript | Personal/Enterprise (Hybrid) | ~18.7K |
 | agent-zero | Python | Personal-Force-Multiplier | ~18.3K |
@@ -1817,7 +1770,7 @@ graph TD
 | **Resistant** | NanoClaw |
 | **None** | ClawTeam, Maxclaw, Nanobot |
 | **MCP server** | browser-use |
-| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, AutoGen, Swarms, OpenAgents, aider, reasonix, openhuman, kimi-cli, codex, agent-zero, praisonai, Dify, MetaGPT, Qwen-Agent |
+| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, AutoGen, Swarms, OpenAgents, aider, reasonix, openhuman, codex, agent-zero, praisonai, Dify, MetaGPT, Qwen-Agent |
 
 ### Architecture Pattern Matrix
 
@@ -1840,7 +1793,6 @@ graph TD
 | **Terminal agent (ACP)** | copilot-cli |
 | **Agent OS (Hands)** | OpenFang |
 | **Plugin-based framework** | kimi-code |
-| **Terminal agent (TUI + ACP)** | kimi-cli |
 | **Terminal agent (sandboxed)** | codex |
 | **Plugin-based agent OS (monorepo)** | eliza |
 | **Desktop-native (human-in-loop)** | OpenWorker |
@@ -1880,7 +1832,6 @@ graph TD
 | openhuman | Local / Self-hosted | SQLite | Docker |
 | OpenFang | Cross-platform (single binary) | SQLite | None |
 | kimi-code | Cross-platform | Not specified | Not specified |
-| kimi-cli | Local CLI | None | None |
 | codex | Local (single binary) | None | Sandboxed execution |
 | eliza | Multi-platform (cross-platform) | Not specified | Not specified |
 | agent-zero | Local + Docker | Not specified | Docker (tool isolation) |
@@ -1888,7 +1839,7 @@ graph TD
 | rocketride-server | Docker + server | 8+ vector databases | Docker |
 | browser-use | Local / Cloud sandbox | None (cloud persistence) | Chromium sandbox |
 
-### Full 35-Platform Comparison Table
+### Full 34-Platform Comparison Table
 
 | Platform | Language | Stars | MCP | Architecture | Deployment | Field |
 |----------|----------|-------|-----|-------------|------------|-------|
@@ -1916,13 +1867,21 @@ graph TD
 | copilot-cli | TypeScript | N/A | N/A | Terminal agent (ACP) | Local CLI | Personal |
 | openhuman | Rust | N/A | N/A | Digital twin simulation | Local | Academic |
 | kimi-code | TypeScript | ~1.4K | Adapter | Plugin-based framework | Cross-platform | Personal |
-| kimi-cli | Python | ~8.8K | N/A | Terminal agent (TUI + ACP) | Local CLI | Personal |
 | codex | Rust | ~86.9K | N/A | Terminal agent (sandboxed) | Local binary | Personal |
 | eliza | TypeScript | ~18.7K | Adapter | Plugin-based agent OS | Multi-platform | Personal/Enterprise |
 | agent-zero | Python | ~18.3K | N/A | Single-agent autonomous | Local + Docker | Personal |
 | praisonai | Python | ~8.4K | N/A | Multi-agent Workforce | Hybrid | Enterprise |
 | rocketride-server | Python/C++ | ~5.0K | Adapter | Node-graph pipeline engine | Docker + server | Enterprise |
 | browser-use | Python | ~109.7K | MCP server | Computer-use (browser) loop | Local / Cloud | Personal/Enterprise |
+
+---
+
+## Historical Appendix — Archived and Demoted Platforms
+Platforms leave the catalog under `docs/governance.md` §5 and are recorded here; research reports are left as written.
+
+| Platform | Final release / last commit | Left the catalog | Rule | Note |
+|---|---|---|---|---|
+| kimi-cli | 1.52.0 (final; archived upstream 2026-09-21, superseded by kimi-code) | 2026-12-03 | §5.0 upstream archival | Python CLI coding agent with ACP support (~8.8K stars at tracking). Driver `longrun/drivers/kimi_cli.py` removed with it; its successor kimi-code stays tracked. |
 
 ---
 

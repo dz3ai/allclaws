@@ -18,7 +18,7 @@ AllClaws conducts independent research on AI agent architectures and deployment 
 
 **External Frameworks (18):** SmolAgents, LangGraph, CrewAI, AutoGen, Swarms, OpenAgents, OpenFang, kimi-code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, MetaGPT, Qwen-Agent, browser-use
 
-**CLI Coding Agents (5):** aider, copilot-cli, reasonix, kimi-cli, codex
+**CLI Coding Agents (4):** aider, copilot-cli, reasonix, codex
 
 **Human Digital Twin (1):** openhuman
 

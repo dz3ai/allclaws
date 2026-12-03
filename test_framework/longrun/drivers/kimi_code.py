@@ -1,6 +1,6 @@
 """kimi-code 2.0 driver — installed native CLI (MoonshotAI/kimi-code submodule).
 
-Successor of the archived kimi-cli (drivers/kimi_cli.py, unmodified). Source
+Successor of the archived kimi-cli (drivers/kimi_cli.py, removed 2026-12-03 at the Q4 governance review). Source
 verification (2026-10-07, submodule coding-agents/kimi-code, app version
 2.0.2 per apps/kimi-code/package.json "version"; installed binary
 ~/.kimi-code/bin/kimi reports 0.34.0):

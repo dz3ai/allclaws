@@ -14,7 +14,7 @@
 
 - **Claw 生态（11 个）：** 起源于 Claw/OpenClaw 生态或与之紧密关联的平台。
 - **外部框架（18 个）：** 用于生态比较的行业参考框架。
-- **CLI 编程代理（5 个）：** 基于终端的 AI 编程助手（aider、reasonix、copilot-cli、kimi-cli、codex）。
+- **CLI 编程代理（4 个）：** 基于终端的 AI 编程助手（aider、reasonix、copilot-cli、codex）。
 - **人类数字孪生（1 个）：** 学术/研究平台（openhuman）。
 
 ### 关键跨平台模式（2026 年 8 月）
@@ -41,7 +41,7 @@
 
 | 领域 | 描述 | 示例 |
 |------|------|------|
-|| **个人力量倍增器** | 单用户或小团队；CLI 优先；本地部署 | OpenClaw、Nanobot、SmolAgents、Maxclaw、ZeroClaw、NanoClaw、aider、reasonix、copilot-cli、kimi-cli、codex |
+|| **个人力量倍增器** | 单用户或小团队；CLI 优先；本地部署 | OpenClaw、Nanobot、SmolAgents、Maxclaw、ZeroClaw、NanoClaw、aider、reasonix、copilot-cli、codex |
 | **企业自动化** | 多用户；云端部署；治理和合规；基于协议的工具访问 | GoClaw、LangGraph、Swarms、HiClaw、CrewAI、AutoGen |
 | **个人/企业（混合）** | 跨越两种范式 | IronClaw |
 | **学术** | 研究和教育重点 | Claw-AI-Lab、openhuman |
@@ -1436,7 +1436,7 @@ SOP（标准操作流程）驱动的角色扮演多 Agent 框架。Agent 遵循�
 - **安全：** 沙箱浏览器上下文；可选隐身代理；profile 隔离
 - **测试：** pytest + pre-commit
 
-## 第三部分：CLI 编程代理（5 个平台）
+## 第三部分：CLI 编程代理（4 个平台）
 
 ---
 
@@ -1727,7 +1727,7 @@ graph TD
 | **适配器** | OpenClaw、GoClaw、IronClaw、ZeroClaw、HiClaw、OpenFang、kimi-code、eliza、rocketride-server |
 | **抵制** | NanoClaw |
 | **无** | ClawTeam、Maxclaw、Nanobot |
-| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, AutoGen, Swarms, OpenAgents, aider, reasonix, openhuman, kimi-cli, codex, agent-zero, praisonai, Dify, MetaGPT, Qwen-Agent |
+| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, AutoGen, Swarms, OpenAgents, aider, reasonix, openhuman, codex, agent-zero, praisonai, Dify, MetaGPT, Qwen-Agent |
 
 ### 架构模式矩阵
 
@@ -1794,7 +1794,7 @@ graph TD
 | rocketride-server | Docker + 服务器 | 8+ 向量数据库 | Docker |
 | browser-use | 本地 / 云沙箱 | 无（云端持久化） | Chromium 沙箱 |
 
-### 完整 35 平台比较表
+### 完整 34 平台比较表
 
 | 平台 | 语言 | Stars | MCP | 架构 | 部署 | 领域 |
 |------|------|-------|-----|------|------|------|
@@ -1828,6 +1828,15 @@ graph TD
 | praisonai | Python | ~8.4K | N/A | 多代理劳动力 | 混合 | 企业 |
 | rocketride-server | Python/C++ | ~5.0K | 适配器 | 节点图管道引擎 | Docker + 服务器 | 企业 |
 | browser-use | Python | ~109.7K | MCP server | 计算机操作（浏览器）循环 | 本地 / 云 | 个人/企业 |
+
+---
+
+## 历史附录——已归档与已降级的平台
+平台按 `docs/governance.md` §5 离开目录后记录于此；研究报告保持原样。
+
+| 平台 | 最终版本 / 最后提交 | 离开目录 | 规则 | 备注 |
+|---|---|---|---|---|
+| kimi-cli | 1.52.0（最终版；上游 2026-09-21 归档，由 kimi-code 接替） | 2026-12-03 | §5.0 上游归档 | 支持 ACP 的 Python CLI 编程代理（跟踪时约 8.8K 星）。driver `longrun/drivers/kimi_cli.py` 随之移除；接替者 kimi-code 继续跟踪。 |
 
 ---
 

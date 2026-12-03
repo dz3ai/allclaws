@@ -62,7 +62,7 @@ dependency tree into ONE venv; UV_PROJECT_ENVIRONMENT was live-verified
 2026-10-07 (uv 0.10.8): the env is created exactly at the given path and no
 <project>/.venv is created. uv is resolved via shutil.which — NEVER
 Path.home() (uv 0.10.8 lives at ~/.cargo/bin/uv on this host;
-~/.local/bin/uv does not exist; the kimi_cli.py:34 hardcoded path is the
+~/.local/bin/uv does not exist; a hardcoded uv path (the removed kimi_cli driver's) is the
 known anti-pattern). Idempotent: skipped when <venv>/bin/python exists AND
 `import run_agent` succeeds through that interpreter with cwd=hermes-agent
 (module import per brief; the console script is deliberately NOT probed —

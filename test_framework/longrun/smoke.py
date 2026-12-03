@@ -2,8 +2,8 @@
 
 Checks:
 1. all longrun modules compile + import
-2. all 8 drivers load and build a ProcSpec from a fake TaskSpec:
-   - aider/codex/kimi_cli: Phase 1 checks kept (codex calls real prepare)
+2. all drivers load and build a ProcSpec from a fake TaskSpec:
+   - aider/codex: Phase 1 checks kept (codex calls real prepare)
    - reasonix: stubbed _binary_path (no Go toolchain needed for argv build)
    - opencode: REAL prepare (CLI installed on this host)
    - smolagents + hermes: stubbed venv python path
@@ -119,14 +119,6 @@ def t_codex():
     assert "exec" in ps.argv and "--json" in ps.argv, ps.argv
 
 
-def t_kimi():
-    d = load_driver("kimi_cli", REPO_ROOT)
-    d._binary_path = Path("/nonexistent-but-set")  # satisfy run()'s assert
-    ps = d.run(Path(tempfile.mkdtemp()), fake_spec())
-    assert "--print" in ps.argv and "--afk" in ps.argv, ps.argv
-    assert "p" in ps.argv  # prompt via --prompt value
-
-
 @model_env_restored
 def t_reasonix():
     d = load_driver("reasonix", REPO_ROOT)
@@ -220,7 +212,6 @@ def t_kimi_code():
 
 check("aider ProcSpec", t_aider)
 check("codex prepare + ProcSpec", t_codex)
-check("kimi_cli ProcSpec", t_kimi)
 check("reasonix ProcSpec (stubbed binary)", t_reasonix)
 check("opencode REAL prepare + ProcSpec", t_opencode)
 check("smolagents ProcSpec (stubbed venv)", t_smolagents)

@@ -7,7 +7,7 @@ FRAMEWORK_DIR="$(dirname "$HERE")"
 cd "$FRAMEWORK_DIR"
 rm -rf benchmark_results/longrun/*T*   # drop earlier dry-run dirs
 /usr/bin/python3 -m longrun.cli run \
-  --drivers aider,codex,kimi_cli \
+  --drivers aider,codex,reasonix \
   --tasks gh-issue-001,refactor-multi,feature-crud \
   --dry-run
 echo "=== dry-run results ==="

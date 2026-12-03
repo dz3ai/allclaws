@@ -490,32 +490,6 @@ openhuman is a Rust-based Human Digital Twin platform (人类数字孪生) desig
 
 ---
 
-## Kimi CLI
-
-**Python | ~8.8K stars | Apache-2.0 — May 2026**
-
-**Status:** Active — MoonshotAI's CLI coding agent
-
-### Overview
-kimi-cli is MoonshotAI's CLI-based coding agent. Python-based with ACP (Agent Communication Protocol) support and a terminal TUI interface for interactive coding sessions.
-
-### Key Features
-- **Python-based** — Pure Python implementation for extensibility
-- **ACP support** — Agent Communication Protocol for structured interactions
-- **Terminal TUI** — Interactive terminal user interface
-- **MoonshotAI integration** — Optimized for Moonshot AI models
-
-### Architecture
-- **Language:** Python
-- **Entry Point:** CLI
-- **Architecture Pattern:** Terminal coding agent with TUI
-- **MCP Status:** ACP support
-- **Deployment:** pip install
-- **LLM Support:** MoonshotAI (Kimi)
-- **License:** Apache-2.0
-
----
-
 ## Codex CLI
 
 **Rust | ~86.9K stars | Apache-2.0 — May 2026**

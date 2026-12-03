@@ -490,32 +490,6 @@ openhuman 是一个基于 Rust 的人类数字孪生平台（人类数字孪生�
 
 ---
 
-## Kimi CLI
-
-**Python | 约 8.8K 星 | Apache-2.0 — 2026 年 5 月**
-
-**状态：** 活跃 — MoonshotAI CLI 编程代理
-
-### 概述
-kimi-cli 是 MoonshotAI 的基于 CLI 的编程代理。基于 Python，支持 ACP（代理通信协议），提供终端 TUI 界面用于交互式编程会话。
-
-### 关键特性
-- **基于 Python** — 纯 Python 实现，易于扩展
-- **ACP 支持** — 代理通信协议实现结构化交互
-- **终端 TUI** — 交互式终端用户界面
-- **MoonshotAI 集成** — 为 Moonshot AI 模型优化
-
-### 架构
-- **语言：** Python
-- **入口：** CLI
-- **架构模式：** 终端编程代理 + TUI
-- **MCP 状态：** ACP 支持
-- **部署：** pip install
-- **LLM 支持：** MoonshotAI (Kimi)
-- **许可：** Apache-2.0
-
----
-
 ## Codex CLI
 
 **Rust | 约 86.9K 星 | Apache-2.0 — 2026 年 5 月**
