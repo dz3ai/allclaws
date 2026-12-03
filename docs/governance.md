@@ -2,14 +2,14 @@
 
 **[中文](governance.zh-CN.md)** | English
 
-> Q4-6 deliverable — the governance rules for a maturing platform catalog. Draft for review, August 18, 2026.
+> Q4-6 deliverable — the governance rules for a maturing platform catalog. Drafted August 18, 2026; **revised December 3, 2026** after the first quarterly review (Q4 2026, held late — see §6 and the Change Log).
 > Companion to ROADMAP Q4-7 (category coverage gap-closure) and the platform evaluation rubric.
 
 ---
 
 ## Why Governance, Now
 
-AllClaws tracks 34 platforms across 4 categories, plus 7 harness ecosystems in `architecture/agent_harnesses.md`. The August 2026 coverage audit queued 8 candidates (Q4-7). Meanwhile 5 tracked platforms sit in the stale queue. Without explicit rules, every admission and archival is an ad-hoc judgment — fine at 20 platforms, unsustainable at 34+.
+AllClaws tracks 35 platforms across 4 categories, plus 7 harness ecosystems in `architecture/agent_harnesses.md`. The August 2026 coverage audit queued 8 candidates (Q4-7). Meanwhile 5 tracked platforms sat in the stale queue. Without explicit rules, every admission and archival is an ad-hoc judgment — fine at 20 platforms, unsustainable at 35.
 
 This document resolves the four Q4-6 research questions: the platform cap, admission criteria, stale-platform handling, and the minimum viable analysis.
 
@@ -21,11 +21,11 @@ This document resolves the four Q4-6 research questions: the platform cap, admis
 
 Rationale:
 
-- The 14-file admission checklist (config.json + comparison docs + README/MISSION/ROADMAP/LATEST_UPDATES in both languages) costs a full working session per platform and creates permanent sync debt. Each addition also grows 5 comparison matrices. Beyond ~35, per-platform attention thins below the quality bar AllClaws publishes at.
+- The admission checklist (enumerated in §9 — config.json, comparison and category docs, README/MISSION/ROADMAP/LATEST_UPDATES in both languages) costs a full working session per platform and creates permanent sync debt. Each addition also grows 5 comparison matrices. Beyond ~35, per-platform attention thins below the quality bar AllClaws publishes at.
 - The cap does NOT constrain Tier 2 (harness ecosystems, lightweight sections in one architecture doc) or Tier 3 (watchlist, one table row). Research breadth continues through tiers, not through Tier-1 inflation.
-- When Tier 1 is full, a new admission requires a reciprocal archival (see §5) — the catalog becomes replaceable, not frozen.
+- When Tier 1 is full, a new admission requires a reciprocal archival (see §5) — the catalog becomes replaceable, not frozen. Freed slots are a budget, not an obligation: nothing has to fill them.
 
-Current state: 34/35 Tier-1 slots filled. One slot remains.
+Current state (2026-12-03): 35/35 filled. The Q4 review approved four archivals — kimi-cli, AutoGen and Reasonix (archived upstream) plus the stale MaxClaw — and one demotion (MetaGPT → Tier 2); once executed, 30/35 — with Pi first in line for a freed slot (§7).
 
 ## 2. Three Tracking Tiers
 
@@ -33,9 +33,12 @@ The binary "tracked / not tracked" is retired. Three tiers, three levels of obli
 
 | Tier | What it is | Where it lives | Obligation | Cap |
 |------|-----------|----------------|------------|-----|
-| **Tier 1 — Full Platform** | Standalone agent platform with local checkout and benchmark integration | `config.json` + submodule + full architecture entry + 5 matrices + all overview docs (14 files, EN+ZH) | Monthly update cycle; benchmark coverage where feasible | **35** |
+| **Tier 1-S — Full platform, submodule-backed** | Standalone agent platform with a local checkout, a tracker entry and benchmark integration where feasible | `config.json` + submodule + full architecture entry + 5 matrices + all overview docs (checklist in §9, EN+ZH) | Monthly update cycle; benchmark coverage where feasible | counted under **35** |
+| **Tier 1-D — Full platform, docs-backed** | The same catalog entry without a local checkout — external frameworks tracked through documentation and upstream release data only | full architecture entry + 5 matrices + all overview docs; no submodule, no `config.json` | Upstream check via the GitHub API at each quarterly review | counted under **35** |
 | **Tier 2 — Ecosystem Track** | Harness/toolchain ecosystems and category representatives that merit structured analysis but not full infrastructure | One section in the relevant `architecture/` doc (e.g., `agent_harnesses.md`) with Relevance-to-AllClaws note; counted in MISSION scope list | Reviewed at least quarterly; updated when materially changed | Soft (review at 15) |
 | **Tier 3 — Watchlist (MONITOR)** | Candidates that fail a hard criterion today (too new, rc status, uncertain trajectory) but are architecturally significant | A table row in `docs/governance.md` §7 + one-line entry in LATEST_UPDATES when status changes | Re-evaluate every quarter; promote or drop within 2 cycles | None |
+
+The cap of 35 covers both Tier-1 forms: today 28 submodule-backed platforms (29 submodules — agentscope is checked out twice) and 7 docs-backed (SmolAgents, LangGraph, CrewAI, AutoGen, Swarms, OpenAgents, OpenFang). The August draft had a single Tier-1 row promising "local checkout and benchmark integration" for all 35, which was never true for the docs-backed seven; the split was made explicit on 2026-12-03.
 
 Promotion path: Tier 3 → Tier 2 → Tier 1, each requiring the criteria in §3. Demotion: Tier 1 → archived (§5) or Tier 1 → Tier 2 (for platforms that shrink in relevance but retain historical value).
 
@@ -48,7 +51,7 @@ These formalize the rubric refined through the 2026-07-06 and 2026-07-28 evaluat
 | Dimension | Weight | Criterion |
 |-----------|--------|-----------|
 | Architectural distinctiveness | **High** | Novel pattern not already covered by tracked platforms (per the category coverage matrix) |
-| Active development | **High** | Commits within the last 30 days, sustained — not burst-then-silence (check 90-day trajectory) |
+| Active development | **High** | Substantive commits (code, not docs-only) within the last 30 days, sustained — not burst-then-silence (check 90-day trajectory) |
 | Form factor fit | **High** | Standalone platform/CLI/framework with an independent agent runtime. NOT an IDE extension, plugin layer, agent-fleet manager, or thin LLM SDK wrapper |
 | Community traction | Medium | Real stars/forks/contributors (not bot-farmed); no minimum bar — a 189-star platform with a novel pattern (Maxclaw) outranks a dormant 69K-star one (MetaGPT) |
 | License | Medium | MIT/Apache-2.0 preferred; custom or NOASSERTION licenses require an explicit flag in the entry |
@@ -66,7 +69,7 @@ These formalize the rubric refined through the 2026-07-06 and 2026-07-28 evaluat
 
 ## 4. Minimum Viable Platform Analysis
 
-The 14-file checklist is the Tier-1 standard. The **minimum viable analysis** for any tier entry is:
+The §9 checklists are the Tier-1 standard. The **minimum viable analysis** for any tier entry is:
 
 1. **Classification line** — language, scale, category
 2. **Philosophy** — the one-sentence reliability bet (from the harness comparison's philosophy map)
@@ -78,64 +81,84 @@ An entry missing #4 or #5 is a placeholder, not an analysis. Tier-2 sections mus
 
 ## 5. Stale Platforms and Archival
 
-**Stale definition:** no commits for 6+ months. *(Revision proposed Aug 19, 2026: reduce to 4 months — rationale: at 2026 ecosystem iteration speed, 6 months ≈ two paradigm generations; a platform with 4 months of silence + zero report citations is decidable. Decision deferred to the September 2026 monthly review; until adopted, the 6-month rule stands.)*
+**Stale definition: no substantive commit for 4+ months** — adopted 2026-12-03. (The August draft set 6 months; the August 19 proposal to shorten it was never decided. Adopting it is nearly free once criterion 2 below is calibrated correctly.) *Substantive* means code on the active branch: documentation-only commits — READMEs, citation files, licenses — do not reset the clock. ClawTeam's 17 README commits and Claw-AI-Lab's five docs commits in November 2026 are the cases that made this explicit. Staleness is measured upstream (§6, step 1), never from local checkouts.
 
-**Archival criteria — ALL must hold:**
+**5.0 Upstream archival (added 2026-12-03).** When a platform's upstream repository is archived, or its maintainers announce end of maintenance, it leaves the catalog at the next monthly cycle. No criteria test applies: an explicit "no longer maintained" outranks any dormancy clock — waiting for staleness would have left kimi-cli (archived Sep 21) in the catalog until March 2027. Two obligations survive the removal:
 
-1. Stale (6+ months no commits), AND
-2. No strategic significance (not a reference implementation, not the sole representative of a tracked category, not cited as evidence in 2+ research reports), AND
+- **Published results stay reproducible.** If the archived platform is a benchmark driver, the driver is kept as **FROZEN**: pinned to the exact build the published results used, excluded from maintenance, and labelled *frozen* in every future grid or ranking. It is never dropped silently, and never presented as a maintained harness. Whatever the driver builds from stays pinned with it.
+- **The historical appendix records the final release, the archival date and the upstream's stated reason**, quoting the notice where there is one.
+
+Four upstream archivals surfaced in the Q4 2026 review: kimi-cli (Sep 21, final 1.52.0), AutoGen (October, final 0.7.5), Reasonix (Nov 12, final v2.61.0) and UI-TARS (watchlist — dropped). None had been acted on.
+
+**Archival criteria — for stale platforms not covered by §5.0, ALL must hold:**
+
+1. Stale (4+ months without a substantive commit), AND
+2. No strategic significance: not a reference implementation, not the sole representative of a tracked pattern or category, and not something a published report's *conclusion* depends on. *(Revised 2026-12-03. The August wording — "not cited as evidence in 2+ research reports" — had become unsatisfiable: the cross-platform surveys cite every tracked platform, so the count was 4 or more for every candidate, and the August claim that MaxClaw had "0 report citations" was no longer true. Being listed in a survey is not being relied on.)*, AND
 3. No pending roadmap relevance (not an input to an open research item)
 
-**Archival mechanics:** remove submodule + config.json + matrices + doc sections (the 12-file removal checklist); move the platform entry to the historical appendix of `platform_comparison.md` with one line on why it was archived; keep research reports untouched (they are historical artifacts). Archival frees a Tier-1 slot.
+**Archival mechanics:** run the removal checklist (§9); move the platform entry to the historical appendix of `platform_comparison.md` with the archival line (§5.0); keep research reports untouched (they are historical artifacts). Archival frees a Tier-1 slot.
 
-**Demotion alternative:** a stale platform with historical significance demotes to Tier 2 (section retained in architecture docs, infrastructure removed) instead of full archival.
+**Demotion alternative:** a stale platform with historical significance demotes to Tier 2 (section retained in architecture docs; submodule and `config.json` removed) instead of full archival. This is the normal path for a platform that is cited but no longer moving.
 
-**Current queue (verified against upstream, August 19, 2026 — supersedes the ROADMAP stale list):**
+**Queue — Q4 2026 review (2026-12-03, upstream-verified via the GitHub API; supersedes the August 19 table). "Approved" rulings are decided; "execution pending" means the removal or demotion has not yet been applied to the repository.**
 
-| Platform | Last upstream activity | Stale per §5? | Disposition |
-|----------|----------------------|---------------|-------------|
-| MaxClaw | 2026-06-13 (docs-only commit, then silence) | Not yet (2mo) — **pre-stale** | Watch: 2026-10-13 (4mo under proposed revision) or 2026-12-13 (6mo under current rule). 0 report citations; weakest retention case |
-| Claw-AI-Lab | 2026-06-15 | Not yet (2mo) — pre-stale | Watch: same dates. Sole lab-pipeline representative → condition #2 likely fails |
-| Qwen-Agent | 2026-03-04 | Not yet (5.5mo) — pre-stale | Watch: 2026-09-04 (6mo). China-ecosystem representative → condition #2 contested |
-| MetaGPT | 2026-01-21 | **Yes (7mo)** | Held: cited as core evidence in 2 reports (Q3-6) → condition #2 fails. Re-check at next review |
-| AutoGen | 2026-04-15 | Not yet (4mo) | Watch: 2026-10-15. Cited in 8 reports → condition #2 fails regardless |
-| ~~GoClaw~~ | ~~Apr 2026~~ → **2026-08-15 active** | No | **Removed from stale list** — ROADMAP data was outdated (last PR merge Aug 15) |
-| ~~ClawTeam~~ | ~~Apr 2026~~ → **2026-07-03 active** (v0.3.0) | No | **Removed from stale list** — ROADMAP data was outdated |
+| Platform | Last substantive upstream activity | Stale? | Research reports mentioning it | Q4 ruling |
+|----------|--------------------------------------|--------|------------------|-----------|
+| kimi-cli | **Archived 2026-09-21** (final 1.52.0) | §5.0 | 9 | **Archive — approved, execution pending.** Still in 20 tracked files including a live driver (`longrun/drivers/kimi_cli.py`), ten weeks after the archival |
+| AutoGen | **Archived October 2026** (final 0.7.5; maintenance mode since April) | §5.0 | 10 | **Archive — approved, execution pending.** Docs-backed (Tier 1-D): matrices and overview docs only, no submodule. The reports that cite it stay as written |
+| Reasonix | **Archived 2026-11-12** (final v2.61.0) | §5.0 | 7 | **Archive from the catalog; driver FROZEN at the September 22 pin (`4d4700a`) — approved, execution pending.** It ranked 2nd (17/20) in the November two-tier grid, built from that pin seven weeks before the final release; the frozen driver keeps that grid reproducible, and v2.61.0 itself was never benchmarked. The driver builds from the submodule, so the submodule stays, pinned |
+| MaxClaw | 2026-06-13 | Yes (5.6 mo) | 7 (surveys) | **Archive — approved, execution pending.** No driver, no conclusion depends on it. The first test of the removal checklist on a *stale* (not archived) platform |
+| MetaGPT | 2026-01-21 | Yes (10.4 mo) | 7 (surveys) | **Demote to Tier 2 — approved, execution pending.** Cited, not moving: the demotion path exists for exactly this |
+| aider | 2026-05-22 | Yes (6.4 mo) | 12 | **Hold.** The ecosystem's only pure-text harness, an active benchmark driver, and an open research question (the inversion on a stronger model). A dormant reference specimen — stop expecting updates from it |
+| Qwen-Agent | 2026-03-04 | Yes (9 mo) | 4 | **Hold.** The hybrid text-fallback example in the function-calling taxonomy |
+| Claw-AI-Lab | 2026-06-15 (5 docs commits on 2026-11-26/27 do not count) | Yes (5.6 mo) | 7 (surveys) | **Hold.** Lab-pipeline representative. Its default branch moved to `master`; the branch map still says `preview-v1.1.0` — fix at execution |
+| ClawTeam | 2026-07-03 (README-only since) | Yes (5 mo) | 7 (surveys) | **Hold to Q1.** Rides OpenClaw's model loop (taxonomy class E); archivable if Q1 shows no code |
+| IronClaw | `release/*` 2026-09-29; `main` frozen 2026-09-10 | No | 11 | **No action.** The tracked line is `release/*`; October's re-pin question is closed |
+| ~~GoClaw~~ | active (`beta.250`, 2026-11-19; quiet since) | No | — | Off the queue since 2026-08-19 |
 
 ## 6. Quarterly Review Process
 
-**Trigger:** first Monday of each quarter-month (Jan/Apr/Jul/Oct), piggybacked on the monthly ecosystem report cycle.
+**Trigger:** first Monday of each quarter-month (Jan/Apr/Jul/Oct), piggybacked on the monthly ecosystem report cycle. **If a review is missed, it runs at the next monthly cycle and the Change Log records the slip** (added 2026-12-03 — the Q4 2026 review, due Oct 5, ran on Dec 3).
 
 **Procedure (one session, checklist-driven):**
 
-1. **Stale sweep** — `git submodule status` + per-platform `git log -1` dates; flag everything ≥6 months stale
-2. **Watchlist sweep** — re-evaluate every Tier-3 entry: promote (criteria now met), hold (one-line reason), or drop (2 cycles expired)
-3. **Tier-2 sweep** — check each ecosystem section for staleness; update or annotate
-4. **Slot accounting** — Tier-1 count vs cap; if full and candidates are pending, decide archival/demotion to free slots
-5. **Output** — a dated section in `docs/PROJECT_STATUS.md` + updates to the tables in this document; commits reference this doc
+1. **Upstream sweep** — for every repository in `.gitmodules`: `gh api repos/<owner>/<repo> --jq '.pushed_at, .archived'`, plus the last *substantive* commit on the mapped active branch. Flag archived repositories (§5.0), anything ≥4 months without a substantive commit, and documentation-only activity. Do not read dates from local checkouts: 20 of the 29 submodules carry no remote refs and sit at old gitlink pins, so `git log -1` reports the pin, not upstream. About 28 calls, under a minute.
+2. **Citation check** — for each stale candidate, count the research reports that mention it (`docs/reports/*.md`, excluding tracker output), then read whether any *conclusion* depends on it (criterion 2). The count is an index, not the test.
+3. **Watchlist sweep** — re-evaluate every Tier-3 entry: promote (criteria now met), hold (one-line reason, with a cycle count), or drop (2 cycles expired, or upstream archived).
+4. **Tier-2 sweep** — check each ecosystem section for staleness; update or annotate.
+5. **Slot accounting** — Tier-1 count vs cap; if candidates are pending, decide archival/demotion to free slots.
+6. **Output** — a dated section in `docs/PROJECT_STATUS.md` + updates to the tables in this document + a Change Log row; commits reference this doc.
 
-**Time budget:** the sweep itself is mechanical (~30 min with the drift-check script); decisions are the only judgment calls.
+**Time budget:** the sweeps are mechanical (under an hour with the API recipe); decisions are the only judgment calls. The August draft budgeted 30 minutes for a "drift-check script" that was never written — the API recipe replaces it.
 
 ## 7. Watchlist (Tier 3) — Initial State
 
-The Q4-7 candidate pool, plus the two harness evaluations from August 2026, ruled under §3:
+The Q4-7 candidate pool, plus the two harness evaluations from August 2026, ruled under §3. Rows updated at the Q4 2026 review (2026-12-03, upstream-verified via the GitHub API); "cycle 2" means the entry has now been held through two quarterly cycles and must resolve at Q1.
 
 | Candidate | Category | Tier ruling | Reasoning | Re-evaluate |
 |-----------|----------|-------------|-----------|-------------|
-| **Pi** (earendil-works/pi) | Harness — extension pragmatism | **Tier 2 now** (TRACK) → **Tier-1 promotion candidate for Q4 review** | 14mo sustained (created 2025-08), novel self-extension + telemetry contracts; harness form → Tier 2, not Tier 1 on the Aug 18 ruling. **Since then: v1.0.0 shipped 2026-10-01** (4 patch releases in 5 days, pushed daily), **93K★ → 112.9K★**, 14.3K forks, and an ecosystem forming (awesome-pi-agent 1.1K★, pi-book 336★, OpenPipal visual client, a Java port, ZH deep-dive). The 1.0 milestone is this doc's own promotion trigger (cf. dsh rule "Tier 3 → Tier 2 on 1.0"), and a Tier-1 slot is pending from the kimi-cli archival. | **Q4 review (~2026-10-13): Pi vs LangBot** for the freed Tier-1 slot — verify full-platform form (TUI + coding-agent CLI may now clear the harness-only bar) before admitting; if held at Tier 2, refresh `agent_harnesses.md` §Pi stats (done for 1.0) |
-| **browser-use** | Computer-use (browser) | **Tier 1 — ADMITTED Aug 18, 2026** | Category gap (Q4-7); ~109.7K★, MIT, daily commits, sustained 2024-10→now; fills the computer-use paradigm, the largest untracked category | — (done: platform #35, full checklist) |
-| **deepseek-harness (dsh)** | Harness — composition formalism | **Tier 3 → Tier 2 on 1.0** (unchanged — still prerelease-only) | First-party frontier-vendor harness; **158.8K★ → 244.5K★**, 29.3K forks (2026-10-06). Release train v0.1.7-rc.2 (Sep 24) → v0.2.0-rc.2 (Sep 29) → v0.2.1-alpha.1 (Oct 3); the 1.0 trigger has NOT fired. New review evidence: experimental **Claude Code Mods bridge** (Oct 2 — first inter-harness compat layer), **"let the Agent create a plugin"** self-extension (converging with Pi's thesis), automation-tasks → optional-plugin-package dogfooding (0.2.0) | **Q4 review (~2026-10-13)** with the October data, or first stable release — `agent_harnesses.md` §dsh refreshed |
-| **UI-TARS** (bytedance) | Computer-use (GUI) | **Tier 3 → hold (verified stale)** | Re-verified 2026-08-18: last source commit 2025-09-05, ~1 year dormant — fails the active-development hard criterion. Computer-use category covered by browser-use | Q4 review (if revived) |
-| **ChatDev** (OpenBMB) | Multi-agent SOP (China) | **Tier 3 → Tier 2 candidate** | Overlaps MetaGPT (SOP role-play) + stale risk (XAgent sibling dead); Tier 2 suffices | Q4-6 review |
-| **LangBot** (langbot-app) | Messaging bridge (WeChat) | **Tier 3 → Tier 1 candidate** | Category gap (WeChat first-class); verify enterprise relevance | Q4-6 review |
-| **Letta** (ex-MemGPT) | Memory infrastructure | **Tier 3 → Tier 2 candidate** | Memory layer distinct from platforms (A1 context evidence); Tier 2 as category representative | Q4-6 review |
-| **Mem0** | Memory infrastructure | **Tier 3** | Overlaps Letta; one memory representative likely enough | Q4-6 review |
+| **Pi** (earendil-works/pi) | Harness — extension pragmatism | **Tier 2 now → Q4 ruling: PROMOTE to Tier 1**, contingent on the full-platform form check at execution (TUI + coding-agent CLI clearing the harness-only bar) | 14mo sustained (created 2025-08), novel self-extension + telemetry contracts. v1.0.0 shipped 2026-10-01; **since the Oct 6 refresh: 112.9K★ → 125.4K★, pushed daily, v1.6.1 (Nov 25) → v1.7.0 (Nov 27) → v1.8.0 (Dec 3)** — a minor a week. The 1.0 milestone is this doc's own promotion trigger, and Q4 freed several Tier-1 slots | **Execution at the next monthly cycle:** run the admission checklist (§9) after the removals; if the form check fails, hold at Tier 2 with `agent_harnesses.md` §Pi refreshed |
+| **browser-use** | Computer-use (browser) | **Tier 1 — ADMITTED Aug 18, 2026** | Category gap (Q4-7); ~109.7K★ at admission, MIT, daily commits. **1.0.0 shipped 2026-11-10**, patched to 1.0.10 by Nov 30 | — (done: platform #35, full checklist) |
+| **deepseek-harness (dsh)** | Harness — composition formalism | **Tier 3 → Tier 2 on 1.0** (unchanged — still prerelease-only). **Q4 ruling: hold, cycle 2** | First-party frontier-vendor harness; **244.5K★ → 290.5K★** (2026-12-03). Release train v0.2.1-alpha.1 (Oct 3) → v0.2.3-alpha.3 (Nov 28); the 1.0 trigger has NOT fired. October's evidence stands: experimental Claude Code Mods bridge (first inter-harness compat layer), "let the Agent create a plugin" self-extension, automation-tasks → optional-plugin-package | Q1 review (first Monday of January) with December data, or first stable release |
+| **UI-TARS** (bytedance) | Computer-use (GUI) | **Q4 ruling: DROP — archived upstream** | Held at Tier 3 since August as "stale but architecturally significant" (last source commit 2025-09-05). Verified 2026-12-03: the repository is archived. Computer-use is covered by browser-use | — (removed) |
+| **ChatDev** (OpenBMB) | Multi-agent SOP (China) | **Tier 3 → Tier 2 candidate. Q4 ruling: hold, cycle 2 — write the section or drop at Q1** | Overlaps MetaGPT (SOP role-play; MetaGPT itself demoted at Q4). Pushed 2026-11-06 but last release v2.2.0 (2026-03-23). It has been a "candidate" since August without a section existing | Q1: `agent_harnesses.md` section written, or dropped |
+| **LangBot** (langbot-app) | Messaging bridge (WeChat) | **Tier 3 → Tier 1 candidate. Q4 ruling: hold to Q1** | Alive and mature: 19.3K★, pushed daily, v4.11.9 (Nov 18). But the category gap it was admitted to fill has narrowed — NanoBot (Telegram, Discord, Feishu), ZeroClaw (Matrix, Telegram, Slack, email, WhatsApp, QQ), Hermes (Discord) and OpenClaw (Telegram) all ship channels natively now | Q1: re-run the Q4-7 category check; admit only if "messaging bridge" is still an untracked category |
+| **Letta** (ex-MemGPT) | Memory infrastructure | **Tier 3 → Tier 2 candidate. Q4 ruling: hold; representative choice re-opened** | 25.6K★, pushed 2026-10-18; last GitHub release 0.16.8 (2026-05-14). Memory layer distinct from platforms (A1 context evidence) | Q1: decide Letta vs Mem0 as the single memory representative, then write the Tier-2 section |
+| **Mem0** | Memory infrastructure | **Tier 3. Q4 ruling: re-open — now the stronger candidate** | The August assumption "one memory representative likely enough → Letta" no longer follows from the numbers: Mem0 has **70.0K★** (2.7× Letta), is pushed actively (2026-11-27) and released v2.2.x in September | Q1: decide Letta vs Mem0 |
 
-**Tier-1 slot note:** with 34/35 filled, at most one of the Tier-1 candidates (browser-use / UI-TARS / LangBot) enters before an archival frees a second slot. Priority follows the category rule (§2): computer-use is the largest untracked paradigm; browser-use has the strongest activity profile — but the Q4-6 review verifies before admitting.
+**Tier-1 slot note (2026-12-03):** 35 today; 30 once the four approved archivals (kimi-cli, AutoGen, Reasonix, MaxClaw) and the MetaGPT demotion are executed; 31 after Pi's admission. LangBot waits on the Q1 category check. Freed slots are a budget, not an obligation (§1).
 
 ## 8. Intentionally Excluded Categories
 
 Confirmed exclusions (do not re-evaluate without new evidence): observability/ops tooling (Langfuse), sandbox infrastructure (E2B), voice-first consumer assistants, robotics/embodied AI (robot-toolkit is a separate project), agent fleet managers/ADEs, IDE extensions, thin LLM SDK wrappers.
+
+## 9. Checklists (enumerated 2026-12-03)
+
+The August draft referred to a "14-file admission checklist" and a "12-file removal checklist" without listing either. The removal set was measured on kimi-cli (20 tracked files); the two checklists mirror each other. EN and ZH files are counted separately.
+
+**Admission (Tier 1-S):** `.gitmodules` entry · submodule gitlink · `test_framework/config.json` · `architecture/platform_comparison.md` + ZH · the category doc + ZH (`external_frameworks.md`, `agent_harnesses.md` or `architecture_comparison.md`) · `README.md` + `README-zh_CN.md` · `docs/MISSION.md` + ZH · `docs/ROADMAP.md` + ZH · `docs/LATEST_UPDATES.md` + ZH — 15 tracked files plus the gitlink (the draft's "14" dated from August); add the benchmark driver when one exists. Tier 1-D skips the first three items.
+
+**Removal:** everything in the admission set, plus the submodule directory and its gitlink · the `test_framework/benchmark/runtime.py` entry · `docs/PROJECT_STATUS.md` · this document's queue and watchlist tables — 20 tracked files for kimi-cli, plus `longrun/drivers/<driver>.py` unless the driver is being frozen (§5.0). Monthly tracker reports under `docs/reports/` stay in place as history. Every removal ends with one line in the historical appendix of `platform_comparison.md`: platform, final release, archival date, stated reason.
 
 ---
 
@@ -147,5 +170,7 @@ Confirmed exclusions (do not re-evaluate without new evidence): observability/op
 | 2026-08-19 | Archival-candidate sweep (upstream-verified): GoClaw/ClawTeam removed from stale list (ROADMAP data was outdated); MaxClaw confirmed the only real candidate but under the 6-month bar — watched (2026-10-13 under the 4-month revision / 2026-12-13 under current rule); MetaGPT stale but held (2 report citations); **proposal: stale definition 6mo → 4mo, decided at the September 2026 monthly review** |
 | 2026-10-06 | Pi watchlist refresh (upstream-verified): v1.0.0 shipped 2026-10-01 (4 patch releases in 5 days), 93K★→112.9K★, 14.3K forks, ecosystem forming (awesome-pi-agent 1.1K★, pi-book 336★, OpenPipal client, Java port, ZH deep-dive) — flagged **Tier-1 promotion candidate** for the Q4 review (~10-13), contesting the kimi-cli-freed slot against LangBot; `agent_harnesses.md` §Pi refreshed with the October data |
 | 2026-10-06 | dsh watchlist refresh (upstream-verified): 158.8K★→244.5K★ / 29.3K forks since Aug 17; still prerelease-only (v0.2.1-alpha.1, Oct 3) — the 1.0 promotion trigger has NOT fired, stays Tier 3; new Q4-review evidence: experimental Claude Code Mods bridge (first inter-harness compat layer, Oct 2), "let the Agent create a plugin" self-extension (converging with Pi), automation-tasks → optional-plugin-package dogfooding in 0.2.0; `agent_harnesses.md` §dsh refreshed with the October data |
+| 2026-12-03 | **Q4 2026 quarterly review — held late (due Oct 5, ran Dec 3; see the catch-up rule in §6).** Upstream-verified via the GitHub API. Queue rulings: **kimi-cli** archive (upstream archived Sep 21; still in 20 tracked files incl. a driver); **AutoGen** archive (upstream archived in October — unnoticed until this review; docs-backed); **Reasonix** archive from catalog with the driver FROZEN at the September 22 pin it was benchmarked on (upstream archived Nov 12; ranked 2nd in the November grid; v2.61.0 itself never benchmarked); **MaxClaw** archive; **MetaGPT** demote to Tier 2; **aider** hold (sole text-protocol harness, active driver); **Qwen-Agent** and **Claw-AI-Lab** hold; **IronClaw** no action; **ClawTeam** hold to Q1. Watchlist: **Pi** promote to Tier 1 (form check at execution; 125.4K★, v1.8.0); **dsh** hold, cycle 2 (still alpha); **LangBot** hold to Q1 (category-gap re-check); **Mem0 vs Letta** representative choice re-opened; **ChatDev** write-or-drop at Q1; **UI-TARS** drop (archived). Removals and the demotion are approved; execution is pending in the repository |
+| 2026-12-03 | **Rule revisions from the review:** §5.0 upstream-archival rule and FROZEN driver status added (four archivals in one quarter had no rule to catch them); stale definition cut to **4 months** (the Aug 19 proposal, adopted) and restricted to *substantive* commits; archival criterion 2 reworded to "a report's conclusion depends on it", replacing the unsatisfiable "2+ report citations" (every candidate measured 4 or more); §6 step 1 moved from local checkouts to the GitHub API, a citation-check step added, a missed-review catch-up rule added, the trigger date corrected (first Monday = Oct 5, not "~13"); §9 enumerates the admission (15 files + gitlink) and removal (20 files) checklists the draft only referenced; Tier 1 split into 1-S (28, submodule-backed) and 1-D (7, docs-backed); platform count corrected 34 → 35 |
 
 *Part of: AllClaws Personal AI Agent Ecosystem Research. Companion docs: [ROADMAP.md](ROADMAP.md) (Q4-6, Q4-7), [MISSION.md](MISSION.md) (scope).*
