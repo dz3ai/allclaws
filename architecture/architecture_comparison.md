@@ -936,6 +936,6 @@ AllClaws now tracks **20 platforms** across both claw ecosystem and external fra
 **This document** (13 platforms): OpenClaw, ClawTeam, GoClaw, IronClaw, Maxclaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, QuantumClaw, Hermes-Agent, RTL-CLAW, Claw-AI-Lab
 
 **See also:**
-- **[external_frameworks.md](external_frameworks.md)** — SmolAgents, LangGraph, mcp-agent, CrewAI, AutoGen, Swarms, OpenAgents
+- **[external_frameworks.md](external_frameworks.md)** — SmolAgents, LangGraph, mcp-agent, CrewAI, Swarms, OpenAgents (AutoGen removed 2026-12-03)
 
 For the latest ecosystem analysis, see the [Monthly Report](../_posts/2026-05-05-ai-agent-ecosystem-report-april-may-2026.md).

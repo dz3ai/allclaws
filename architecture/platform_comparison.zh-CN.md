@@ -42,7 +42,7 @@
 | 领域 | 描述 | 示例 |
 |------|------|------|
 || **个人力量倍增器** | 单用户或小团队；CLI 优先；本地部署 | OpenClaw、Nanobot、SmolAgents、Maxclaw、ZeroClaw、NanoClaw、aider、reasonix、copilot-cli、codex |
-| **企业自动化** | 多用户；云端部署；治理和合规；基于协议的工具访问 | GoClaw、LangGraph、Swarms、HiClaw、CrewAI、AutoGen |
+| **企业自动化** | 多用户；云端部署；治理和合规；基于协议的工具访问 | GoClaw、LangGraph、Swarms、HiClaw、CrewAI |
 | **个人/企业（混合）** | 跨越两种范式 | IronClaw |
 | **学术** | 研究和教育重点 | Claw-AI-Lab、openhuman |
 
@@ -677,7 +677,7 @@ graph TB
 
 ---
 
-## 第二部分：外部框架（18 个平台）
+## 第二部分：外部框架（17 个平台）
 
 ---
 
@@ -806,48 +806,6 @@ Hugging Face 的超轻量级 AI 代理库（~1,000 LOC 核心）。其根本特�
 | **状态** | 内存中 | Git worktrees |
 | **沟通** | 直接消息 | 收件箱系统 |
 | **隔离** | 进程级 | 文件系统（worktrees） |
-
----
-
-## AutoGen
-
-**分类：** Python | 微软研究院 | 企业自动化
-**仓库：** [github.com/microsoft/autogen](https://github.com/microsoft/autogen)
-**状态：** 活跃
-
-### 概述
-
-微软研究院的多代理对话框架。代理通过消息沟通解决问题，支持人在环路、Docker 代码执行和多模态内容。
-
-### 关键原则
-
-- 基于对话的代理沟通
-- 人在环路（UserProxy 代理）
-- Docker 安全代码执行
-- 多模态（文本、图像、代码）
-- LLM 灵活性
-
-### 核心架构
-
-- **语言：** Python
-- **入口点：** 库导入
-- **架构模式：** 多代理（对话式）
-- **关键模块：** Agent、Conversation、UserProxyAgent、CodeExecutor（Docker）
-- **MCP 状态：** N/A
-- **部署：** 云端
-- **LLM 支持：** 各种提供商
-- **内存：** 基于对话的状态
-- **数据库：** 未指定
-- **安全性：** Docker 代码执行沙箱
-- **测试：** 未指定
-
-### Claw 生态比较
-
-| 方面 | AutoGen | ClawTeam | CrewAI |
-|------|---------|----------|--------|
-| **沟通** | 对话消息 | 收件箱系统 | 直接调用 |
-| **人类角色** | UserProxy 代理 | 与代理分离 | 可选批准 |
-| **代码执行** | 内置 Docker | 通过代理工具 | 通过代理工具 |
 
 ---
 
@@ -1059,6 +1017,8 @@ graph TB
 | **沙箱** | 本地/Docker/E2B | 未指定 | Docker |
 | **多租户** | 内置 (FastAPI + Redis) | 未指定 | 未指定 |
 | **LLM 提供商** | 8+ | 通过 LangChain | 多种 |
+
+*AutoGen 已于 2026 年 10 月被上游归档并退出目录（见历史附录）；此对比表保持原样。*
 
 ---
 
@@ -1699,7 +1659,6 @@ graph TD
 | SmolAgents | Python | 个人力量倍增器 | ~26.7K |
 | LangGraph | Python/TypeScript | 企业自动化 | N/A |
 | CrewAI | Python | 企业自动化 | N/A |
-| AutoGen | Python | 企业自动化 | N/A |
 | Swarms | Python | 企业自动化 | ~5K |
 | OpenAgents | TypeScript | 企业自动化 | N/A |
 | AgentScope | Python 3.11+ | 个人/企业（混合） | ~25.8K |
@@ -1727,7 +1686,7 @@ graph TD
 | **适配器** | OpenClaw、GoClaw、IronClaw、ZeroClaw、HiClaw、OpenFang、kimi-code、eliza、rocketride-server |
 | **抵制** | NanoClaw |
 | **无** | ClawTeam、Maxclaw、Nanobot |
-| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, AutoGen, Swarms, OpenAgents, aider, reasonix, openhuman, codex, agent-zero, praisonai, Dify, MetaGPT, Qwen-Agent |
+| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, reasonix, openhuman, codex, agent-zero, praisonai, Dify, MetaGPT, Qwen-Agent |
 
 ### 架构模式矩阵
 
@@ -1738,7 +1697,6 @@ graph TD
 | **网关/团队** | GoClaw |
 | **管理-工作者** | HiClaw |
 | **基于角色多代理** | CrewAI |
-| **对话式多代理** | AutoGen |
 | **异步编排** | Swarms |
 | **分布式网络** | OpenAgents |
 | **图编排** | LangGraph |
@@ -1778,7 +1736,6 @@ graph TD
 | SmolAgents | 混合 | 未指定 | E2B 沙箱 |
 | LangGraph | 云端 | 未指定 | 未指定 |
 | CrewAI | 混合 | 未指定 | 未指定 |
-| AutoGen | 云端 | 未指定 | Docker |
 | Swarms | 云端 | 未指定 | 未指定 |
 | OpenAgents | 云端（分布式） | 未指定 | 未指定 |
 | AgentScope | 混合（本地 + FastAPI） | Redis（可选）/ 内存 | Docker / E2B |
@@ -1794,7 +1751,7 @@ graph TD
 | rocketride-server | Docker + 服务器 | 8+ 向量数据库 | Docker |
 | browser-use | 本地 / 云沙箱 | 无（云端持久化） | Chromium 沙箱 |
 
-### 完整 34 平台比较表
+### 完整 33 平台比较表
 
 | 平台 | 语言 | Stars | MCP | 架构 | 部署 | 领域 |
 |------|------|-------|-----|------|------|------|
@@ -1812,7 +1769,6 @@ graph TD
 | SmolAgents | Python | ~26.7K | N/A | 代码生成 | 混合 | 个人 |
 | LangGraph | Py/TS | N/A | N/A | 图编排 | 云端 | 企业 |
 | CrewAI | Python | N/A | N/A | 基于角色 | 混合 | 企业 |
-| AutoGen | Python | N/A | N/A | 对话式 | 云端 | 企业 |
 | Swarms | Python | ~5K | N/A | 异步编排 | 云端 | 企业 |
 | OpenAgents | TypeScript | N/A | N/A | 分布式 | 云端 | 企业 |
 | AgentScope | Python | ~25.8K | 原生 | 事件驱动多代理 | 混合 | 个人/企业 |
@@ -1837,6 +1793,7 @@ graph TD
 | 平台 | 最终版本 / 最后提交 | 离开目录 | 规则 | 备注 |
 |---|---|---|---|---|
 | kimi-cli | 1.52.0（最终版；上游 2026-09-21 归档，由 kimi-code 接替） | 2026-12-03 | §5.0 上游归档 | 支持 ACP 的 Python CLI 编程代理（跟踪时约 8.8K 星）。driver `longrun/drivers/kimi_cli.py` 随之移除；接替者 kimi-code 继续跟踪。 |
+| AutoGen | 0.7.5（最终版；上游 2026 年 10 月归档——「AutoGen is archived and no longer maintained」） | 2026-12-03 | §5.0 上游归档 | 微软研究院的多代理对话框架（跟踪时 58.5K 星），2026 年 4 月起处于维护模式。无 submodule；config.json 与运行时基准条目已移除。被 10 份研究报告引用，报告保持原样。 |
 
 ---
 

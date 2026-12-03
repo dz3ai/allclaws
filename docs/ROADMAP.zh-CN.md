@@ -37,7 +37,7 @@ AllClaws 的初期阶段对 34 个平台进行了编目并分析了其架构。2
 - **Claw 生态（11 个）：** OpenClaw、ClawTeam、GoClaw、IronClaw、Maxclaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、Hermes-Agent、Claw-AI-Lab
 - **CLI 编程代理（4 个）：** aider、copilot-cli、reasonix、codex
 - **人类数字孪生（1 个）：** openhuman
-- **外部框架（17 个）：** SmolAgents、LangGraph、CrewAI、AutoGen、Swarms、OpenAgents、OpenFang、kimi-code、AgentScope、Eliza、Agent Zero、PraisonAI、Rocketride、OpenWorker、Dify、MetaGPT、Qwen-Agent
+- **外部框架（16 个）：** SmolAgents、LangGraph、CrewAI、Swarms、OpenAgents、OpenFang、kimi-code、AgentScope、Eliza、Agent Zero、PraisonAI、Rocketride、OpenWorker、Dify、MetaGPT、Qwen-Agent
 
 ### 2. MCP 生态系统深度分析
 

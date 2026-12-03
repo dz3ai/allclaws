@@ -18,7 +18,6 @@ This document provides detailed analysis of 11 significant external AI agent fra
 | **LangGraph** | Python/TS | N/A | Stateful multi-agent workflows | Full |
 | **mcp-agent** | Python | ~8.2k | MCP-native agents | Full |
 | **CrewAI** | Python | N/A | Role-playing autonomous agents | Full |
-| **AutoGen** | Python | N/A | Multi-agent conversation | Full |
 | **Swarms** | Python | ~5k | Enterprise orchestration | Full |
 | **OpenAgents** | TypeScript | N/A | Distributed agent networks | Summary |
 | **OpenWorker** | Python/Rust/TS | ~9.8k | Desktop-native agent coworker | Full |
@@ -242,61 +241,7 @@ CrewAI's **role-playing** paradigm contrasts with ClawTeam's **leader-worker** p
 
 ## 5. AutoGen (Microsoft)
 
-**Status:** Active | **Language:** Python | **Repository:** [github.com/microsoft/autogen](https://github.com/microsoft/autogen)
-
-### Overview
-
-AutoGen is Microsoft Research's multi-agent conversation framework. It enables agents to converse with each other to solve tasks, with support for human-in-the-loop interactions and code execution.
-
-### Key Principles
-
-- **Conversation-based** — agents communicate through messages
-- **Human-in-the-loop** — humans can join conversations
-- **Code execution** — safe code execution in Docker
-- **Multi-modal** — text, images, code
-- **LLM flexibility** — works with various LLM providers
-
-### Architecture
-
-```python
-# AutoGen usage pattern
-from autogen import AssistantAgent, UserProxyAgent
-
-assistant = AssistantAgent(
-    name="assistant",
-    llm_config={"model": "gpt-4"}
-)
-
-user_proxy = UserProxyAgent(
-    name="user",
-    code_execution_config={"use_docker": True}
-)
-
-user_proxy.initiate_chat(
-    assistant,
-    message="Solve this coding problem"
-)
-```
-
-**Core Components:**
-- **Agent** — Conversational entity with configuration
-- **Conversation** — Message sequence between agents
-- **UserProxyAgent** — Human representative
-- **CodeExecutor** — Safe code execution environment
-
-### Comparison to Multi-Agent Platforms
-
-| Aspect | AutoGen | ClawTeam | CrewAI |
-|--------|---------|----------|--------|
-| **Communication** | Conversational messages | Inbox system | Direct calls |
-| **Human role** | UserProxy agent | Separate from agents | Optional approval |
-| **Code execution** | Built-in Docker | Via agent tools | Via agent tools |
-
-### Strategic Value
-
-AutoGen represents the **conversational** approach to multi-agent coordination, differing from ClawTeam's **task-queue** and CrewAI's **role-based** approaches. Microsoft Research backing makes it an important industry reference.
-
----
+**Status:** Archived upstream in October 2026 (final release 0.7.5; maintenance mode since April). Removed from the catalog at the Q4 2026 governance review (2026-12-03, `docs/governance.md` §5.0); recorded in the historical appendix of [platform_comparison.md](platform_comparison.md). Research reports citing AutoGen are left as written.
 
 ## 6. Swarms
 
@@ -612,7 +557,6 @@ Qwen-Agent represents the **model-coupled framework** paradigm — the deliberat
 | **LangGraph** | Cloud | Graph | Enterprise | Multi |
 | **mcp-agent** | Cloud | MCP | Both | Single |
 | **CrewAI** | Hybrid | Custom | Both | Multi |
-| **AutoGen** | Cloud | Conversational | Both | Multi |
 | **Swarms** | Cloud | Custom | Enterprise | Multi |
 | **OpenAgents** | Cloud | Custom | Enterprise | Multi |
 | **OpenWorker** | Desktop | MCP | Personal | Single |
@@ -623,7 +567,7 @@ Qwen-Agent represents the **model-coupled framework** paradigm — the deliberat
 ### Key Insights
 
 1. **MCP Ecosystem** — mcp-agent and OpenWorker represent the MCP-native approach; claw platforms add MCP as adapter. Qwen-Agent confirms MCP adoption is cross-ecosystem, not Western-only.
-2. **Multi-Agent Patterns** — Six distinct patterns: conversational (AutoGen), role-based (CrewAI), leader-worker (ClawTeam), graph-based (LangGraph), SOP role hierarchy (MetaGPT), and visual pipeline (Dify).
+2. **Multi-Agent Patterns** — Six distinct patterns: conversational (AutoGen, archived October 2026), role-based (CrewAI), leader-worker (ClawTeam), graph-based (LangGraph), SOP role hierarchy (MetaGPT), and visual pipeline (Dify).
 3. **Enterprise vs Personal** — Clear split between enterprise orchestration (LangGraph, Swarms, Dify) and personal/desktop assistants (SmolAgents, mcp-agent, OpenWorker).
 4. **Language Split** — Python dominates external frameworks; TypeScript is growing (OpenAgents, Dify web layer); Rust appears in specialized components (OpenWorker STT).
 5. **Compaction as Architecture** — OpenWorker (OPE-27) treats context compaction as a first-class architectural concern — the most sophisticated approach in the tracked set.
@@ -653,7 +597,7 @@ These 11 external frameworks represent significant industry approaches to AI age
 - **LangGraph** leads graph-based orchestration
 - **mcp-agent** is the MCP reference implementation
 - **CrewAI** pioneered role-based multi-agent systems
-- **AutoGen** represents conversational agent coordination
+- **AutoGen** (archived upstream October 2026; removed from the catalog 2026-12-03) represents conversational agent coordination
 - **Swarms** focuses on Python enterprise orchestration
 - **OpenAgents** explores distributed cloud deployments
 - **OpenWorker** showcases desktop-native, approval-gated co-work with the most sophisticated compaction architecture (OPE-27)

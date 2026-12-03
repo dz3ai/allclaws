@@ -168,11 +168,11 @@ CONFIG_FILE="$FRAMEWORK_DIR/config.json"
 if [ -f "$CONFIG_FILE" ] && [ "$HAS_JQ" = true ]; then
     SUPPORTED_PLATFORMS=($(jq -r '.supported_platforms[]' "$CONFIG_FILE"))
 else
-    SUPPORTED_PLATFORMS=(ironclaw zeroclaw openfang openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw maxclaw hiclaw clawteam nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai autogen swarms aider rtl-claw)
+    SUPPORTED_PLATFORMS=(ironclaw zeroclaw openfang openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw maxclaw hiclaw clawteam nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai swarms aider rtl-claw)
 fi
 
 # Full ordered list for report tables (all 24 platforms)
-ALL_PLATFORMS=(ironclaw zeroclaw openfang openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw maxclaw hiclaw clawteam nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai autogen swarms aider rtl-claw)
+ALL_PLATFORMS=(ironclaw zeroclaw openfang openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw maxclaw hiclaw clawteam nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai swarms aider rtl-claw)
 
 # ============================================================
 # Rust Platforms: ironclaw, zeroclaw
@@ -844,10 +844,10 @@ done
 
 # ============================================================
 # Python Platforms (External): smolagents, langgraph, mcp-agent,
-#   crewai, autogen, swarms, aider
+#   crewai, swarms, aider
 # ============================================================
 
-for platform in smolagents langgraph mcp-agent crewai autogen swarms aider; do
+for platform in smolagents langgraph mcp-agent crewai swarms aider; do
     # External frameworks at ../PLATFORM; aider inside coding-agents/
     if [ "$platform" = "aider" ]; then
         platform_path="$ALLCLAWS_DIR/coding-agents/cli-agents/$platform"
@@ -905,7 +905,6 @@ for platform in smolagents langgraph mcp-agent crewai autogen swarms aider; do
             langgraph)  import_stmt="import langgraph";  import_desc="import langgraph" ;;
             mcp-agent)  import_stmt="import mcp_agent";   import_desc="import mcp_agent" ;;
             crewai)     import_stmt="import crewai";      import_desc="import crewai" ;;
-            autogen)    import_stmt="import autogen";     import_desc="import autogen" ;;
             swarms)     import_stmt="import swarms";      import_desc="import swarms" ;;
             aider)      import_stmt="import aider";       import_desc="import aider" ;;
             *)          import_stmt=""; import_desc="" ;;

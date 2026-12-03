@@ -32,7 +32,7 @@ AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注�
 
 **跟踪的 35 个平台 + 7 个 Agent Harness 生态：**
 - **Claw 生态（11 个）：** OpenClaw、ClawTeam、GoClaw、IronClaw、Maxclaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、Hermes-Agent、Claw-AI-Lab
-- **外部框架（18 个）：** SmolAgents、LangGraph、CrewAI、AutoGen、Swarms、OpenAgents、OpenFang、Kimi Code、AgentScope、Eliza、Agent Zero、PraisonAI、Rocketride、OpenWorker、Dify、MetaGPT、Qwen-Agent、browser-use
+- **外部框架（17 个）：** SmolAgents、LangGraph、CrewAI、Swarms、OpenAgents、OpenFang、Kimi Code、AgentScope、Eliza、Agent Zero、PraisonAI、Rocketride、OpenWorker、Dify、MetaGPT、Qwen-Agent、browser-use
 - **CLI 编程代理（4 个）：** aider、copilot-cli、reasonix、codex
 - **人类数字孪生（1 个）：** openhuman
 - **Agent Harnesses & Toolchains（7 个）：** UltraWorkers（claw-code 等）、HarnessX（Darwin Agent）、OmniCoreAgent、Harmonist（GammaLab）、SIA（hexo-ai）、DeepSeek Harness（dsh）、Pi
@@ -63,7 +63,7 @@ AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注�
 
 ### 关于外部框架
 
-LangGraph、CrewAI、AutoGen、SmolAgents、Swarms、OpenAgents、OpenFang、AgentScope、Eliza、Agent Zero、PraisonAI 和 Rocketride 代表行业标准和参考实现。我们分析它们是为了了解更广泛的生态系统模式，并与 claw 生态创新进行比较。
+LangGraph、CrewAI、SmolAgents、Swarms、OpenAgents、OpenFang、AgentScope、Eliza、Agent Zero、PraisonAI 和 Rocketride 代表行业标准和参考实现。我们分析它们是为了了解更广泛的生态系统模式，并与 claw 生态创新进行比较。
 
 **理由：** 仅跟踪 claw 生态平台会产生盲点。外部框架经常开创模式（MCP 原生、图编排），这些模式后来会影响或与 claw 平台竞争。
 

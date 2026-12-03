@@ -37,7 +37,7 @@ The initial phase of AllClaws catalogued 34 platforms (reaching 35 by August 202
 - **Claw Ecosystem (11):** OpenClaw, ClawTeam, GoClaw, IronClaw, Maxclaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
 - **CLI Coding Agents (4):** aider, copilot-cli, reasonix, codex
 - **Human Digital Twin (1):** openhuman
-- **External Frameworks (17):** SmolAgents, LangGraph, CrewAI, AutoGen, Swarms, OpenAgents, OpenFang, kimi-code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, MetaGPT, Qwen-Agent
+- **External Frameworks (16):** SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, OpenFang, kimi-code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, MetaGPT, Qwen-Agent
 
 ### 2. MCP Ecosystem Deep-Dive
 
@@ -365,7 +365,7 @@ New platforms may be added based on:
 | ClawTeam | Apr 14, 2026 | 19.7K | ⚠️ Review Q3 2026 |
 | GoClaw | Apr 27, 2026 | 3.2K | ⚠️ Review Q3 2026 |
 | MaxClaw | May 5, 2026 | 228 | ⚠️ Low impact, review Q3 2026 |
-| AutoGen | Apr 6, 2026 | 58.5K | ⚠️ Maintenance mode, review Q4 2026 |
+| AutoGen | — | 58.5K | **Archived upstream October 2026; removed 2026-12-03 (governance §5.0)** |
 
 **Archiving criteria:** Projects with no commits for 6+ months and no strategic significance may be archived (removing submodule, noting in history). Archived projects remain in documentation for historical comparison.
 

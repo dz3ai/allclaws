@@ -18,7 +18,6 @@
 | **LangGraph** | Python/TS | N/A | 有状态多代理工作流 | 完整 |
 | **mcp-agent** | Python | ~8.2k | MCP 原生代理 | 完整 |
 | **CrewAI** | Python | N/A | 角色扮演自主代理 | 完整 |
-| **AutoGen** | Python | N/A | 多代理对话 | 完整 |
 | **Swarms** | Python | ~5k | 企业编排 | 完整 |
 | **OpenAgents** | TypeScript | N/A | 分布式代理网络 | 摘要 |
 | **OpenWorker** | Python/Rust/TS | ~9.8k | 桌面原生代理协作者 | 完整 |
@@ -240,63 +239,9 @@ CrewAI 的**角色扮演**范式与 ClawTeam 的**领导-工作者**模式形成
 
 ---
 
-## 5. AutoGen (Microsoft)
+## 5. AutoGen（微软）
 
-**状态：** 活跃 | **语言：** Python | **仓库：** [github.com/microsoft/autogen](https://github.com/microsoft/autogen)
-
-### 概述
-
-AutoGen 是微软研究院的多代理对话框架。它使代理能够通过对话相互沟通来解决问题，支持人在环路交互和代码执行。
-
-### 关键原则
-
-- **基于对话** — 代理通过消息沟通
-- **人在环路** — 人类可以加入对话
-- **代码执行** — 在 Docker 中安全执行代码
-- **多模态** — 文本、图像、代码
-- **LLM 灵活性** — 适用于各种 LLM 提供商
-
-### 架构
-
-```python
-# AutoGen 使用模式
-from autogen import AssistantAgent, UserProxyAgent
-
-assistant = AssistantAgent(
-    name="assistant",
-    llm_config={"model": "gpt-4"}
-)
-
-user_proxy = UserProxyAgent(
-    name="user",
-    code_execution_config={"use_docker": True}
-)
-
-user_proxy.initiate_chat(
-    assistant,
-    message="解决这个编码问题"
-)
-```
-
-**核心组件：**
-- **Agent** — 具有配置的对话实体
-- **Conversation** — 代理之间的消息序列
-- **UserProxyAgent** — 人类代表
-- **CodeExecutor** — 安全代码执行环境
-
-### 与多代理平台的比较
-
-| 方面 | AutoGen | ClawTeam | CrewAI |
-|------|---------|----------|--------|
-| **沟通** | 对话消息 | 收件箱系统 | 直接调用 |
-| **人类角色** | UserProxy 代理 | 与代理分离 | 可选批准 |
-| **代码执行** | 内置 Docker | 通过代理工具 | 通过代理工具 |
-
-### 战略价值
-
-AutoGen 代表多代理协调的**对话**方法，与 ClawTeam 的**任务队列**和 CrewAI 的**基于角色**方法不同。微软研究院的支持使其成为重要的行业参考。
-
----
+**状态：** 上游于 2026 年 10 月归档（最终版 0.7.5；4 月起进入维护模式）。已于 Q4 2026 治理评审（2026-12-03，`docs/governance.md` §5.0）退出目录；见 [platform_comparison.zh-CN.md](platform_comparison.zh-CN.md) 历史附录。引用 AutoGen 的研究报告保持原样。
 
 ## 6. Swarms
 
@@ -612,7 +557,6 @@ Qwen-Agent 代表**模型耦合框架**范式——有意识地为单一模型�
 | **LangGraph** | 云 | 图 | 企业 | 多 |
 | **mcp-agent** | 云 | MCP | 两者 | 单一 |
 | **CrewAI** | 混合 | 自定义 | 两者 | 多 |
-| **AutoGen** | 云 | 对话 | 两者 | 多 |
 | **Swarms** | 云 | 自定义 | 企业 | 多 |
 | **OpenAgents** | 云 | 自定义 | 企业 | 多 |
 | **OpenWorker** | 桌面 | MCP | 个人 | 单一 |
@@ -623,7 +567,7 @@ Qwen-Agent 代表**模型耦合框架**范式——有意识地为单一模型�
 ### 关键见解
 
 1. **MCP 生态** — mcp-agent 和 OpenWorker 代表 MCP 原生方法；claw 平台将 MCP 添加为适配器。Qwen-Agent 确认 MCP 采用是跨生态的，不仅是西方现象。
-2. **多代理模式** — 六种不同的模式：对话式（AutoGen）、基于角色（CrewAI）、领导-工作者（ClawTeam）、基于图（LangGraph）、SOP 角色层级（MetaGPT）和可视化管道（Dify）。
+2. **多代理模式** — 六种不同的模式：对话式（AutoGen，2026 年 10 月归档）、基于角色（CrewAI）、领导-工作者（ClawTeam）、基于图（LangGraph）、SOP 角色层级（MetaGPT）和可视化管道（Dify）。
 3. **企业 vs 个人** — 企业编排（LangGraph、Swarms、Dify）和个人/桌面助手（SmolAgents、mcp-agent、OpenWorker）之间存在明显分歧。
 4. **语言分化** — Python 主导外部框架；TypeScript 正在增长（OpenAgents、Dify web 层）；Rust 出现在专用组件中（OpenWorker STT）。
 5. **压缩即架构** — OpenWorker（OPE-27）将上下文压缩视为一等架构关注点——跟踪集中最复杂的方法。
@@ -653,7 +597,7 @@ Qwen-Agent 代表**模型耦合框架**范式——有意识地为单一模型�
 - **LangGraph** 领导基于图的编排
 - **mcp-agent** 是 MCP 参考实现
 - **CrewAI** 开创了基于角色的多代理系统
-- **AutoGen** 代表对话式代理协调
+- **AutoGen**（上游 2026 年 10 月归档；2026-12-03 退出目录）代表对话式代理协调
 - **Swarms** 专注于 Python 企业编排
 - **OpenAgents** 探索分布式云部署
 - **OpenWorker** 展示了桌面原生、审批门控的协作，具有最复杂的压缩架构（OPE-27）

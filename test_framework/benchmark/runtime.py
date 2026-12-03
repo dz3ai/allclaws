@@ -28,7 +28,6 @@ _PYTHON_IMPORTS = {
     "smolagents": ("import smolagents", "import smolagents"),
     "langgraph": ("import langgraph", "import langgraph"),
     "crewai": ("import crewai", "import crewai"),
-    "autogen": ("import autogen", "import autogen"),
     "swarms": ("import swarms", "import swarms"),
     "aider": ("import aider", "import aider"),
     # China ecosystem (Q3-6)
@@ -469,7 +468,7 @@ class RuntimeBenchmark:
     def _run_python_platforms(self):
         internal = ["clawteam", "nanobot", "hermes-agent", "claw-ai-lab"]
         external = ["smolagents", "langgraph",
-                    "crewai", "autogen", "swarms", "aider",
+                    "crewai", "swarms", "aider",
                     "metagpt", "qwen-agent", "agentscope",
                     "agent-zero", "praisonai", "openworker"]
         for p in internal + external:

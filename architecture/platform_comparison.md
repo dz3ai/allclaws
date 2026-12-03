@@ -42,7 +42,7 @@ The 35 platforms divide into four groups:
 | Field | Description | Examples |
 |-------|-------------|----------|
 | **Personal-Force-Multiplier** | Single user or small team; CLI-first; local deployment | OpenClaw, Nanobot, SmolAgents, Maxclaw, ZeroClaw, NanoClaw, aider, copilot-cli, codex |
-| **Enterprise-Automation** | Multi-user; cloud-deployed; governance focus | GoClaw, LangGraph, Swarms, HiClaw, CrewAI, AutoGen |
+| **Enterprise-Automation** | Multi-user; cloud-deployed; governance focus | GoClaw, LangGraph, Swarms, HiClaw, CrewAI |
 | **Personal/Enterprise (Hybrid)** | Spans both paradigms | IronClaw |
 | **Academic** | Research and education focused | Claw-AI-Lab, openhuman |
 
@@ -677,7 +677,7 @@ graph TB
 
 ---
 
-## Part 2: External Frameworks (18 Platforms)
+## Part 2: External Frameworks (17 Platforms)
 
 ---
 
@@ -806,48 +806,6 @@ Python framework for orchestrating role-playing autonomous AI agents. Each agent
 | **State** | In-memory | Git worktrees |
 | **Communication** | Direct messages | Inbox system |
 | **Isolation** | Process-level | Filesystem (worktrees) |
-
----
-
-## AutoGen
-
-**Classification:** Python | Microsoft Research | Enterprise-Automation
-**Repository:** [github.com/microsoft/autogen](https://github.com/microsoft/autogen)
-**Status:** Active
-
-### Overview
-
-Microsoft Research's multi-agent conversation framework. Agents communicate through messages to solve tasks, with human-in-the-loop, Docker code execution, and multi-modal support.
-
-### Key Principles
-
-- Conversation-based agent communication
-- Human-in-the-loop via UserProxy agent
-- Docker-based safe code execution
-- Multi-modal (text, images, code)
-- LLM flexibility
-
-### Core Architecture
-
-- **Language:** Python
-- **Entry Point:** Library import
-- **Architecture Pattern:** Multi-agent (Conversational)
-- **Key Modules:** Agent, Conversation, UserProxyAgent, CodeExecutor (Docker)
-- **MCP Status:** N/A
-- **Deployment:** Cloud
-- **LLM Support:** Various providers
-- **Memory:** Conversation-based state
-- **Database:** Not specified
-- **Security:** Docker code execution sandbox
-- **Testing:** Not specified
-
-### Claw Ecosystem Comparison
-
-| Aspect | AutoGen | ClawTeam | CrewAI |
-|--------|---------|----------|--------|
-| **Communication** | Conversational messages | Inbox system | Direct calls |
-| **Human role** | UserProxy agent | Separate from agents | Optional approval |
-| **Code execution** | Built-in Docker | Via agent tools | Via agent tools |
 
 ---
 
@@ -1097,6 +1055,8 @@ graph TB
 | **Sandbox** | Local/Docker/E2B | Not specified | Docker |
 | **Multi-tenancy** | Built-in (FastAPI + Redis) | Not specified | Not specified |
 | **LLM Providers** | 8+ | Via LangChain | Various |
+
+*AutoGen was archived upstream in October 2026 and removed from the catalog (historical appendix); this comparison is retained as written.*
 
 ---
 
@@ -1740,7 +1700,6 @@ graph TD
 | SmolAgents | Python | Personal-Force-Multiplier | ~26.7K |
 | LangGraph | Python/TypeScript | Enterprise-Automation | N/A |
 | CrewAI | Python | Enterprise-Automation | N/A |
-| AutoGen | Python | Enterprise-Automation | N/A |
 | Swarms | Python | Enterprise-Automation | ~5K |
 | OpenAgents | TypeScript | Enterprise-Automation | N/A |
 | AgentScope | Python 3.11+ | Personal/Enterprise (Hybrid) | ~25.8K |
@@ -1770,7 +1729,7 @@ graph TD
 | **Resistant** | NanoClaw |
 | **None** | ClawTeam, Maxclaw, Nanobot |
 | **MCP server** | browser-use |
-| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, AutoGen, Swarms, OpenAgents, aider, reasonix, openhuman, codex, agent-zero, praisonai, Dify, MetaGPT, Qwen-Agent |
+| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, reasonix, openhuman, codex, agent-zero, praisonai, Dify, MetaGPT, Qwen-Agent |
 
 ### Architecture Pattern Matrix
 
@@ -1781,7 +1740,6 @@ graph TD
 | **Gateway/Teams** | GoClaw |
 | **Manager-Workers** | HiClaw |
 | **Role-based multi-agent** | CrewAI |
-| **Conversational multi-agent** | AutoGen |
 | **Async orchestration** | Swarms |
 | **Distributed network** | OpenAgents |
 | **Graph-orchestration** | LangGraph |
@@ -1822,7 +1780,6 @@ graph TD
 | SmolAgents | Hybrid | Not specified | E2B sandbox |
 | LangGraph | Cloud | Not specified | Not specified |
 | CrewAI | Hybrid | Not specified | Not specified |
-| AutoGen | Cloud | Not specified | Docker |
 | Swarms | Cloud | Not specified | Not specified |
 | OpenAgents | Cloud (distributed) | Not specified | Not specified |
 | AgentScope | Hybrid (local + FastAPI) | Redis (optional) / in-memory | Docker / E2B |
@@ -1839,7 +1796,7 @@ graph TD
 | rocketride-server | Docker + server | 8+ vector databases | Docker |
 | browser-use | Local / Cloud sandbox | None (cloud persistence) | Chromium sandbox |
 
-### Full 34-Platform Comparison Table
+### Full 33-Platform Comparison Table
 
 | Platform | Language | Stars | MCP | Architecture | Deployment | Field |
 |----------|----------|-------|-----|-------------|------------|-------|
@@ -1857,7 +1814,6 @@ graph TD
 | SmolAgents | Python | ~26.7K | N/A | Code generation | Hybrid | Personal |
 | LangGraph | Py/TS | N/A | N/A | Graph-orchestration | Cloud | Enterprise |
 | CrewAI | Python | N/A | N/A | Role-based | Hybrid | Enterprise |
-| AutoGen | Python | N/A | N/A | Conversational | Cloud | Enterprise |
 | Swarms | Python | ~5K | N/A | Async orchestration | Cloud | Enterprise |
 | OpenAgents | TypeScript | N/A | N/A | Distributed | Cloud | Enterprise |
 | AgentScope | Python | ~25.8K | Native | Event-driven multi-agent | Hybrid | Personal/Enterprise |
@@ -1882,6 +1838,7 @@ Platforms leave the catalog under `docs/governance.md` §5 and are recorded here
 | Platform | Final release / last commit | Left the catalog | Rule | Note |
 |---|---|---|---|---|
 | kimi-cli | 1.52.0 (final; archived upstream 2026-09-21, superseded by kimi-code) | 2026-12-03 | §5.0 upstream archival | Python CLI coding agent with ACP support (~8.8K stars at tracking). Driver `longrun/drivers/kimi_cli.py` removed with it; its successor kimi-code stays tracked. |
+| AutoGen | 0.7.5 (final; archived upstream October 2026 — "AutoGen is archived and no longer maintained") | 2026-12-03 | §5.0 upstream archival | Microsoft Research's multi-agent conversation framework (58.5K stars at tracking), in maintenance mode since April 2026. No submodule; its config.json and runtime-benchmark entries are removed. Cited by 10 research reports, which stay as written. |
 
 ---
 

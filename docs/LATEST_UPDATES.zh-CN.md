@@ -566,13 +566,6 @@ kimi-code 是 MoonshotAI 的下一代代理框架。TypeScript monorepo，具有
 - 多代理协调
 - 企业用例
 
-### AutoGen
-**Python | 微软起源**
-
-- 对话式代理框架
-- 多代理对话模式
-- 企业集成
-
 ### Swarms
 **Python | ~5000 星 | 企业重点**
 
@@ -749,7 +742,7 @@ Rocketride 是由 nearai 为 near.ai 平台开发的基于 TypeScript 的代理�
 | **主要关注点** | 速度、成本 | 治理、合规 |
 | **部署** | 本地、单用户 | 云、多租户 |
 | **工具访问** | CLI、直接执行 | MCP、协议 |
-| **示例** | OpenClaw、Nanobot、SmolAgents、Maxclaw、IronClaw、ZeroClaw、NanoClaw | LangGraph、Swarms、HiClaw、GoClaw、CrewAI、AutoGen、AgentScope |
+| **示例** | OpenClaw、Nanobot、SmolAgents、Maxclaw、IronClaw、ZeroClaw、NanoClaw | LangGraph、Swarms、HiClaw、GoClaw、CrewAI、AgentScope |
 
 ---
 
@@ -771,7 +764,6 @@ Rocketride 是由 nearai 为 near.ai 平台开发的基于 TypeScript 的代理�
 | SmolAgents | ~26.7 万 | Python | N/A | 个人 |
 | LangGraph | N/A | Py/TS | N/A | 企业 |
 | CrewAI | N/A | Python | N/A | 企业 |
-| AutoGen | N/A | Python | N/A | 企业 |
 | Swarms | ~5000 | Python | N/A | 企业 |
 | OpenAgents | N/A | TypeScript | N/A | 企业 |
 | OpenFang | 约 17.6K | Rust | 适配器 | 个人 |

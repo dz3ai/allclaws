@@ -961,4 +961,4 @@ AllClaws 现在跟踪 **20 个平台**，涵盖 claw 生态和外部框架：
 **本文档**（13 个平台）：OpenClaw、ClawTeam、GoClaw、IronClaw、Maxclaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、QuantumClaw、Hermes-Agent、RTL-CLAW、Claw-AI-Lab
 
 **另请参阅：**
-- **[external_frameworks.md](external_frameworks.md)** — SmolAgents、LangGraph、mcp-agent、CrewAI、AutoGen、Swarms、OpenAgents
+- **[external_frameworks.md](external_frameworks.md)** — SmolAgents、LangGraph、mcp-agent、CrewAI、Swarms、OpenAgents（AutoGen 已于 2026-12-03 移除）

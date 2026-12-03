@@ -566,13 +566,6 @@ kimi-code is MoonshotAI's next-generation agent framework. A TypeScript monorepo
 - Multi-agent coordination
 - Enterprise use cases
 
-### AutoGen
-**Python | Microsoft origin**
-
-- Conversational agent framework
-- Multi-agent dialogue patterns
-- Enterprise integration
-
 ### Swarms
 **Python | ~5K stars | Enterprise focus**
 
@@ -749,7 +742,7 @@ Rocketride is a TypeScript-based agent server developed by nearai for the near.a
 | **Primary Concern** | Speed, cost | Governance, compliance |
 | **Deployment** | Local, single-user | Cloud, multi-tenant |
 | **Tool Access** | CLI, direct execution | MCP, protocols |
-| **Examples** | OpenClaw, Nanobot, SmolAgents, Maxclaw, IronClaw, ZeroClaw, NanoClaw | LangGraph, Swarms, HiClaw, GoClaw, CrewAI, AutoGen, AgentScope |
+| **Examples** | OpenClaw, Nanobot, SmolAgents, Maxclaw, IronClaw, ZeroClaw, NanoClaw | LangGraph, Swarms, HiClaw, GoClaw, CrewAI, AgentScope |
 
 ---
 
@@ -771,7 +764,6 @@ Rocketride is a TypeScript-based agent server developed by nearai for the near.a
 | SmolAgents | ~26.7K | Python | N/A | Personal |
 | LangGraph | N/A | Py/TS | N/A | Enterprise |
 | CrewAI | N/A | Python | N/A | Enterprise |
-| AutoGen | N/A | Python | N/A | Enterprise |
 | Swarms | ~5K | Python | N/A | Enterprise |
 | OpenAgents | N/A | TypeScript | N/A | Enterprise |
 | OpenFang | ~17.6K | Rust | Adapter | Personal |
