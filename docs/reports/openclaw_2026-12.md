@@ -1,0 +1,799 @@
+# OpenClaw - TypeScript AI Agent Platform - Update Report
+
+**Generated:** 2026-12-01 23:33:26
+**Tracking Period:** 2026-11-20 to 2026-12-01
+
+## Recent Commits
+
+### fix: open the dashboard in a compatible installed browser (#200840)
+- **Date:** 2026-12-01
+- **Author:** RoboClaw
+- **Commit:** c2a8481d5ff400af9960590015e149cd76dea084
+### refactor(ios): remove duplicate screenshot history (#210056)
+- **Date:** 2026-12-01
+- **Author:** Vincent Koc
+- **Commit:** 3e5838122b7cf0949e1800f8cc6ac07bfc310d62
+### fix(macos): use the selected config when hosting a Gateway (#209981)
+- **Date:** 2026-12-01
+- **Author:** Vincent Koc
+- **Commit:** b255bb6af930e02d34a104bacf6e8738467319a4
+### feat(macos): sign in with my Tailscale account on a saved Serve Gateway (#210053)
+- **Date:** 2026-12-01
+- **Author:** Ayaan Zaidi
+- **Commit:** 8e127bfbb0cac6f19d0950234fb840fc593a76ff
+### fix(test): make retired generation recovery assertion decisive (#207056)
+- **Date:** 2026-12-01
+- **Author:** Vincent Koc
+- **Commit:** 6e1b15f8c0508b870700d440515a5c33ede2e6f5
+### fix: let Runway Aleph edit larger local clips (#210010)
+- **Date:** 2026-12-01
+- **Author:** RoboClaw
+- **Commit:** 42532765286bed615a58bf1322950658720748ea
+### fix(ci): align Code Mode completion error expectation (#210048)
+- **Date:** 2026-12-01
+- **Author:** Vincent Koc
+- **Commit:** 079a537cae7dfcfc6a8dec8f9767bff41643ed55
+### fix: release stale worker routes after Gateway model catalog reloads (#210033)
+- **Date:** 2026-12-01
+- **Author:** Vincent Koc
+- **Commit:** 47d98d69c53999e225097c6b1c5645974adff1ca
+### fix(pr): report partial worktree cleanup (#210030)
+- **Date:** 2026-12-01
+- **Author:** Vincent Koc
+- **Commit:** d19f6db9740d1ec65f973d09b24929ff09f16310
+### improve(models): recommend Step 5 instead of its preview
+- **Date:** 2026-12-01
+- **Author:** RoboClaw
+- **Commit:** be2e5a75ce2040c660b770875559e8a92c79cf2d
+### fix(ios): speak complete replies from chat history (#210017)
+- **Date:** 2026-12-01
+- **Author:** Vincent Koc
+- **Commit:** 3c8d8bd04fc8be9e6e8155997a8ad78a6d83c670
+### fix: show a steered person the missing-answer or failure notice when an automatic turn ends silent (
+- **Date:** 2026-12-01
+- **Author:** Ayaan Zaidi
+- **Commit:** b364ffc1834dcf6aa047184e394679c98af55619
+### fix: preserve ClawRouter hosted-search JSON replies (#210029)
+- **Date:** 2026-12-01
+- **Author:** Daniel
+- **Commit:** e3644a17d1e03da44e272b2a66bfba5b0e7f1e15
+### fix(test): wait for native Stop fixture settlement (#210031)
+- **Date:** 2026-12-01
+- **Author:** Vincent Koc
+- **Commit:** 42d04f32d6b17d3b06ff12277b825f55264d03c4
+### improve(ci): skip runtime builds for changed-file routing tests (#210022)
+- **Date:** 2026-12-01
+- **Author:** Vincent Koc
+- **Commit:** d06f242def85d73b144a8fec579db987eb0f4207
+### feat(ios): sign in with my Tailscale account on a Serve Gateway (#163765)
+- **Date:** 2026-12-01
+- **Author:** Vitor Cepeda Lopes
+- **Commit:** 864c7aa621faa77228bdfe483353f7f67b6c7d70
+### improve(test): skip spawn setup for listing checks (#210023)
+- **Date:** 2026-12-01
+- **Author:** Vincent Koc
+- **Commit:** 9d3aa33922aefa7cc8a82e2aa8eacde027333de2
+### test(outbound): remove unused legacy row default (#207652)
+- **Date:** 2026-12-01
+- **Author:** Vincent Koc
+- **Commit:** b6134bf0019bea81a34f6900a963591c96e1c51b
+### fix(sessions): skip agent databases that do not exist yet in cold storage (#210007)
+- **Date:** 2026-12-01
+- **Author:** Ayaan Zaidi
+- **Commit:** c31951ede8b91daf2f1b67fa917ebdae3e5b54a8
+### chore(ci): refresh measured test costs (#209987)
+- **Date:** 2026-12-01
+- **Author:** Vincent Koc
+- **Commit:** ec2178aa700804b062fdadbccd0f33da3ee49ad5
+... and more (showing recent 20 commits)
+
+## Recent Releases
+
+### v2026.12.1-beta.4
+- **Date:** 2026-12-01
+- **Description:** OpenClaw v2026.12.1-beta.4
+### v2026.12.1-beta.3
+- **Date:** 2026-11-30
+- **Description:** openclaw 2026.12.1-beta.3
+### v2026.12.1-beta.2
+- **Date:** 2026-11-28
+- **Description:** OpenClaw 2026.12.1-beta.2
+### v2026.12.1-beta.1
+- **Date:** 2026-11-27
+- **Description:** OpenClaw v2026.12.1-beta.1
+### v2026.11.13
+- **Date:** 2026-11-30
+- **Description:** OpenClaw v2026.11.13
+
+## Documentation Updates
+
+- **docs/cli/dashboard.md** - Updated: 2026-12-01
+- **docs/platforms/mac/bundled-gateway.md** - Updated: 2026-12-01
+- **docs/platforms/mac/remote.md** - Updated: 2026-12-01
+- **docs/providers/runway.md** - Updated: 2026-12-01
+- **docs/reference/scripts/pr-tooling.md** - Updated: 2026-12-01
+- **docs/ci.md** - Updated: 2026-12-01
+- **docs/gateway/configuration/hot-reload.md** - Updated: 2026-12-01
+- **docs/ci/capacity.md** - Updated: 2026-12-01
+- **docs/auth-credential-semantics.md** - Updated: 2026-12-01
+- **docs/ci/local-proof.md** - Updated: 2026-12-01
+- **docs/reference/test/remote-proof.md** - Updated: 2026-12-01
+- **docs/channels/telegram.md** - Updated: 2026-12-01
+- **docs/channels/telegram/messaging.md** - Updated: 2026-12-01
+- **docs/plugins/sdk-channel-outbound.md** - Updated: 2026-12-01
+- **docs/web/notifications.md** - Updated: 2026-12-01
+- **docs/tools/index.md** - Updated: 2026-12-01
+- **docs/logging.md** - Updated: 2026-12-01
+- **docs/install/updating.md** - Updated: 2026-12-01
+- **src/update/AGENTS.md** - Updated: 2026-12-01
+- **docs/concepts/user-model.md** - Updated: 2026-12-01
+- **apps/linux/README.md** - Updated: 2026-12-01
+- **docs/gateway/doctor/config-migrations.md** - Updated: 2026-12-01
+- **docs/plugins/sdk-channel-inbound.md** - Updated: 2026-12-01
+- **docs/reference/transcript-hygiene.md** - Updated: 2026-12-01
+- **docs/reference/session-management-compaction/maintenance.md** - Updated: 2026-12-01
+- **docs/concepts/managed-worktrees.md** - Updated: 2026-12-01
+- **docs/ci/runners.md** - Updated: 2026-12-01
+- **docs/concepts/models.md** - Updated: 2026-11-30
+- **docs/gateway/config-agents/models.md** - Updated: 2026-11-30
+- **docs/plugins/message-presentation.md** - Updated: 2026-11-30
+- **docs/tools/progress-card.md** - Updated: 2026-12-01
+- **docs/concepts/typing-indicators.md** - Updated: 2026-12-01
+- **CHANGELOG/Unreleased.md** - Updated: 2026-12-01
+- **docs/cli/config.md** - Updated: 2026-12-01
+- **docs/gateway/configuration/config-rpc.md** - Updated: 2026-12-01
+- **docs/concepts/experimental-features.md** - Updated: 2026-11-30
+- **docs/tools/exec.md** - Updated: 2026-11-30
+- **docs/concepts/multi-user.md** - Updated: 2026-11-30
+- **docs/concepts/model-failover.md** - Updated: 2026-12-01
+- **docs/web/control-ui.md** - Updated: 2026-12-01
+- **docs/platforms/android.md** - Updated: 2026-12-01
+- **CHANGELOG.md** - Updated: 2026-11-30
+- **CHANGELOG/2026.11.13.md** - Updated: 2026-11-30
+- **CHANGELOG/records/2026.11.13.md** - Updated: 2026-11-30
+- **docs/releases/2026.11.13.md** - Updated: 2026-11-30
+- **docs/releases/index.md** - Updated: 2026-11-30
+- **docs/channels/pairing.md** - Updated: 2026-11-30
+- **docs/plugins/sdk-channel-plugins/approvals.md** - Updated: 2026-11-30
+- **docs/nodes/talk.md** - Updated: 2026-12-01
+- **docs/start/wizard.md** - Updated: 2026-12-01
+- **docs/tools/ask-user.md** - Updated: 2026-12-01
+- **docs/gateway/protocol/rpc-session-control.md** - Updated: 2026-12-01
+- **docs/cli/templates.md** - Updated: 2026-11-30
+- **src/templates/fixtures/delegating-agent/CLAW.md** - Updated: 2026-11-30
+- **src/templates/fixtures/incident-response/CLAW.md** - Updated: 2026-11-30
+- **test/fixtures/templates/project-v1/CLAW.md** - Updated: 2026-11-30
+- **docs/web/control-ui/chat.md** - Updated: 2026-12-01
+- **docs/concepts/compaction.md** - Updated: 2026-12-01
+- **apps/android/README.md** - Updated: 2026-12-01
+- **docs/platforms/ios.md** - Updated: 2026-12-01
+- **docs/reference/session-management-compaction/schema.md** - Updated: 2026-12-01
+- **docs/web/control-ui/sessions-and-sidebar.md** - Updated: 2026-12-01
+- **docs/gateway/config-extensions.md** - Updated: 2026-12-01
+- **docs/tools/mcp.md** - Updated: 2026-12-01
+- **docs/gateway/operator-scopes.md** - Updated: 2026-11-30
+- **docs/gateway/tailscale.md** - Updated: 2026-11-30
+- **CHANGELOG/2026.11.5.md** - Updated: 2026-11-30
+- **docs/providers/architect-inference.md** - Updated: 2026-11-30
+- **docs/providers/index.md** - Updated: 2026-11-30
+- **docs/providers/liquid-ai.md** - Updated: 2026-11-30
+- **docs/releases/2026.11.5.md** - Updated: 2026-11-30
+- **docs/gateway/protocol/rpc-talk-config-and-agents.md** - Updated: 2026-12-01
+- **docs/plugins/sdk-provider-plugins/voice-and-audio.md** - Updated: 2026-12-01
+- **docs/web/tui.md** - Updated: 2026-12-01
+- **docs/help/testing-live/media-providers.md** - Updated: 2026-12-01
+- **docs/tools/video-generation.md** - Updated: 2026-12-01
+- **docs/plugins/tool-plugins.md** - Updated: 2026-12-01
+- **docs/cli/update/status-and-history.md** - Updated: 2026-12-01
+- **docs/cli/skills.md** - Updated: 2026-12-01
+- **docs/platforms/linux.md** - Updated: 2026-12-01
+- **.agents/skills/release-openclaw-maintainer/references/validation.md** - Updated: 2026-11-30
+- **docs/nodes/talk/client-ui.md** - Updated: 2026-12-01
+- **docs/automation/cron-jobs/payloads.md** - Updated: 2026-12-01
+- **docs/providers/elevenlabs.md** - Updated: 2026-12-01
+- **docs/nodes/session-hosting.md** - Updated: 2026-12-01
+- **docs/providers/google-ai-ultra-plan.md** - Updated: 2026-11-30
+- **docs/concepts/context-engine.md** - Updated: 2026-12-01
+- **docs/gateway/openshell.md** - Updated: 2026-12-01
+- **packages/gateway-protocol/CHANGELOG.md** - Updated: 2026-12-01
+- **docs/cli/mcp/transports.md** - Updated: 2026-11-30
+- **docs/concepts/messages.md** - Updated: 2026-11-30
+- **docs/plugins/codex-harness/runtime-behavior.md** - Updated: 2026-11-30
+- **docs/cli/acp.md** - Updated: 2026-11-30
+- **docs/automation/cron-jobs/managing-jobs.md** - Updated: 2026-11-30
+- **docs/cli/agent.md** - Updated: 2026-11-30
+- **docs/cli/doctor/checks.md** - Updated: 2026-11-30
+- **docs/plugins/codex-harness-reference/approval-and-sandbox.md** - Updated: 2026-11-30
+- **docs/providers/google.md** - Updated: 2026-11-30
+- **docs/providers/ollama/setup.md** - Updated: 2026-11-30
+- **docs/install/installer.md** - Updated: 2026-11-30
+- **docs/channels/discord/access-control.md** - Updated: 2026-11-30
+- **docs/reference/scripts/remote-gates.md** - Updated: 2026-11-30
+- **docs/cli/gateway/service.md** - Updated: 2026-11-30
+- **docs/automation/cron-jobs/schedules.md** - Updated: 2026-11-30
+- **docs/platforms/windows.md** - Updated: 2026-11-30
+- **docs/cli/update.md** - Updated: 2026-11-30
+- **docs/gateway/postgresql.md** - Updated: 2026-11-30
+- **docs/plugins/codex-harness-reference/timeouts.md** - Updated: 2026-11-30
+- **docs/concepts/memory-architecture.md** - Updated: 2026-11-30
+- **docs/concepts/memory-provenance.md** - Updated: 2026-11-30
+- **docs/gateway/security/tool-permissions.md** - Updated: 2026-11-30
+- **docs/automation/cron-jobs/how-it-works.md** - Updated: 2026-11-30
+- **docs/nodes/audio.md** - Updated: 2026-11-30
+- **docs/gateway/cli-backends.md** - Updated: 2026-11-30
+- **docs/cli/cron.md** - Updated: 2026-11-30
+- **docs/cli/doctor/running.md** - Updated: 2026-11-30
+- **docs/ci/scope-and-routing/selection.md** - Updated: 2026-11-30
+- **docs/tools/chrome-extension.md** - Updated: 2026-11-30
+- **docs/concepts/queue-steering.md** - Updated: 2026-11-30
+- **test/fixtures/agents/prompt-snapshots/codex-runtime-happy-path/telegram-direct-codex-message-tool.md** - Updated: 2026-11-30
+- **docs/ci/watching-runs.md** - Updated: 2026-11-30
+- **docs/gateway/restart-recovery.md** - Updated: 2026-11-30
+- **docs/reference/database-schemas/layout.md** - Updated: 2026-11-30
+- **docs/concepts/retry.md** - Updated: 2026-11-30
+- **docs/ci/adaptive-testing.md** - Updated: 2026-11-30
+- **docs/providers/ollama/recipes.md** - Updated: 2026-11-30
+- **docs/tools/goal.md** - Updated: 2026-11-30
+- **apps/ios/DESIGN.md** - Updated: 2026-11-30
+- **docs/providers/vllm.md** - Updated: 2026-11-29
+- **docs/reference/session-management-compaction/compaction.md** - Updated: 2026-11-30
+- **docs/web/control-ui/connect-and-pair.md** - Updated: 2026-11-30
+- **docs/plugins/feature-plugins.md** - Updated: 2026-11-29
+- **docs/plugins/manifest/surfaces.md** - Updated: 2026-11-29
+- **docs/cli/node.md** - Updated: 2026-11-30
+- **docs/nodes/node-host.md** - Updated: 2026-11-30
+- **docs/refactor/conversation-transcript-ownership.md** - Updated: 2026-11-30
+- **docs/tools/subagents/announce.md** - Updated: 2026-11-30
+- **docs/plugins/sdk-provider-plugins.md** - Updated: 2026-11-30
+- **docs/install/updating/implementation-background.md** - Updated: 2026-11-30
+- **docs/plugins/knowledge/ingestion.md** - Updated: 2026-11-29
+- **docs/plugins/knowledge/tools.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-capture/references/identity.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-capture/references/publication.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-claim-consolidation/references/identity.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-claim-consolidation/references/publication.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-correct/references/identity.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-correct/references/publication.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-entities/references/identity.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-entities/references/publication.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-ingest/references/identity.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-ingest/references/publication.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-meeting-ingest/references/identity.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-meeting-ingest/references/publication.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-recall/references/identity.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-source-ingest/references/identity.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-source-ingest/references/publication.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/shared/identity.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/shared/publication.md** - Updated: 2026-11-29
+- **docs/automation/cron-jobs/delivery.md** - Updated: 2026-11-30
+- **docs/plugins/sdk-channel-plugins/sessions-and-bindings.md** - Updated: 2026-11-30
+- **docs/tools/subagents/tool-policy.md** - Updated: 2026-11-30
+- **docs/web/control-ui/settings.md** - Updated: 2026-11-30
+- **docs/concepts/usage-tracking.md** - Updated: 2026-11-30
+- **docs/plugins/sdk-provider-plugins/runtime-hooks.md** - Updated: 2026-11-30
+- **THIRD_PARTY_NOTICES.md** - Updated: 2026-11-30
+- **.agents/skills/plugin-sdk-impact/SKILL.md** - Updated: 2026-11-30
+- **.agents/skills/plugin-sdk-impact/references/bundled-scan.md** - Updated: 2026-11-30
+- **.agents/skills/plugin-sdk-impact/references/querying.md** - Updated: 2026-11-30
+- **.agents/skills/solid/SKILL.md** - Updated: 2026-11-30
+- **.agents/skills/solid/references/components.md** - Updated: 2026-11-30
+- **.agents/skills/solid/references/refactor-checklist.md** - Updated: 2026-11-30
+- **docs/gateway/diagnostics.md** - Updated: 2026-11-30
+- **docs/tools/agent-send.md** - Updated: 2026-11-30
+- **docs/channels/whatsapp.md** - Updated: 2026-11-30
+- **docs/reference/database-schemas/versioning.md** - Updated: 2026-11-30
+- **.agents/skills/openclaw-debugging/SKILL.md** - Updated: 2026-11-30
+- **.agents/skills/openclaw-docker-e2e-authoring/SKILL.md** - Updated: 2026-11-30
+- **.agents/skills/openclaw-test-heap-leaks/SKILL.md** - Updated: 2026-11-30
+- **docs/web/urls.md** - Updated: 2026-11-30
+- **docs/gateway/cloud-workers.md** - Updated: 2026-11-30
+- **docs/plugins/workboard.md** - Updated: 2026-11-30
+- **docs/providers/anthropic.md** - Updated: 2026-11-30
+- **docs/tools/skill-workshop.md** - Updated: 2026-11-30
+- **docs/web/control-ui/feature-reference.md** - Updated: 2026-11-30
+- **docs/tools/skills.md** - Updated: 2026-11-30
+- **docs/web/control-ui/panels.md** - Updated: 2026-11-30
+- **docs/concepts/session-tool.md** - Updated: 2026-11-29
+- **docs/tools/slash-commands.md** - Updated: 2026-11-29
+- **docs/cli/infer.md** - Updated: 2026-11-30
+- **docs/install/bun.md** - Updated: 2026-11-30
+- **docs/gateway/doctor/running.md** - Updated: 2026-11-30
+- **docs/reference/database-schemas/integrity-and-recovery.md** - Updated: 2026-11-30
+- **docs/gateway/config-tools/github-identity.md** - Updated: 2026-11-30
+- **docs/plugins/knowledge/scribes.md** - Updated: 2026-11-30
+- **extensions/knowledge/skills/knowledge-ingest/references/learning.md** - Updated: 2026-11-30
+- **CHANGELOG/2026.11.12.md** - Updated: 2026-11-29
+- **docs/releases/2026.11.12.md** - Updated: 2026-11-29
+- **docs/gateway/protocol/transport.md** - Updated: 2026-11-30
+- **docs/cli/proxy.md** - Updated: 2026-11-30
+- **docs/concepts/session-controller.md** - Updated: 2026-11-30
+- **docs/tools/subagents/operations.md** - Updated: 2026-11-30
+- **docs/gateway/external-apps.md** - Updated: 2026-11-30
+- **docs/gateway/protocol/rpc-system-and-channels.md** - Updated: 2026-11-30
+- **docs/plugins/cli-backend-plugins.md** - Updated: 2026-11-30
+- **docs/concepts/session.md** - Updated: 2026-11-29
+- **docs/concepts/agent-loop.md** - Updated: 2026-11-30
+- **src/agents/AGENTS.md** - Updated: 2026-11-30
+- **docs/tools/subagents/nesting.md** - Updated: 2026-11-30
+- **.agents/skills/release-openclaw-maintainer/SKILL.md** - Updated: 2026-11-30
+- **.agents/skills/release-openclaw-maintainer/references/backport-discovery.md** - Updated: 2026-11-30
+- **.agents/skills/release-openclaw-maintainer/references/hotfix-ledger-management.md** - Updated: 2026-11-30
+- **docs/tools/autoreview.md** - Updated: 2026-11-30
+- **docs/automation/cron-jobs/troubleshooting.md** - Updated: 2026-11-30
+- **CHANGELOG/records/2026.11.12.md** - Updated: 2026-11-30
+- **extensions/matrix/CHANGELOG.md** - Updated: 2026-11-30
+- **docs/tools/loop-detection.md** - Updated: 2026-11-30
+- **docs/gateway/doctor/state-and-sessions.md** - Updated: 2026-11-30
+- **docs/gateway/health.md** - Updated: 2026-11-29
+- **docs/tools/image-generation.md** - Updated: 2026-11-30
+- **docs/gateway/background-process.md** - Updated: 2026-11-30
+- **skills/github/SKILL.md** - Updated: 2026-11-30
+- **docs/tools/browser/troubleshooting.md** - Updated: 2026-11-30
+- **docs/cli/update/how-updates-run.md** - Updated: 2026-11-29
+- **docs/gateway/gateway-lock.md** - Updated: 2026-11-29
+- **docs/gateway/index.md** - Updated: 2026-11-29
+- **AGENTS.md** - Updated: 2026-11-29
+- **docs/reference/database-schemas.md** - Updated: 2026-11-29
+- **docs/reference/database-schemas/code-change-rules.md** - Updated: 2026-11-29
+- **docs/reference/database-schemas/worker-access.md** - Updated: 2026-11-29
+- **docs/gateway/local-models.md** - Updated: 2026-11-30
+- **.agents/skills/openclaw-pr-maintainer/references/media.md** - Updated: 2026-11-29
+- **docs/install/docker.md** - Updated: 2026-11-30
+- **docs/gateway/protocol/handshake.md** - Updated: 2026-11-30
+- **docs/plugins/plugin-inventory.md** - Updated: 2026-11-30
+- **docs/plugins/reference/huggingface.md** - Updated: 2026-11-30
+- **extensions/huggingface/README.md** - Updated: 2026-11-30
+- **docs/providers/openrouter.md** - Updated: 2026-11-30
+- **test/test-audit-ledger.md** - Updated: 2026-11-30
+- **docs/channels/troubleshooting.md** - Updated: 2026-11-29
+- **docs/plugins/knowledge/memory-provider.md** - Updated: 2026-11-29
+- **docs/plugins/knowledge/retrieval.md** - Updated: 2026-11-29
+- **docs/help/testing-updates-plugins.md** - Updated: 2026-11-29
+- **docs/gateway/protocol/operator-methods.md** - Updated: 2026-11-29
+- **docs/reference/prompt-caching.md** - Updated: 2026-11-29
+- **docs/concepts/queue.md** - Updated: 2026-11-29
+- **.agents/skills/telegram-e2e-userbot/features/README.md** - Updated: 2026-11-29
+- **docs/gateway/config-agents/messages-and-talk.md** - Updated: 2026-11-29
+- **docs/plugins/sdk-channel-plugins.md** - Updated: 2026-11-29
+- **docs/concepts/subagent-yield-handoff.md** - Updated: 2026-11-29
+- **docs/install/update-troubleshooting.md** - Updated: 2026-11-29
+- **docs/cli/mcp/apps.md** - Updated: 2026-11-29
+- **docs/channels/slack/threads-and-sessions.md** - Updated: 2026-11-29
+- **docs/reference/full-release-validation/continuation.md** - Updated: 2026-11-29
+- **docs/reference/full-release-validation/dispatch.md** - Updated: 2026-11-29
+- **docs/web/control-ui/offline-and-reconnect.md** - Updated: 2026-11-29
+- **docs/gateway/config-tools/tool-policy.md** - Updated: 2026-11-29
+- **docs/tools/code-mode.md** - Updated: 2026-11-29
+- **docs/tools/subagents/tool-reference.md** - Updated: 2026-11-28
+- **docs/platforms/mac/webchat.md** - Updated: 2026-11-29
+- **docs/web/webchat.md** - Updated: 2026-11-29
+- **docs/tools/btw.md** - Updated: 2026-11-29
+- **docs/help/troubleshooting.md** - Updated: 2026-11-29
+- **docs/providers/openai/setup.md** - Updated: 2026-11-29
+- **docs/tools/exec-approvals.md** - Updated: 2026-11-29
+- **docs/plugins/memory-wiki.md** - Updated: 2026-11-29
+- **extensions/memory-wiki/README.md** - Updated: 2026-11-29
+- **docs/cli/health.md** - Updated: 2026-11-29
+- **docs/cli/security.md** - Updated: 2026-11-29
+- **docs/plugins/gbrain.md** - Updated: 2026-11-29
+- **docs/plugins/reference.md** - Updated: 2026-11-29
+- **docs/plugins/reference/gbrain.md** - Updated: 2026-11-29
+- **extensions/gbrain/README.md** - Updated: 2026-11-29
+- **extensions/knowledge/skills/knowledge-capture/references/publish.md** - Updated: 2026-11-28
+- **extensions/knowledge/skills/knowledge-claim-consolidation/references/publish.md** - Updated: 2026-11-28
+- **extensions/knowledge/skills/knowledge-correct/references/publish.md** - Updated: 2026-11-28
+- **extensions/knowledge/skills/knowledge-entities/references/publish.md** - Updated: 2026-11-28
+- **extensions/knowledge/skills/knowledge-ingest/references/publish.md** - Updated: 2026-11-28
+- **extensions/knowledge/skills/knowledge-meeting-ingest/references/publish.md** - Updated: 2026-11-28
+- **extensions/knowledge/skills/knowledge-recall/references/publish.md** - Updated: 2026-11-28
+- **extensions/knowledge/skills/knowledge-source-ingest/references/publish.md** - Updated: 2026-11-28
+- **extensions/knowledge/skills/shared/publish.md** - Updated: 2026-11-28
+- **extensions/knowledge/skills/knowledge-source-ingest/SKILL.md** - Updated: 2026-11-28
+- **extensions/knowledge/skills/knowledge-source-ingest/references/scribe-runs.md** - Updated: 2026-11-28
+- **docs/plugins/sdk-runtime/gateway-and-nodes.md** - Updated: 2026-11-28
+- **docs/plugins/sdk-entrypoints.md** - Updated: 2026-11-29
+- **extensions/clawrouter/README.md** - Updated: 2026-11-29
+- **docs/cli/update/repair-and-recovery.md** - Updated: 2026-11-29
+- **docs/reference/database-schemas/worker-access-inventory.md** - Updated: 2026-11-29
+- **docs/ci/checkout.md** - Updated: 2026-11-28
+- **docs/web/dashboard.md** - Updated: 2026-11-29
+- **docs/plugins/sdk-runtime/config-and-utilities.md** - Updated: 2026-11-29
+- **docs/plugins/voice-call/configuration.md** - Updated: 2026-11-29
+- **docs/plugins/voice-call/realtime-and-streaming.md** - Updated: 2026-11-29
+- **docs/cli/models.md** - Updated: 2026-11-29
+- **CHANGELOG/2026.11.11.md** - Updated: 2026-11-28
+- **CHANGELOG/records/2026.11.11.md** - Updated: 2026-11-28
+- **docs/releases/2026.11.11.md** - Updated: 2026-11-28
+- **docs/plugins/memory-lancedb.md** - Updated: 2026-11-28
+- **docs/tools/subagents/slash-command.md** - Updated: 2026-11-28
+- **docs/plugins/codex-harness/app-server.md** - Updated: 2026-11-28
+- **docs/providers/openai/runtimes.md** - Updated: 2026-11-28
+- **docs/plugins/knowledge/control-ui.md** - Updated: 2026-11-28
+- **docs/plugins/knowledge/maintenance.md** - Updated: 2026-11-28
+- **docs/providers/clawrouter.md** - Updated: 2026-11-28
+- **docs/tools/tool-search.md** - Updated: 2026-11-28
+- **docs/plugins/codex-harness-reference/dynamic-tools.md** - Updated: 2026-11-28
+- **docs/plugins/codex-harness-reference/restricted-turns.md** - Updated: 2026-11-28
+- **docs/plugins/codex-harness.md** - Updated: 2026-11-28
+- **docs/plugins/codex-harness/troubleshooting.md** - Updated: 2026-11-28
+- **docs/plugins/sdk-agent-harness/attempt-runtime.md** - Updated: 2026-11-28
+- **docs/cli/doctor/state-migrations.md** - Updated: 2026-11-28
+- **docs/install/kubernetes.md** - Updated: 2026-11-28
+- **.agents/skills/AGENTS.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-ghsa-maintainer/SKILL.md** - Updated: 2026-11-28
+- **docs/web/dashboard-architecture.md** - Updated: 2026-11-28
+- **docs/web/dashboards.md** - Updated: 2026-11-28
+- **docs/cli/mcp/control-ui.md** - Updated: 2026-11-28
+- **docs/cli/agents.md** - Updated: 2026-11-28
+- **.agents/skills/crabbox/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/crabbox/references/operations.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-secret-scanning-maintainer/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-testing/SKILL.md** - Updated: 2026-11-28
+- **scripts/AGENTS.md** - Updated: 2026-11-28
+- **.agents/skills/claw-score/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/claw-score/references/decision-context.md** - Updated: 2026-11-28
+- **.agents/skills/claw-score/references/default-completeness.md** - Updated: 2026-11-28
+- **.agents/skills/claw-score/references/generation.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-qa-testing/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-qa-testing/references/character-evals.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-qa-testing/references/codex-cli.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-qa-testing/references/credentials.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-qa-testing/references/whatsapp-credentials.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-test-performance/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-test-performance/references/plugin-suites.md** - Updated: 2026-11-28
+- **.agents/skills/proof-video/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/proof-video/references/native-captures.md** - Updated: 2026-11-28
+- **.agents/skills/proof-video/references/recording.md** - Updated: 2026-11-28
+- **.agents/skills/proof-video/references/rendering.md** - Updated: 2026-11-28
+- **.agents/skills/verify-release/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/verify-release/references/extended-stable.md** - Updated: 2026-11-28
+- **.agents/skills/verify-release/references/regular-release.md** - Updated: 2026-11-28
+- **docs/concepts/memory-search.md** - Updated: 2026-11-28
+- **docs/plugins/sdk-provider-plugins/media-and-search.md** - Updated: 2026-11-28
+- **docs/reference/memory-config.md** - Updated: 2026-11-28
+- **docs/gateway/logging.md** - Updated: 2026-11-28
+- **.agents/skills/auto-qa/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/auto-qa/references/live-proof-routing.md** - Updated: 2026-11-28
+- **.agents/skills/auto-qa/references/subsystem-lanes.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-changelog-update/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-changelog-update/references/docs-mirrors.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-changelog-update/references/generation.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-live-updater/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-live-updater/references/full-validation.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-live-updater/references/maintenance.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-parallels-smoke/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-parallels-smoke/references/guest-transport.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-parallels-smoke/references/linux.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-parallels-smoke/references/macos.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-parallels-smoke/references/npm-update.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-parallels-smoke/references/windows.md** - Updated: 2026-11-28
+- **.agents/skills/release-openclaw-maintainer/references/lifecycle-boundaries.md** - Updated: 2026-11-28
+- **.agents/skills/release-openclaw-maintainer/references/validation-boundaries.md** - Updated: 2026-11-28
+- **.agents/skills/release-openclaw-plugin-testing/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/release-openclaw-plugin-testing/references/lifecycle-matrix.md** - Updated: 2026-11-28
+- **.agents/skills/release-openclaw-plugin-testing/references/package-acceptance.md** - Updated: 2026-11-28
+- **.agents/skills/release-openclaw-plugin-testing/references/plugin-npm-artifacts.md** - Updated: 2026-11-28
+- **.agents/skills/tag-duplicate-prs-issues/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/tag-duplicate-prs-issues/references/curation.md** - Updated: 2026-11-28
+- **.agents/skills/tag-duplicate-prs-issues/references/discovery.md** - Updated: 2026-11-28
+- **.agents/skills/tag-duplicate-prs-issues/references/setup.md** - Updated: 2026-11-28
+- **docs/concepts/system-prompt.md** - Updated: 2026-11-28
+- **docs/cli/backup.md** - Updated: 2026-11-28
+- **docs/plugins/hooks/prompt-and-session.md** - Updated: 2026-11-27
+- **.agents/skills/CLAUDE.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-ci-limits/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-ci-limits/references/backend.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-ci-limits/references/build-and-cache.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-ci-limits/references/compiler-checks.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-ci-limits/references/control-jobs.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-ci-limits/references/experiments.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-ci-limits/references/investigation.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-ci-limits/references/packing-and-sizing.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-ci-limits/references/test-planning.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-ci-limits/references/validation.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-pr-maintainer/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/openclaw-update/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/release-openclaw-ci/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/release-openclaw-ci/references/dispatch.md** - Updated: 2026-11-28
+- **.agents/skills/release-openclaw-ci/references/extended-stable.md** - Updated: 2026-11-28
+- **.agents/skills/release-openclaw-ci/references/guardrails.md** - Updated: 2026-11-28
+- **.agents/skills/release-openclaw-ci/references/publication.md** - Updated: 2026-11-28
+- **.agents/skills/release-openclaw-ci/references/readiness.md** - Updated: 2026-11-28
+- **.agents/skills/release-openclaw-ci/references/recovery.md** - Updated: 2026-11-28
+- **.agents/skills/release-openclaw-ci/references/watch-and-triage.md** - Updated: 2026-11-28
+- **.agents/skills/update-team-server/SKILL.md** - Updated: 2026-11-28
+- **.agents/skills/update-team-server/controller/README.md** - Updated: 2026-11-28
+- **.agents/skills/update-team-server/controller/RETAINED-REPAIR.md** - Updated: 2026-11-28
+- **.agents/skills/update-team-server/controller/SOURCE.md** - Updated: 2026-11-28
+- **.agents/skills/update-team-server/controller/THIRD_PARTY_NOTICES.md** - Updated: 2026-11-28
+- **.agents/skills/update-team-server/controller/bench/config-contract/README.md** - Updated: 2026-11-28
+- **.agents/skills/update-team-server/controller/bench/retained-continuity/README.md** - Updated: 2026-11-28
+- **docs/plugins/sdk-agent-harness/core-ownership.md** - Updated: 2026-11-28
+- **docs/gateway/config-tools/custom-providers.md** - Updated: 2026-11-28
+- **docs/cli/openclaw.md** - Updated: 2026-11-28
+- **docs/cli/setup.md** - Updated: 2026-11-28
+- **docs/tools/session-project.md** - Updated: 2026-11-28
+- **docs/channels/telegram/events.md** - Updated: 2026-11-27
+- **docs/cli/triage.md** - Updated: 2026-11-28
+- **docs/plugins/github.md** - Updated: 2026-11-28
+- **src/gateway/AGENTS.md** - Updated: 2026-11-27
+- **docs/tools/trajectory.md** - Updated: 2026-11-28
+- **docs/automation/mcp-events.md** - Updated: 2026-11-27
+- **docs/cli/gateway/restart-and-supervision.md** - Updated: 2026-11-28
+- **src/plugins/AGENTS.md** - Updated: 2026-11-27
+- **docs/gateway/config-gateway.md** - Updated: 2026-11-27
+- **docs/plugins/codex-harness-reference/workspace-bootstrap-files.md** - Updated: 2026-11-27
+- **docs/plugins/codex-harness-runtime.md** - Updated: 2026-11-27
+- **docs/reference/token-use.md** - Updated: 2026-11-27
+- **.agents/skills/pr-simplify/SKILL.md** - Updated: 2026-11-27
+- **docs/reference/pull-request-review-flow.md** - Updated: 2026-11-27
+- **docs/plugins/llama-cpp.md** - Updated: 2026-11-27
+- **.agents/skills/openclaw-pr-maintainer/references/triage.md** - Updated: 2026-11-27
+- **docs/plugins/sdk-runtime/background-work.md** - Updated: 2026-11-27
+- **docs/plugins/sdk-subpaths.md** - Updated: 2026-11-27
+- **docs/plugins/sdk-runtime.md** - Updated: 2026-11-27
+- **docs/gateway/config-agents/workspace-and-bootstrap.md** - Updated: 2026-11-27
+- **docs/providers/vydra.md** - Updated: 2026-11-27
+- **extensions/vydra/README.md** - Updated: 2026-11-27
+- **src/state/postgres-schema.generated/portability-report.md** - Updated: 2026-11-27
+- **docs/tools/code-mode/tool-surface.md** - Updated: 2026-11-27
+- **docs/providers/qwen.md** - Updated: 2026-11-27
+- **docs/providers/ollama/troubleshooting.md** - Updated: 2026-11-27
+- **docs/plugins/knowledge/evidence.md** - Updated: 2026-11-27
+- **docs/plugins/sdk-overview/infrastructure.md** - Updated: 2026-11-27
+- **docs/tools/tokenjuice.md** - Updated: 2026-11-27
+- **docs/reference/full-release-validation/evidence.md** - Updated: 2026-11-27
+- **README.md** - Updated: 2026-11-27
+- **docs/gateway/telemetry.md** - Updated: 2026-11-27
+- **docs/help/environment.md** - Updated: 2026-11-27
+- **docs/help/faq/what-is-openclaw.md** - Updated: 2026-11-27
+- **docs/install/docker/environment-variables.md** - Updated: 2026-11-27
+- **docs/install/nix.md** - Updated: 2026-11-27
+- **docs/reference/scripts/pr-preparation.md** - Updated: 2026-11-27
+- **docs/cli/plugins/uninstall-and-update.md** - Updated: 2026-11-27
+- **docs/concepts/memory-builtin.md** - Updated: 2026-11-27
+- **docs/concepts/model-providers/custom-providers.md** - Updated: 2026-11-27
+- **docs/plugins/reference/llama-cpp.md** - Updated: 2026-11-27
+- **docs/providers/llama.md** - Updated: 2026-11-27
+- **docs/channels/mattermost.md** - Updated: 2026-11-27
+- **docs/cli/transcripts.md** - Updated: 2026-11-27
+- **docs/concepts/markdown-formatting.md** - Updated: 2026-11-27
+- **ui/docs/design-system/settings-design.md** - Updated: 2026-11-27
+- **docs/plugins/sdk-runtime/state-and-system.md** - Updated: 2026-11-27
+- **docs/channels/slack/access-control.md** - Updated: 2026-11-26
+- **docs/plugins/knowledge.md** - Updated: 2026-11-26
+- **docs/channels/signal.md** - Updated: 2026-11-27
+- **docs/gateway/remote.md** - Updated: 2026-11-26
+- **docs/providers/lmstudio.md** - Updated: 2026-11-27
+- **docs/channels/groups.md** - Updated: 2026-11-27
+- **docs/plugins/copilot.md** - Updated: 2026-11-26
+- **docs/plugins/sdk-agent-harness/native-inventories.md** - Updated: 2026-11-26
+- **docs/plugins/sdk-agent-harness/registration.md** - Updated: 2026-11-26
+- **docs/cli/worker.md** - Updated: 2026-11-26
+- **docs/plugins/google-meet.md** - Updated: 2026-11-26
+- **docs/channels/telegram/rich-messages.md** - Updated: 2026-11-26
+- **docs/plugins/sdk-runtime/media.md** - Updated: 2026-11-26
+- **docs/plugins/codex-harness-reference/app-server-transport.md** - Updated: 2026-11-26
+- **docs/plugins/google-meet/oauth-and-artifacts.md** - Updated: 2026-11-26
+- **CHANGELOG/2026.11.10.md** - Updated: 2026-11-26
+- **docs/releases/2026.11.10.md** - Updated: 2026-11-26
+- **docs/channels/discord/voice-transcripts.md** - Updated: 2026-11-26
+- **extensions/knowledge/skills/knowledge-meeting-ingest/SKILL.md** - Updated: 2026-11-26
+- **extensions/knowledge/skills/knowledge-meeting-ingest/references/source-acquisition.md** - Updated: 2026-11-26
+- **extensions/knowledge/skills/knowledge-meeting-ingest/references/speakers.md** - Updated: 2026-11-26
+- **docs/plugins/sdk-overview/memory-and-context.md** - Updated: 2026-11-26
+- **ui/public/provider-icons/NOTICE.md** - Updated: 2026-11-26
+- **.agents/skills/release-openclaw-maintainer/references/fast-track.md** - Updated: 2026-11-26
+- **extensions/knowledge/skills/knowledge-meeting-ingest/references/meeting-page.md** - Updated: 2026-11-26
+- **extensions/knowledge/skills/knowledge-meeting-ingest/references/scribe-runs.md** - Updated: 2026-11-26
+- **docs/cli/secrets.md** - Updated: 2026-11-25
+- **docs/gateway/secrets-plan-contract.md** - Updated: 2026-11-25
+- **CONTRIBUTING.md** - Updated: 2026-11-25
+- **docs/install/updating/update-methods.md** - Updated: 2026-11-25
+- **docs/cli/gateway/running.md** - Updated: 2026-11-26
+- **docs/install/docker/compose-operations.md** - Updated: 2026-11-26
+- **docs/install/podman.md** - Updated: 2026-11-26
+- **docs/concepts/context.md** - Updated: 2026-11-26
+- **docs/gateway/config-agents/runtime-and-cli-backends.md** - Updated: 2026-11-26
+- **docs/providers/openai/advanced.md** - Updated: 2026-11-26
+- **docs/platforms/macos.md** - Updated: 2026-11-26
+- **docs/plugins/manifest/setup-and-auth.md** - Updated: 2026-11-26
+- **docs/providers/llmman.md** - Updated: 2026-11-26
+- **docs/install/index.md** - Updated: 2026-11-26
+- **docs/concepts/model-providers/quick-rules.md** - Updated: 2026-11-26
+- **docs/cli/browser.md** - Updated: 2026-11-26
+- **docs/tools/browser/setup.md** - Updated: 2026-11-26
+- **docs/plugins/architecture.md** - Updated: 2026-11-26
+- **docs/cli/plugins/install.md** - Updated: 2026-11-26
+- **docs/reference/database-schemas/agent-schema-history.md** - Updated: 2026-11-25
+- **docs/start/multiplayer.md** - Updated: 2026-11-25
+- **extensions/workboard/README.md** - Updated: 2026-11-25
+- **scripts/README.md** - Updated: 2026-11-26
+- **docs/plugins/codex-native-plugins.md** - Updated: 2026-11-26
+- **test/fixtures/state-corpus-populated/README.md** - Updated: 2026-11-26
+- **docs/gateway/audit.md** - Updated: 2026-11-26
+- **docs/gateway/prometheus.md** - Updated: 2026-11-25
+- **docs/ci/pipeline.md** - Updated: 2026-11-25
+- **.agents/skills/release-openclaw-maintainer/references/preparation.md** - Updated: 2026-11-25
+- **docs/reference/RELEASING.md** - Updated: 2026-11-25
+- **docs/channels/discord/voice-channels.md** - Updated: 2026-11-25
+- **docs/providers/openai/voice-and-speech.md** - Updated: 2026-11-25
+- **extensions/lobster/SKILL.md** - Updated: 2026-11-25
+- **docs/gateway/config-channels/commands.md** - Updated: 2026-11-25
+- **docs/plugins/facetime.md** - Updated: 2026-11-25
+- **extensions/facetime/README.md** - Updated: 2026-11-25
+- **extensions/facetime/skills/facetime/SKILL.md** - Updated: 2026-11-25
+- **test/fixtures/sqlite/README.md** - Updated: 2026-11-25
+- **docs/plugins/beam.md** - Updated: 2026-11-25
+- **docs/ci/scheduled-workflows.md** - Updated: 2026-11-25
+- **docs/gateway/doctor/checks.md** - Updated: 2026-11-25
+- **docs/nodes/talk/realtime-sessions.md** - Updated: 2026-11-25
+- **docs/plugins/codex-harness-reference/model-discovery.md** - Updated: 2026-11-25
+- **.agents/skills/release-openclaw-maintainer/references/release-owner.md** - Updated: 2026-11-25
+- **CHANGELOG/records/2026.11.10.md** - Updated: 2026-11-25
+- **.agents/skills/release-openclaw-maintainer/references/regular-release.md** - Updated: 2026-11-25
+- **docs/ci/release-validation/live-and-e2e-shards.md** - Updated: 2026-11-24
+- **docs/help/testing/released-app-compatibility.md** - Updated: 2026-11-24
+- **docs/help/testing/suites.md** - Updated: 2026-11-24
+- **docs/reference/database-schemas/storage-changes.md** - Updated: 2026-11-24
+- **docs/gateway/openai-http-api.md** - Updated: 2026-11-25
+- **docs/gateway/openresponses-http-api.md** - Updated: 2026-11-25
+- **docs/gateway/tools-invoke-http-api.md** - Updated: 2026-11-25
+- **docs/reference/database-schemas/state-schema-history.md** - Updated: 2026-11-25
+- **docs/tools/browser-control.md** - Updated: 2026-11-24
+- **.agents/skills/control-ui-e2e/SKILL.md** - Updated: 2026-11-25
+- **.agents/skills/openclaw-refactor-docs/SKILL.md** - Updated: 2026-11-25
+- **.agents/skills/openclaw-writing/SKILL.md** - Updated: 2026-11-25
+- **.agents/skills/openclaw-writing/references/agent-instructions.md** - Updated: 2026-11-25
+- **.agents/skills/openclaw-writing/references/docs-pages.md** - Updated: 2026-11-25
+- **.agents/skills/openclaw-writing/references/error-messages.md** - Updated: 2026-11-25
+- **.agents/skills/openclaw-writing/references/examples.md** - Updated: 2026-11-25
+- **.agents/skills/openclaw-writing/references/product-text.md** - Updated: 2026-11-25
+- **.agents/skills/openclaw-writing/references/sentences.md** - Updated: 2026-11-25
+- **.agents/skills/technical-documentation/SKILL.md** - Updated: 2026-11-25
+- **.agents/skills/technical-documentation/agents/docs-framework-agent.md** - Updated: 2026-11-25
+- **.agents/skills/technical-documentation/agents/governance-agent.md** - Updated: 2026-11-25
+- **.agents/skills/technical-documentation/agents/inventory-agent.md** - Updated: 2026-11-25
+- **.agents/skills/technical-documentation/agents/synthesis-agent.md** - Updated: 2026-11-25
+- **.agents/skills/technical-documentation/references/agent-and-contributing.md** - Updated: 2026-11-25
+- **.agents/skills/technical-documentation/references/build.md** - Updated: 2026-11-25
+- **.agents/skills/technical-documentation/references/openclaw.md** - Updated: 2026-11-25
+- **.agents/skills/technical-documentation/references/principles.md** - Updated: 2026-11-25
+- **.agents/skills/technical-documentation/references/review.md** - Updated: 2026-11-25
+- **.agents/skills/technical-documentation/references/tooling.md** - Updated: 2026-11-25
+- **GLOSSARY.md** - Updated: 2026-11-25
+- **docs/tools/browser.md** - Updated: 2026-11-24
+- **docs/tools/browser/profiles.md** - Updated: 2026-11-24
+- **docs/tools/deep-research.md** - Updated: 2026-11-24
+- **docs/plugins/architecture-internals/channel-surfaces.md** - Updated: 2026-11-24
+- **src/channels/AGENTS.md** - Updated: 2026-11-24
+- **CHANGELOG/2026.11.9.md** - Updated: 2026-11-24
+- **docs/releases/2026.11.9.md** - Updated: 2026-11-24
+- **docs/ci/scope-and-routing/job-budgets.md** - Updated: 2026-11-25
+- **CHANGELOG/records/2026.11.9.md** - Updated: 2026-11-25
+- **docs/ci/scope-and-routing/node-test-lanes.md** - Updated: 2026-11-25
+- **.github/pull_request_template.md** - Updated: 2026-11-25
+- **test/fixtures/agents/retired-workspace-templates/SOUL.md** - Updated: 2026-11-25
+- **apps/macos/README.md** - Updated: 2026-11-25
+- **.agents/skills/release-openclaw-maintainer/references/stable-main-closeout.md** - Updated: 2026-11-25
+- **packages/openclaw-id-protocol/docs/acceptance.md** - Updated: 2026-11-25
+- **docs/plugins/sdk-entrypoints/define-plugin-entry.md** - Updated: 2026-11-25
+- **CHANGELOG/2026.11.7.md** - Updated: 2026-11-24
+- **docs/releases/2026.11.7.md** - Updated: 2026-11-24
+- **docs/install/docker-vm-runtime.md** - Updated: 2026-11-24
+- **docs/plugins/reference/beam.md** - Updated: 2026-11-24
+- **CHANGELOG/records/2026.11.8.md** - Updated: 2026-11-24
+- **docs/plugins/manage-plugins.md** - Updated: 2026-11-24
+- **extensions/beam/README.md** - Updated: 2026-11-24
+- **docs/providers/openai/models.md** - Updated: 2026-11-24
+- **docs/install/updating/rollback-and-recovery.md** - Updated: 2026-11-24
+- **docs/reference/database-engines.md** - Updated: 2026-11-24
+- **.agents/skills/release-openclaw-maintainer/references/publication-recovery.md** - Updated: 2026-11-24
+- **docs/reference/fast-track-release-approval.md** - Updated: 2026-11-24
+- **ui/src/lib/solid-bridge.md** - Updated: 2026-11-24
+- **docs/reference/scripts/merge-admission.md** - Updated: 2026-11-24
+- **docs/reference/scripts/merge-recovery.md** - Updated: 2026-11-24
+- **docs/channels/slack/events.md** - Updated: 2026-11-24
+- **docs/cli/onboard.md** - Updated: 2026-11-24
+- **docs/help/testing-live/long-context-and-matrix.md** - Updated: 2026-11-24
+- **docs/providers/zai.md** - Updated: 2026-11-24
+- **docs/tools/code-mode/configuration.md** - Updated: 2026-11-24
+- **docs/tools/thinking.md** - Updated: 2026-11-24
+- **CHANGELOG/2026.11.8.md** - Updated: 2026-11-24
+- **docs/releases/2026.11.8.md** - Updated: 2026-11-24
+- **docs/reference/full-release-validation/stages.md** - Updated: 2026-11-24
+- **docs/tools/show-widget.md** - Updated: 2026-11-24
+- **docs/ci/release-validation/package-acceptance.md** - Updated: 2026-11-24
+- **.agents/skills/release-openclaw-maintainer/references/platform-publication.md** - Updated: 2026-11-23
+- **.agents/skills/release-openclaw-maintainer/references/retrospective.md** - Updated: 2026-11-24
+- **docs/concepts/agents-and-templates.md** - Updated: 2026-11-23
+- **skills/create-template/SKILL.md** - Updated: 2026-11-23
+- **docs/gateway/config-agents.md** - Updated: 2026-11-24
+- **docs/gateway/config-agents/heartbeat-compaction-and-streaming.md** - Updated: 2026-11-24
+- **docs/concepts/model-providers/official-provider-plugins.md** - Updated: 2026-11-24
+- **docs/help/faq-first-run/providers-and-hosting.md** - Updated: 2026-11-24
+- **docs/providers/models.md** - Updated: 2026-11-24
+- **docs/start/onboarding-overview.md** - Updated: 2026-11-24
+- **scripts/perf/local-workspace-checkpoint-measure.md** - Updated: 2026-11-23
+- **docs/gateway/security/network-exposure.md** - Updated: 2026-11-23
+- **docs/gateway/security/rate-limiting.md** - Updated: 2026-11-23
+- **docs/channels/tlon.md** - Updated: 2026-11-23
+- **docs/gateway/config-tools/provider-examples.md** - Updated: 2026-11-23
+- **docs/gateway/config-tools/sessions-and-subagents.md** - Updated: 2026-11-23
+- **docs/gateway/configuration-examples.md** - Updated: 2026-11-23
+- **docs/providers/minimax.md** - Updated: 2026-11-23
+- **patches/README.md** - Updated: 2026-11-23
+- **docs/gateway/config-cloud-workers.md** - Updated: 2026-11-22
+- **src/cli/update-cli/AGENTS.md** - Updated: 2026-11-23
+- **CHANGELOG/records/2026.11.7.md** - Updated: 2026-11-23
+- **docs/nodes/session-catalogs.md** - Updated: 2026-11-23
+- **docs/plugins/sdk-runtime/agent.md** - Updated: 2026-11-23
+- **docs/plugins/session-share.md** - Updated: 2026-11-23
+- **docs/concepts/main-session.md** - Updated: 2026-11-23
+- **docs/gateway/protocol/versioning.md** - Updated: 2026-11-23
+- **docs/start/onboarding.md** - Updated: 2026-11-22
+- **docs/install/updating/automatic-updates.md** - Updated: 2026-11-22
+- **docs/plugins/codex-harness-runtime/sandbox-streaming.md** - Updated: 2026-11-22
+- **docs/gateway/config-automation.md** - Updated: 2026-11-22
+- **docs/gateway/security/trust-model.md** - Updated: 2026-11-22
+- **scripts/perf/README.md** - Updated: 2026-11-22
+- **docs/plugins/sdk-migration/compatibility-policy.md** - Updated: 2026-11-22
+- **docs/providers/openai/authentication.md** - Updated: 2026-11-22
+- **docs/start/wizard-cli-reference.md** - Updated: 2026-11-22
+- **docs/cli/id.md** - Updated: 2026-11-21
+- **packages/openclaw-id-protocol/docs/discovery.md** - Updated: 2026-11-21
+- **packages/openclaw-id-protocol/docs/enrollment.md** - Updated: 2026-11-21
+- **packages/openclaw-id-protocol/docs/statements.md** - Updated: 2026-11-21
+- **packages/openclaw-id-protocol/docs/versioning.md** - Updated: 2026-11-21
+- **docs/install/bun-compatibility.md** - Updated: 2026-11-21
+- **docs/cli/tui.md** - Updated: 2026-11-21
+- **docs/gateway/trusted-proxy-auth.md** - Updated: 2026-11-21
+- **docs/tools/code-mode/internals.md** - Updated: 2026-11-22
+- **docs/tools/code-mode/quickstart.md** - Updated: 2026-11-22
+- **skills/clawhub/SKILL.md** - Updated: 2026-11-22
+- **docs/plugins/sdk-overview/host-hooks.md** - Updated: 2026-11-21
+- **docs/help/testing/docker.md** - Updated: 2026-11-21
+- **docs/concepts/progress-drafts.md** - Updated: 2026-11-21
+- **docs/gateway/permission-modes.md** - Updated: 2026-11-21
+- **docs/help/testing/control-ui-load.md** - Updated: 2026-11-21
+- **docs/providers/opencode-go.md** - Updated: 2026-11-21
+- **docs/providers/opencode.md** - Updated: 2026-11-21
+- **docs/gateway/sandboxing/docker-backend.md** - Updated: 2026-11-20
+- **docs/gateway/configuration-reference.md** - Updated: 2026-11-21
+- **docs/gateway/cloudflare-access.md** - Updated: 2026-11-20
+- **docs/tools/code-mode/guest-api.md** - Updated: 2026-11-21
+- **docs/automation/index.md** - Updated: 2026-11-21
+- **docs/gateway/heartbeat.md** - Updated: 2026-11-21
+- **docs/start/openclaw.md** - Updated: 2026-11-21
+- **docs/concepts/oauth.md** - Updated: 2026-11-21
+- **docs/plugins/manifest.md** - Updated: 2026-11-20
+- **docs/plugins/sdk-entrypoints/registration-mode.md** - Updated: 2026-11-20
+- **extensions/knowledge/skills/knowledge-capture/references/setup.md** - Updated: 2026-11-21
+- **extensions/knowledge/skills/knowledge-claim-consolidation/SKILL.md** - Updated: 2026-11-21
+- **extensions/knowledge/skills/knowledge-claim-consolidation/references/linking.md** - Updated: 2026-11-21
+- **extensions/knowledge/skills/knowledge-claim-consolidation/references/setup.md** - Updated: 2026-11-21
+- **extensions/knowledge/skills/knowledge-correct/references/setup.md** - Updated: 2026-11-21
+- **extensions/knowledge/skills/knowledge-entities/references/setup.md** - Updated: 2026-11-21
+- **extensions/knowledge/skills/knowledge-ingest/references/setup.md** - Updated: 2026-11-21
+- **extensions/knowledge/skills/knowledge-meeting-ingest/references/setup.md** - Updated: 2026-11-21
+- **extensions/knowledge/skills/knowledge-recall/references/setup.md** - Updated: 2026-11-21
+- **extensions/knowledge/skills/knowledge-source-ingest/references/setup.md** - Updated: 2026-11-21
+- **extensions/knowledge/skills/shared/setup.md** - Updated: 2026-11-21
+- **.agents/skills/release-openclaw-ci/references/release-ci-notes.md** - Updated: 2026-11-20
+- **.agents/skills/release-openclaw-maintainer/references/extended-stable-publish.md** - Updated: 2026-11-20
+- **.agents/skills/release-openclaw-maintainer/references/release-handoff-template.md** - Updated: 2026-11-20
+- **docs/reference/full-release-validation/extended-stable.md** - Updated: 2026-11-20
+- **docs/gateway/config-channels/workplace-chat.md** - Updated: 2026-11-20
+- **docs/platforms/mac/dev-setup.md** - Updated: 2026-11-21
+- **docs/platforms/mac/openclaw-id-sign-in-testing.md** - Updated: 2026-11-21
+- **docs/plugins/manifest/models.md** - Updated: 2026-11-20
+- **docs/gateway/config-runtime.md** - Updated: 2026-11-20
+- **docs/install/backups.md** - Updated: 2026-11-20
+- **CHANGELOG/2026.11.6.md** - Updated: 2026-11-20
+- **docs/releases/2026.11.6.md** - Updated: 2026-11-20
+- **docs/cli/channels.md** - Updated: 2026-11-20
+- **docs/start/getting-started.md** - Updated: 2026-11-20
+- **docs/channels/discord/setup.md** - Updated: 2026-11-20
+- **docs/gateway/configuration.md** - Updated: 2026-11-20
+- **docs/gateway/configuration/common-tasks.md** - Updated: 2026-11-20
+- **docs/install/raspberry-pi.md** - Updated: 2026-11-20
