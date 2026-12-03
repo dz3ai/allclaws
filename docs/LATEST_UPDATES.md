@@ -2,7 +2,7 @@
 
 English | **[中文](LATEST_UPDATES.zh-CN.md)**
 
-> Tracking major changes across 11 claw ecosystem platforms, 18 external frameworks, 5 CLI coding agents, and 1 human digital twin platform. November 2026 platform movement and benchmark findings come first, followed by the standing per-platform reference, which is unchanged since the previous revision of this page (August 20, 2026).
+> Tracking major changes across 10 claw ecosystem platforms, 16 external frameworks, 3 CLI coding agents, and 1 human digital twin platform — 30 Tier-1 platforms after the Q4 2026 governance review (archived and demoted platforms are listed in the historical appendix of [platform_comparison.md](../architecture/platform_comparison.md)). November 2026 platform movement and benchmark findings come first, followed by the standing per-platform reference, which is unchanged since the previous revision of this page (August 20, 2026).
 
 ---
 ## 2026-11

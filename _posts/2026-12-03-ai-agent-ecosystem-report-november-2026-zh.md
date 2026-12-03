@@ -62,7 +62,7 @@ tags: [ecosystem, monthly-report, benchmark, function-calling, harness-design, l
 
 其余成员按发布数排：**kimi-code** 14 个正式版（2.5.0 → 2.8.1）加一条桌面线（1.4.0 → 1.5.1）和每日 canary；**browser-use 11 月 10 日发布了 1.0.0**，到 11 月 30 日补到 1.0.10；**copilot-cli** 12 个正式版和约 45 个后缀构建，公开仓库现在记录的是一个 CLI *服务器*容器；**praisonai** 九个（v4.7.23 → v4.8.4）；**GoClaw** 九个 beta（`.242` → `.250`），然后 11 月 19 日之后陷入沉默——十月期待的 3.15.0 正式版至今没有发布。**NanoClaw** 的 `v2026.11.0` 在 11 月 20 日转为正式版，距 beta.1 十一天。**NanoBot** 打了 `v0.4.1` 和 `v0.4.2`。**ZeroClaw** 11 月 11 日发布 `v0.9.0`，之后跑了 269 个提交没有 tag。
 
-**而 Reasonix 在 11 月 12 日被归档。**十二天里七个 Studio 发布（`v2.56.1` → `v2.61.0`），然后是 README 通告：*"Reasonix is no longer maintained as of 2026-11-12. The final release is v2.61.0; there will be no further releases, fixes or issue triage. The project is MIT-licensed and forks are welcome."*最后一天的提交是一场明明白白的关停——退役反馈渠道、崩溃报告上传和匿名统计；移除社区渠道、捐赠信息和赞助商栏目；为了 GO-2026-6859 把 Go 升到 1.26.11。这是本季度第二个被上游归档的 Tier-1 平台，第一个是 9 月 21 日的 kimi-cli。我们的网格在归档之后四到十天跑了它——双层网格 17/20，coder-30b 上 6/10。那个队列里第二好的 harness，已无人维护。
+**而 Reasonix 在 11 月 12 日被归档。**十二天里七个 Studio 发布（`v2.56.1` → `v2.61.0`），然后是 README 通告：*"Reasonix is no longer maintained as of 2026-11-12. The final release is v2.61.0; there will be no further releases, fixes or issue triage. The project is MIT-licensed and forks are welcome."*最后一天的提交是一场明明白白的关停——退役反馈渠道、崩溃报告上传和匿名统计；移除社区渠道、捐赠信息和赞助商栏目；为了 GO-2026-6859 把 Go 升到 1.26.11。这是本季度第二个被上游归档的 Tier-1 平台，第一个是 9 月 21 日的 kimi-cli。我们的网格在归档之后四到十天跑了它——双层网格 17/20，coder-30b 上 6/10。那个队列里第二好的 harness，已无人维护。它并不孤单：**AutoGen 已于 10 月被微软归档**（最终版 0.7.5；4 月起进入维护模式）——直到 12 月 3 日的治理评审才被发现。
 
 ## 默认即安全
 
@@ -102,9 +102,11 @@ tags: [ecosystem, monthly-report, benchmark, function-calling, harness-design, l
 | Claw-AI-Lab | `master` 上 5 个文档提交（GitHub Pages 站点、CITATION.cff、MIT 许可证）——五个月来的首次推送 | 🟢 |
 | Reasonix | **11 月 12 日归档**；12 天 7 个 Studio 发布后的最终版 v2.61.0；关停版退役了遥测、赞助商和渠道 | ⚫ |
 | Aider | 0 个提交；最后一次推送 5 月 22 日——生态里唯一的纯文本 harness 无人维护 | ⚫ |
-| IronClaw / MaxClaw | 无提交（分支头分别停在 9 月 29 日 / 6 月 13 日） | ⚫ |
+| AutoGen | **上游 2026 年 10 月归档**（最终版 0.7.5；4 月起进入维护模式） | ⚫ |
+| MaxClaw | 自 6 月 13 日休眠——Q4 治理评审退出目录 | ⚫ |
+| IronClaw | 无提交（分支头停在 9 月 29 日） | ⚫ |
 | ClawTeam | 17 个 README 提交（Bilibili 链接、AI 创作者大赛） | ⚫ |
-| MetaGPT / Qwen-Agent | 0 个提交（最后推送 1 月 21 日 / 3 月 4 日） | ⚫ |
+| MetaGPT（降级为 Tier 2）/ Qwen-Agent | 0 个提交（最后推送 1 月 21 日 / 3 月 4 日） | ⚫ |
 | Kimi-CLI | 9 月 21 日归档 | ⚫ |
 
 ## AllClaws 项目动态
@@ -117,7 +119,7 @@ tags: [ecosystem, monthly-report, benchmark, function-calling, harness-design, l
 
 ## 展望十二月
 
-**（1）**在包含月末工具目录修复的构建上重跑 kimi_code——悖论还在吗？**（2）**goclaw 的 3/10、中位数 850 秒，闻起来像迭代预算问题而不是协议问题；查清楚。**（3）**在为"aider 换更强的模型反而变差"的机制下定论之前，先从归档的对话记录里验证它。**（4）**在任何人按成本排名之前，先把跨 driver 的 token 记账标准化。**（5）**治理：季度评审现在落后了两次归档——九月的 kimi-cli、十一月的 Reasonix——两次都没记入治理日志；把 Reasonix 的指针冻结在 v2.61.0，然后做决定。**（6）**发布观察：OpenClaw 的 12.1 列车、Hermes 过 0.23.5 之后、GoClaw 迟到的正式版、ZeroClaw 自 0.9.0 以来的第一个 tag。**（7）**年度回顾。
+**（1）**在包含月末工具目录修复的构建上重跑 kimi_code——悖论还在吗？**（2）**goclaw 的 3/10、中位数 850 秒，闻起来像迭代预算问题而不是协议问题；查清楚。**（3）**在为"aider 换更强的模型反而变差"的机制下定论之前，先从归档的对话记录里验证它。**（4）**在任何人按成本排名之前，先把跨 driver 的 token 记账标准化。**（5）**治理：延期的季度评审已于本报告定稿当天（12 月 3 日）举行——裁决了四起上游归档（kimi-cli、AutoGen、Reasonix、UI-TARS），归档 MaxClaw，将 MetaGPT 降级为 Tier 2，晋升 Pi——Reasonix 的 driver 冻结在这些网格实际跑过的那个构建上（[governance.md](https://github.com/dz3ai/allclaws/blob/main/docs/governance.md)）。**（6）**发布观察：OpenClaw 的 12.1 列车、Hermes 过 0.23.5 之后、GoClaw 迟到的正式版、ZeroClaw 自 0.9.0 以来的第一个 tag。**（7）**年度回顾。
 
 ---
 

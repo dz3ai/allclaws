@@ -41,7 +41,7 @@
 
 | 领域 | 描述 | 示例 |
 |------|------|------|
-|| **个人力量倍增器** | 单用户或小团队；CLI 优先；本地部署 | OpenClaw、Nanobot、SmolAgents、ZeroClaw、NanoClaw、aider、copilot-cli、codex |
+| **个人力量倍增器** | 单用户或小团队；CLI 优先；本地部署 | OpenClaw、Nanobot、SmolAgents、ZeroClaw、NanoClaw、aider、copilot-cli、codex |
 | **企业自动化** | 多用户；云端部署；治理和合规；基于协议的工具访问 | GoClaw、LangGraph、Swarms、HiClaw、CrewAI |
 | **个人/企业（混合）** | 跨越两种范式 | IronClaw |
 | **学术** | 研究和教育重点 | Claw-AI-Lab、openhuman |
@@ -54,7 +54,7 @@
 | **适配器** | MCP 作为集成层支持 | IronClaw、GoClaw、ZeroClaw、OpenClaw、HiClaw |
 | **抵制** | 明确避免 MCP 开销 | NanoClaw |
 | **无** | 无 MCP 集成 | ClawTeam、Nanobot |
-|| **N/A** | 领域特定；MCP 不相关 | Claw-AI-Lab、aider、openhuman、copilot-cli、codex |
+| **N/A** | 领域特定；MCP 不相关 | Claw-AI-Lab、aider、openhuman、copilot-cli、codex |
 
 ---
 
@@ -1521,9 +1521,9 @@ graph TD
 | OpenAgents | TypeScript | 企业自动化 | N/A |
 | AgentScope | Python 3.11+ | 个人/企业（混合） | ~25.8K |
 | aider | Python | 个人力量倍增器 | ~68K |
-||| copilot-cli | TypeScript | 个人力量倍增器 | N/A |
-|||| openhuman | Rust | 学术 | N/A |
-||| OpenFang | Rust | 个人力量倍增器 | ~17.6K |
+| copilot-cli | TypeScript | 个人力量倍增器 | N/A |
+| openhuman | Rust | 学术 | N/A |
+| OpenFang | Rust | 个人力量倍增器 | ~17.6K |
 | codex | Rust | 个人力量倍增器 | ~86.9K |
 | eliza | TypeScript | 个人/企业（混合） | ~18.7K |
 | agent-zero | Python | 个人力量倍增器 | ~18.3K |
@@ -1593,9 +1593,9 @@ graph TD
 | AgentScope | 混合（本地 + FastAPI） | Redis（可选）/ 内存 | Docker / E2B |
 | aider | 本地 CLI | SQLite | 无 |
 | copilot-cli | 本地 CLI | GitHub API | 无 |
-|| openhuman | 本地/自托管 | SQLite | Docker |
-||| OpenFang | 跨平台（单一二进制） | SQLite | 无 |
-||| codex | 本地 CLI（二进制） | 无 | 沙箱执行 |
+| openhuman | 本地/自托管 | SQLite | Docker |
+| OpenFang | 跨平台（单一二进制） | SQLite | 无 |
+| codex | 本地 CLI（二进制） | 无 | 沙箱执行 |
 | eliza | 多平台（跨平台） | 未指定 | 未指定 |
 | agent-zero | 本地 + Docker | 未指定 | Docker（工具隔离） |
 | praisonai | 混合（本地 + 云端） | RAG 向量存储 | 未指定 |
@@ -1625,8 +1625,8 @@ graph TD
 | OpenFang | Rust | ~17.6K | 适配器 | Agent OS | 单一二进制 | 个人 |
 | aider | Python | ~68K | N/A | 结对编程 (REPL) | 本地 CLI | 个人 |
 | copilot-cli | TypeScript | N/A | N/A | 终端代理 (ACP) | 本地 CLI | 个人 |
-|| openhuman | Rust | N/A | N/A | 数字孪生模拟 | 本地 | 学术 |
-||| OpenFang | Rust | ~17.6K | 适配器 | Agent OS | 单一二进制 | 个人 |
+| openhuman | Rust | N/A | N/A | 数字孪生模拟 | 本地 | 学术 |
+| OpenFang | Rust | ~17.6K | 适配器 | Agent OS | 单一二进制 | 个人 |
 | codex | Rust | ~86.9K | N/A | CLI→LLM→Shell | 本地 CLI | 个人 |
 | eliza | TypeScript | ~18.7K | 适配器 | 插件代理 OS | 多平台 | 个人/企业 |
 | agent-zero | Python | ~18.3K | N/A | 单代理自主 | 本地 + Docker | 个人 |

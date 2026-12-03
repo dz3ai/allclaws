@@ -6,13 +6,13 @@
 
 ## 🎯 Mission
 
-AllClaws conducts independent research on AI agent architectures and deployment models, with emphasis on understanding the emerging distinction between **personal-force-multiplier** and **enterprise-automation** paradigms. We track 35 platforms across both claw ecosystem and external frameworks to provide objective analysis of real capabilities versus marketing claims.
+AllClaws conducts independent research on AI agent architectures and deployment models, with emphasis on understanding the emerging distinction between **personal-force-multiplier** and **enterprise-automation** paradigms. We track 30 platforms across both claw ecosystem and external frameworks to provide objective analysis of real capabilities versus marketing claims.
 
 **Full Mission:** [docs/MISSION.md](docs/MISSION.md)
 
 ## 🗂️ What We Track
 
-**35 Tier-1 platforms** in four categories (plus 7 harness ecosystems and MetaGPT at Tier 2, see [governance](docs/governance.md)):
+**30 Tier-1 platforms** in four categories (plus 7 harness ecosystems and MetaGPT at Tier 2, see [governance](docs/governance.md)):
 
 **Claw Ecosystem (10):** OpenClaw, ClawTeam, GoClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
 
@@ -22,7 +22,7 @@ AllClaws conducts independent research on AI agent architectures and deployment 
 
 **Human Digital Twin (1):** openhuman
 
-Platform URLs are listed in [architecture/platform_comparison.md](architecture/platform_comparison.md) — the canonical comparison covering all 35 platforms (EN + ZH).
+Platform URLs are listed in [architecture/platform_comparison.md](architecture/platform_comparison.md) — the canonical comparison covering all 30 platforms (archived and demoted platforms are kept in its historical appendix) (EN + ZH).
 
 ## 🔥 Key Insights
 
@@ -37,7 +37,7 @@ Platform URLs are listed in [architecture/platform_comparison.md](architecture/p
 ## 📋 Current Work
 
 ### 1. Architecture Analysis & Comparison — ✅ Active
-Unified comparison of all 35 tracked platforms: classification, core architecture, mermaid diagrams, and 5 comparison matrices.
+Unified comparison of all 30 tracked platforms: classification, core architecture, mermaid diagrams, and 5 comparison matrices.
 - [architecture/platform_comparison.md](architecture/platform_comparison.md) — canonical, EN + ZH
 - [architecture/agent_harnesses.md](architecture/agent_harnesses.md) — harness ecosystems & toolchains
 - [architecture/multi_agent_coordination_research.md](architecture/multi_agent_coordination_research.md) — coordination trend analysis
@@ -124,7 +124,7 @@ This is an active research project. Contributions welcome in:
 ## 🔗 Related Projects
 
 - **Sibling repo**: [dz3ai/coder_arena](https://github.com/dz3ai/coder_arena) — AI coding agent submodules (coding agents only, no blog)
-- All 35 platform URLs: [architecture/platform_comparison.md](architecture/platform_comparison.md)
+- All 30 platform URLs: [architecture/platform_comparison.md](architecture/platform_comparison.md)
 - Research reports index: [docs/reports/](docs/reports/)
 
 ## 📞 Contact & Discussion

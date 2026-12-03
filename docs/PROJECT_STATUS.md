@@ -2,7 +2,7 @@
 
 ## 总览
 - 仓库: dz3ai/allclaws (GitHub)
-- 平台数: **35** (11 Claw + 18 External + 5 CLI + 1 Digital Twin)；Q4 治理评审批准的归档/降级执行后为 30
+- 平台数: **30** (10 Claw + 16 External + 3 CLI + 1 Digital Twin)——Q4 治理评审执行后；另有 Tier 2 的 MetaGPT 和 7 个 harness 生态
 - 最近提交: `774e2da` — post: fold in Oct 18 evening retry — ZeroClaw/OpenHuman/Reasonix highlights, 3 holdouts roll to next week
 - 分支: main
 - 本周动作: **三轮重试后 23/29 子模块完成同步** (15 个指针前进, 共吸收 ~4,400 个上游提交); 6 个受阻仓库的周报已全部补齐 (3 个远端历史 + 3 个 GitHub API 元数据), 但指针未前进
@@ -17,16 +17,16 @@
 
 | 平台 | 裁决 | 状态 |
 |---|---|---|
-| kimi-cli | 归档（上游 2026-09-21 归档，最终版 1.52.0） | 已批准，**待执行**（20 个跟踪文件 + driver） |
-| AutoGen | 归档（上游 10 月归档，最终版 0.7.5——本次评审才发现） | 已批准，**待执行**（仅文档与矩阵，无 submodule） |
-| Reasonix | 退出目录；driver 以 9 月 22 日钉选 `4d4700a` 冻结（上游 2026-11-12 归档；11 月双层网格第二名，用的正是这一构建；最终版 v2.61.0 从未跑过；driver 从 submodule 构建，故 submodule 保留） | 已批准，**待执行** |
-| MaxClaw | 归档（停滞 5.6 个月，无 driver，仅综述引用） | 已批准，**待执行** |
-| MetaGPT | 降级为 Tier 2（停滞 10.4 个月，被引用但不再前进） | 已批准，**待执行** |
+| kimi-cli | 归档（上游 2026-09-21 归档，最终版 1.52.0） | **已执行** `fa42ea1`（20 个跟踪文件 + driver） |
+| AutoGen | 归档（上游 10 月归档，最终版 0.7.5——本次评审才发现） | **已执行** `9e0a759`（无 submodule；文档、矩阵、config.json 与运行时基准条目） |
+| Reasonix | 退出目录；driver 以 9 月 22 日钉选 `4d4700a` 冻结（上游 2026-11-12 归档；11 月双层网格第二名，用的正是这一构建；最终版 v2.61.0 从未跑过；driver 从 submodule 构建，故 submodule 保留） | **已执行** `2937936`（submodule 钉在 `4d4700a`，driver 标记 FROZEN） |
+| MaxClaw | 归档（停滞 5.6 个月，无 driver，仅综述引用） | **已执行** `8b63b64`（tracker 8 → 7 个项目） |
+| MetaGPT | 降级为 Tier 2（停滞 10.4 个月，被引用但不再前进） | **已执行** `27b3250`（章节保留在 external_frameworks.md） |
 | aider | 保留——唯一纯文本 harness、活跃 driver、开放研究问题 | 已裁决 |
 | Qwen-Agent、Claw-AI-Lab | 保留 | 已裁决 |
 | ClawTeam | 保留至 Q1（自 7 月起仅 README 提交） | 已裁决 |
 | IronClaw | 不处理（跟踪线为 `release/*`） | 已裁决 |
-| Pi | 晋升 Tier 1（125.4K★，v1.8.0；执行时做完整平台形态核查） | 已批准，**待执行** |
+| Pi | 晋升 Tier 1（125.4K★，v1.8.0；执行时做完整平台形态核查） | 已批准，待执行（下个月度周期做形态核查与准入 checklist） |
 | dsh / LangBot / ChatDev / Letta–Mem0 | dsh 保留（第 2 周期，仍为 alpha）；LangBot 保留至 Q1 并复核类别缺口；ChatDev Q1 前写出章节或除名；Mem0（70.0K★）与 Letta 的代表选择重新打开 | 已裁决 |
 | UI-TARS | 除名（上游已归档） | 已裁决 |
 
@@ -39,10 +39,10 @@
 - Tier 1 拆分为 1-S（28 个，submodule 支撑）/ 1-D（7 个，文档支撑）；平台数更正为 35
 
 ### 名额
-今日 35/35；上述四项归档与一项降级执行后 30/35；Pi 准入后 31/35。腾出的名额是预算，不是义务。
+执行后 **30/35**（10 Claw + 16 External + 3 CLI + 1 Digital Twin）；Pi 准入后 31/35。腾出的名额是预算，不是义务。
 
 ### 下一步
-1. 执行移除：kimi-cli、AutoGen、Reasonix（driver 冻结）、MaxClaw；MetaGPT 降级——每项按 §9 checklist，以 `platform_comparison.md` 历史附录一行收尾
+1. ~~执行移除~~ **已完成（2026-12-03）**：kimi-cli、AutoGen、Reasonix（driver 冻结）、MaxClaw、MetaGPT 降级各一个提交；`platform_comparison.md`（EN+ZH）新增历史附录
 2. Pi 准入 checklist 与形态核查
 3. Q1 评审（2027-01-04）：LangBot 类别复核、ClawTeam 代码检查、ChatDev 写或删、Letta vs Mem0、dsh 的 1.0 触发器
 

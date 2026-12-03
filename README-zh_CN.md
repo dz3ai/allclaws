@@ -6,13 +6,13 @@
 
 ## 🎯 使命
 
-AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注理解**个人力量倍增器**和**企业自动化**范式之间正在出现的区别。我们跟踪 claw 生态和外部框架的 35 个平台，提供真实能力与营销声明对比的客观分析。
+AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注理解**个人力量倍增器**和**企业自动化**范式之间正在出现的区别。我们跟踪 claw 生态和外部框架的 30 个平台，提供真实能力与营销声明对比的客观分析。
 
 **完整使命：** [docs/MISSION.md](docs/MISSION.md)
 
 ## 🗂️ 跟踪范围
 
-**35 个 Tier-1 平台**，分四个类别（另有 7 个 harness 生态和 Tier 2 的 MetaGPT，见[治理规则](docs/governance.zh-CN.md)）：
+**30 个 Tier-1 平台**，分四个类别（另有 7 个 harness 生态和 Tier 2 的 MetaGPT，见[治理规则](docs/governance.zh-CN.md)）：
 
 **Claw 生态（10 个）：** OpenClaw、ClawTeam、GoClaw、IronClaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、Hermes-Agent、Claw-AI-Lab
 
@@ -22,7 +22,7 @@ AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注�
 
 **人类数字孪生（1 个）：** openhuman
 
-各平台仓库地址见 [architecture/platform_comparison.zh-CN.md](architecture/platform_comparison.zh-CN.md) —— 覆盖全部 35 个平台的权威比较文档（中英文）。
+各平台仓库地址见 [architecture/platform_comparison.zh-CN.md](architecture/platform_comparison.zh-CN.md) —— 覆盖全部 30 个平台的权威比较文档（已归档与已降级的平台保留在其历史附录中）（中英文）。
 
 ## 🔥 关键洞察
 
@@ -37,7 +37,7 @@ AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注�
 ## 📋 当前工作
 
 ### 1. 架构分析与比较 — ✅ 活跃
-全部 35 个跟踪平台的统一比较：分类、核心架构、mermaid 图和 5 个对比矩阵。
+全部 30 个跟踪平台的统一比较：分类、核心架构、mermaid 图和 5 个对比矩阵。
 - [architecture/platform_comparison.zh-CN.md](architecture/platform_comparison.zh-CN.md) — 权威文档，中英文
 - [architecture/agent_harnesses.md](architecture/agent_harnesses.md) — harness 生态与工具链
 - [architecture/multi_agent_coordination_research.md](architecture/multi_agent_coordination_research.md) — 协调趋势分析
@@ -124,7 +124,7 @@ python3 -m benchmark.cli runtime --runs 5
 ## 🔗 相关项目
 
 - **兄弟仓库**：[dz3ai/coder_arena](https://github.com/dz3ai/coder_arena) — AI 编程代理子模块（仅编程代理，无博客）
-- 全部 35 个平台地址：[architecture/platform_comparison.zh-CN.md](architecture/platform_comparison.zh-CN.md)
+- 全部 30 个平台地址：[architecture/platform_comparison.zh-CN.md](architecture/platform_comparison.zh-CN.md)
 - 研究报告索引：[docs/reports/](docs/reports/)
 
 ## 📞 联系与讨论

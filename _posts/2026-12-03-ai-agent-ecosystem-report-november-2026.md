@@ -61,7 +61,7 @@ One structural finding from the Dec 1 tracking run: none of the release tags che
 
 The rest of the cohort, by release count: **kimi-code** 14 stables (2.5.0 → 2.8.1) plus a desktop line (1.4.0 → 1.5.1) and daily canaries; **browser-use shipped 1.0.0 on Nov 10** and patched it to 1.0.10 by Nov 30; **copilot-cli** 12 stables and ~45 suffix builds, its public repo now documenting a CLI *server* container; **praisonai** nine (v4.7.23 → v4.8.4); **GoClaw** nine betas (`.242` → `.250`) and then silence after Nov 19 — the 3.15.0 stable October expected still has not shipped. **NanoClaw's** `v2026.11.0` went final on Nov 20, eleven days after beta.1. **NanoBot** tagged `v0.4.1` and `v0.4.2`. **ZeroClaw** shipped `v0.9.0` on Nov 11 and then ran 269 commits without a tag.
 
-**And Reasonix was archived on Nov 12.** Seven Studio releases in twelve days (`v2.56.1` → `v2.61.0`), then a README notice: *"Reasonix is no longer maintained as of 2026-11-12. The final release is v2.61.0; there will be no further releases, fixes or issue triage. The project is MIT-licensed and forks are welcome."* The final day's commits are a shutdown in plain sight — retire the feedback channel, crash-report upload and anonymous statistics; remove community channels, donation info and sponsor sections; bump Go to 1.26.11 for GO-2026-6859. It is the second Tier-1 platform archived by its upstream this quarter, after kimi-cli on Sep 21. Our grids ran it four to ten days *after* the archival — 17/20 in the two-tier grid, 6/10 on coder-30b. The second-best harness in that cohort is unmaintained.
+**And Reasonix was archived on Nov 12.** Seven Studio releases in twelve days (`v2.56.1` → `v2.61.0`), then a README notice: *"Reasonix is no longer maintained as of 2026-11-12. The final release is v2.61.0; there will be no further releases, fixes or issue triage. The project is MIT-licensed and forks are welcome."* The final day's commits are a shutdown in plain sight — retire the feedback channel, crash-report upload and anonymous statistics; remove community channels, donation info and sponsor sections; bump Go to 1.26.11 for GO-2026-6859. It is the second Tier-1 platform archived by its upstream this quarter, after kimi-cli on Sep 21. Our grids ran it four to ten days *after* the archival — 17/20 in the two-tier grid, 6/10 on coder-30b. The second-best harness in that cohort is unmaintained. It was not alone: **AutoGen was archived by Microsoft in October** (final 0.7.5; maintenance mode since April) — unnoticed until the governance review on Dec 3.
 
 ## Safe by default
 
@@ -101,9 +101,11 @@ October flagged billing visibility as the ecosystem's loudest unmet demand; Nove
 | Claw-AI-Lab | 5 docs commits on `master` (GitHub Pages site, CITATION.cff, MIT license) — first push in five months | 🟢 |
 | Reasonix | **Archived Nov 12**; final v2.61.0 after 7 Studio releases in 12 days; shutdown release retired telemetry, sponsors and channels | ⚫ |
 | Aider | 0 commits; last push May 22 — the ecosystem's only pure-text harness is unmaintained | ⚫ |
-| IronClaw / MaxClaw | No commits (heads since Sep 29 / Jun 13) | ⚫ |
+| AutoGen | **Archived upstream in October 2026** (final 0.7.5; maintenance mode since April) | ⚫ |
+| MaxClaw | Dormant since Jun 13 — archived from the catalog at the Q4 governance review | ⚫ |
+| IronClaw | No commits (head since Sep 29) | ⚫ |
 | ClawTeam | 17 README commits (Bilibili link, AI creator contest) | ⚫ |
-| MetaGPT / Qwen-Agent | 0 commits (last pushes Jan 21 / Mar 4) | ⚫ |
+| MetaGPT (demoted to Tier 2) / Qwen-Agent | 0 commits (last pushes Jan 21 / Mar 4) | ⚫ |
 | Kimi-CLI | Archived Sep 21 | ⚫ |
 
 ## AllClaws project updates
@@ -116,7 +118,7 @@ Tracking hygiene: Claw-AI-Lab's default branch is now `master` (the branch map s
 
 ## Looking forward — December
 
-**(1)** Re-run kimi_code on a build that includes the late-November tool-catalog fixes — does the paradox survive? **(2)** goclaw's 3/10 at 850 seconds median smells like an iteration budget, not a protocol problem; find out. **(3)** Verify aider's inversion from the archived transcripts before committing to the mechanism. **(4)** Normalize token accounting across drivers before anyone ranks on cost. **(5)** Governance: the quarterly review is now two archivals behind — kimi-cli in September, Reasonix in November — and neither is recorded in the governance log; freeze Reasonix's pin at v2.61.0 and decide. **(6)** Release-watch: OpenClaw's 12.1 train, Hermes past 0.23.5, GoClaw's overdue stable, ZeroClaw's first tag since 0.9.0. **(7)** The Year-in-Review.
+**(1)** Re-run kimi_code on a build that includes the late-November tool-catalog fixes — does the paradox survive? **(2)** goclaw's 3/10 at 850 seconds median smells like an iteration budget, not a protocol problem; find out. **(3)** Verify aider's inversion from the archived transcripts before committing to the mechanism. **(4)** Normalize token accounting across drivers before anyone ranks on cost. **(5)** Governance: the overdue quarterly review was held on Dec 3, the day this report was finalized — four upstream archivals ruled on (kimi-cli, AutoGen, Reasonix, UI-TARS), MaxClaw archived, MetaGPT demoted to Tier 2, Pi promoted — with the Reasonix driver frozen at the exact build these grids ran ([governance.md](https://github.com/dz3ai/allclaws/blob/main/docs/governance.md)). **(6)** Release-watch: OpenClaw's 12.1 train, Hermes past 0.23.5, GoClaw's overdue stable, ZeroClaw's first tag since 0.9.0. **(7)** The Year-in-Review.
 
 ---
 
