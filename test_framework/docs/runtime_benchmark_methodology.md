@@ -23,7 +23,7 @@ Results are written to `benchmark_results/<timestamp>-agent-runtime/` as both JS
 
 **How it's measured:**
 - **Rust platforms** (`ironclaw`, `zeroclaw`): `time <binary> --help` — measures process spawn + argument parsing.
-- **Go platforms** (`goclaw`, `maxclaw`, `hiclaw`): Same approach if a pre-built binary exists.
+- **Go platforms** (`goclaw`, `hiclaw`): Same approach if a pre-built binary exists.
 - **TypeScript platforms** (`openclaw`, `nanoclaw`, `quantumclaw`): `node -e "require('src/index.ts')"` — measures Node.js startup + module parse time (not full runtime init, since TypeScript requires transpilation).
 - **Python platforms** (`clawteam`, `nanobot`, `hermes-agent`, `claw-ai-lab`): `python3 -c "import <module>"` — measures interpreter startup + module import.
 
@@ -109,7 +109,6 @@ Results are written to `benchmark_results/<timestamp>-agent-runtime/` as both JS
 | nanoclaw | TypeScript | Yes (parse) | Yes | dist/ | node_modules/ | No |
 | quantumclaw | TypeScript | Yes (parse) | Yes | build/ | node_modules/ | No |
 | goclaw | Go | Yes (if built) | Yes | Yes | vendor/ | Yes |
-| maxclaw | Go | Yes (if built) | Yes | Yes | vendor/ | Yes |
 | hiclaw | Go | Yes (if built) | Yes | Yes | vendor/ | Yes |
 | clawteam | Python | Yes (import) | Yes | N/A | venv/ | N/A |
 | nanobot | Python | Yes (import) | Yes | N/A | venv/ | N/A |

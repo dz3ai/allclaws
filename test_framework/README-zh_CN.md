@@ -21,7 +21,6 @@
 | zeroclaw | Rust | rust:alpine |
 | ironclaw | Rust | rust:alpine |
 | goclaw | Go | golang:1.23-alpine |
-| maxclaw | Go | golang:1.23-alpine |
 | hiclaw | Go | golang:1.23-alpine |
 | clawteam | Python | python:3.11-slim |
 | nanobot | Python | python:3.11-slim |

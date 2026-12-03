@@ -18,7 +18,7 @@ _Updated on 2026-12-01_
 - **ZeroClaw** — major `v0.9.0` (Nov 11, first since `v0.8.7` on Oct 27) with pairing-free OIDC login and a docs-book rewrite, then a hardening sweep: six RustSec advisory patches, MCP SSE endpoints confined to the server origin, read access required before uploads and edits, fail-closed SOP decisions. Nov 20 → Dec 1 brought 248 commits and no tag: OIDC refresh grants sealed in a certificate ledger, four breaking removals (`gemini_cli` retired, IRC and Twitch moved to registry plugins, root modules deleted), `file_read` glob filtering, and a Codex device-code login.
 - **NanoClaw** — `v2026.11.0` from `beta.1` (Nov 9) through `rc.3` (Nov 19) to **final on Nov 20**, then post-release maintenance. Pins **Codex 0.169.0** so ChatGPT logins can use GPT-6.2.
 - **GoClaw** — nine betas (`v3.15.0-beta.242` → `.250`) through Nov 19: Mattermost channel, Anthropic context-window mapping, Codex streamed tool-call ordering, provider usage accounting, cron overlap prevention. No commits on `dev` after Nov 19.
-- **IronClaw, MaxClaw** — no commits all month. **ClawTeam** — documentation only (17 README commits across the month, adding a Bilibili link and an AI creator contest note).
+- **IronClaw** — no commits all month; MaxClaw archived 2026-12-03 (governance §5). **ClawTeam** — documentation only (17 README commits across the month, adding a Bilibili link and an AI creator contest note).
 
 ### Benchmark research: protocol sensitivity is a model property
 
@@ -312,22 +312,6 @@ _Source note: the Nov 18 post's headline gives the local tier as 40/40, but its 
 - Web dashboard improvements
 - Team template expansion
 - Plan approval workflows
-
----
-
-## Maxclaw
-
-**Go + TypeScript | ~189 stars | v0.1.x+ — May 2026**
-
-### Personal-Force-Multiplier Pattern
-- Local-first deployment
-- Monorepo-aware context
-- Desktop UI + Web UI
-
-### New Features
-- Sub-session spawning
-- Browser automation
-- Systemd deployment
 
 ---
 
@@ -742,7 +726,7 @@ Rocketride is a TypeScript-based agent server developed by nearai for the near.a
 | **Primary Concern** | Speed, cost | Governance, compliance |
 | **Deployment** | Local, single-user | Cloud, multi-tenant |
 | **Tool Access** | CLI, direct execution | MCP, protocols |
-| **Examples** | OpenClaw, Nanobot, SmolAgents, Maxclaw, IronClaw, ZeroClaw, NanoClaw | LangGraph, Swarms, HiClaw, GoClaw, CrewAI, AgentScope |
+| **Examples** | OpenClaw, Nanobot, SmolAgents, IronClaw, ZeroClaw, NanoClaw | LangGraph, Swarms, HiClaw, GoClaw, CrewAI, AgentScope |
 
 ---
 
@@ -757,7 +741,6 @@ Rocketride is a TypeScript-based agent server developed by nearai for the near.a
 | Nanobot | ~37K | Python | None | Personal |
 | NanoClaw | N/A | TypeScript | Resistant | Personal |
 | ClawTeam | ~884 | Python | None | Personal |
-| Maxclaw | ~189 | Go+TS | None | Personal |
 | HiClaw | N/A | Go+Shell | Adapter | Enterprise |
 | Hermes-Agent | N/A | Python | Native | Personal |
 | Claw-AI-Lab | N/A | Python | N/A | Academic |

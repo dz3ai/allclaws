@@ -41,7 +41,7 @@ The 35 platforms divide into four groups:
 
 | Field | Description | Examples |
 |-------|-------------|----------|
-| **Personal-Force-Multiplier** | Single user or small team; CLI-first; local deployment | OpenClaw, Nanobot, SmolAgents, Maxclaw, ZeroClaw, NanoClaw, aider, copilot-cli, codex |
+| **Personal-Force-Multiplier** | Single user or small team; CLI-first; local deployment | OpenClaw, Nanobot, SmolAgents, ZeroClaw, NanoClaw, aider, copilot-cli, codex |
 | **Enterprise-Automation** | Multi-user; cloud-deployed; governance focus | GoClaw, LangGraph, Swarms, HiClaw, CrewAI |
 | **Personal/Enterprise (Hybrid)** | Spans both paradigms | IronClaw |
 | **Academic** | Research and education focused | Claw-AI-Lab, openhuman |
@@ -53,12 +53,12 @@ The 35 platforms divide into four groups:
 | **Native** | Framework built around MCP protocol | Hermes-Agent |
 | **Adapter** | MCP supported as integration layer | IronClaw, GoClaw, ZeroClaw, OpenClaw, HiClaw |
 | **Resistant** | Explicitly avoids MCP overhead | NanoClaw |
-| **None** | No MCP integration | ClawTeam, Maxclaw, Nanobot |
+| **None** | No MCP integration | ClawTeam, Nanobot |
 | **N/A** | Domain-specific; MCP not relevant | Claw-AI-Lab |
 
 ---
 
-## Part 1: Claw Ecosystem (11 Platforms)
+## Part 1: Claw Ecosystem (10 Platforms)
 
 ---
 
@@ -301,70 +301,6 @@ graph TD
     C --> M[Workspace Memory]
     C --> N[Safety Layer]
     C --> O[DB PostgreSQL pgvector]
-```
-
----
-
-## Maxclaw
-
-**Classification:** Go 1.24+ | ~189 stars | Personal-Force-Multiplier
-**Repository:** [github.com/Lichas/maxclaw](https://github.com/Lichas/maxclaw)
-**Status:** Active
-
-### Overview
-
-Maxclaw is an OpenClaw-style local-first AI agent written in Go, emphasizing low memory footprint, fully local workflow, and visual interfaces (desktop UI + web UI). It provides autonomous execution, spawnable sub-sessions, and monorepo-aware context discovery.
-
-### Key Principles
-
-- Go-native resource efficiency
-- Fully local execution (sessions, memory, logs)
-- Desktop UI + Web UI on same port
-- Monorepo context awareness (AGENTS.md, CLAUDE.md)
-- Autonomous mode with task scheduling
-
-### Core Architecture
-
-- **Language:** Go 1.24+
-- **Entry Point:** `cmd/main.go`
-- **Architecture Pattern:** Single-agent with sub-session spawning
-- **Key Modules:** agent loop, tool system, memory (MEMORY.md + HISTORY.md), channels (Telegram, WhatsApp, Discord, WebSocket), scheduler (cron/once/every), monorepo context discovery
-- **MCP Status:** None
-- **Deployment:** Local (cross-platform); binaries: `maxclaw` and `maxclaw-gateway`
-- **LLM Support:** Anthropic + OpenAI native SDKs
-- **Memory:** Layered — MEMORY.md (long-term), HISTORY.md (session), heartbeat.md (active)
-- **Database:** SQLite
-- **Security:** Fully local execution only
-- **Testing:** Go tests
-
-### Architecture Diagram
-
-```mermaid
-graph TB
-    A[CLI Entry: cmd/main.go] --> B[Agent Loop]
-    B --> C[Reasoning Engine]
-    B --> D[Tool Execution]
-    B --> E[Session Manager]
-    B --> F[Memory Layer]
-    B --> G[Scheduler]
-    B --> H[Channel Manager]
-    C --> C1[Tool Registry]
-    D --> D1[Skills]
-    D --> D2[MCP Bridge]
-    D --> D3[Custom Tools]
-    E --> E1[Spawn Sub-Sessions]
-    E --> E2[Independent Context]
-    F --> F1[MEMORY.md]
-    F --> F2[HISTORY.md]
-    F --> F3[memory/heartbeat.md]
-    G --> G1[Cron Jobs]
-    G --> G2[Once Tasks]
-    H --> H1[Telegram]
-    H --> H2[WhatsApp Bridge]
-    H --> H3[Discord]
-    H --> H4[WebSocket]
-    B --> I[Desktop UI + Web UI]
-    B --> J[Monorepo Context Discovery]
 ```
 
 ---
@@ -1690,7 +1626,6 @@ graph TD
 | ClawTeam | Python 3.10+ | Personal-Force-Multiplier | ~884 |
 | GoClaw | Go 1.26 | Enterprise-Automation | ~1.3K |
 | IronClaw | Rust | Personal/Enterprise (Hybrid) | Growing |
-| Maxclaw | Go 1.24+ | Personal-Force-Multiplier | ~189 |
 | NanoClaw | TypeScript (Node.js) | Personal-Force-Multiplier | N/A |
 | Nanobot | Python 3.11+ | Personal-Force-Multiplier | ~37K |
 | ZeroClaw | Rust | Personal-Force-Multiplier | ~29K |
@@ -1727,7 +1662,6 @@ graph TD
 | **Native** | Hermes-Agent, AgentScope, OpenWorker |
 | **Adapter** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw, OpenFang, kimi-code, eliza, rocketride-server |
 | **Resistant** | NanoClaw |
-| **None** | ClawTeam, Maxclaw, Nanobot |
 | **MCP server** | browser-use |
 | **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, reasonix, openhuman, codex, agent-zero, praisonai, Dify, MetaGPT, Qwen-Agent |
 
@@ -1735,7 +1669,7 @@ graph TD
 
 | Pattern | Platforms |
 |---------|-----------|
-| **Single-agent** | OpenClaw, IronClaw, Maxclaw, NanoClaw, Nanobot, ZeroClaw, Hermes-Agent |
+| **Single-agent** | OpenClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, Hermes-Agent |
 | **Leader-Worker** | ClawTeam |
 | **Gateway/Teams** | GoClaw |
 | **Manager-Workers** | HiClaw |
@@ -1770,7 +1704,6 @@ graph TD
 | ClawTeam | Local + optional ZeroMQ P2P | JSON files | None (git worktrees) |
 | GoClaw | Binary + Docker | PostgreSQL 15+ | Docker sandbox |
 | IronClaw | Cross-platform | PostgreSQL 15+ | Docker + WASM |
-| Maxclaw | Local (cross-platform) | SQLite | None |
 | NanoClaw | macOS + containers | SQLite | Linux VMs/containers |
 | Nanobot | Cross-platform (Python + Docker) | SQLite | Docker |
 | ZeroClaw | Native (Linux, etc.) | SQLite | None |
@@ -1796,7 +1729,7 @@ graph TD
 | rocketride-server | Docker + server | 8+ vector databases | Docker |
 | browser-use | Local / Cloud sandbox | None (cloud persistence) | Chromium sandbox |
 
-### Full 33-Platform Comparison Table
+### Full 32-Platform Comparison Table
 
 | Platform | Language | Stars | MCP | Architecture | Deployment | Field |
 |----------|----------|-------|-----|-------------|------------|-------|
@@ -1804,7 +1737,6 @@ graph TD
 | ClawTeam | Python | ~884 | None | Leader-Worker | Local | Personal |
 | GoClaw | Go | ~1.3K | Adapter | Gateway + Teams | Binary + Docker | Enterprise |
 | IronClaw | Rust | Growing | Adapter | Single + WASM | Cross-platform | Hybrid |
-| Maxclaw | Go | ~189 | None | Single + sub-sessions | Local | Personal |
 | NanoClaw | TypeScript | N/A | Resistant | Single + containers | macOS + containers | Personal |
 | Nanobot | Python | ~37K | None | Single + subagent | Cross-platform | Personal |
 | ZeroClaw | Rust | ~29K | Adapter | Single + traits | Native | Personal |
@@ -1839,6 +1771,7 @@ Platforms leave the catalog under `docs/governance.md` §5 and are recorded here
 |---|---|---|---|---|
 | kimi-cli | 1.52.0 (final; archived upstream 2026-09-21, superseded by kimi-code) | 2026-12-03 | §5.0 upstream archival | Python CLI coding agent with ACP support (~8.8K stars at tracking). Driver `longrun/drivers/kimi_cli.py` removed with it; its successor kimi-code stays tracked. |
 | AutoGen | 0.7.5 (final; archived upstream October 2026 — "AutoGen is archived and no longer maintained") | 2026-12-03 | §5.0 upstream archival | Microsoft Research's multi-agent conversation framework (58.5K stars at tracking), in maintenance mode since April 2026. No submodule; its config.json and runtime-benchmark entries are removed. Cited by 10 research reports, which stay as written. |
+| MaxClaw | last substantive commit 2026-06-13 (v0.1.2, 2026-03-18, is the newest tag) | 2026-12-03 | §5 stale-platform archival | Local-first Go agent (~189–228 stars). Stale 5.6 months, no benchmark driver, and no report conclusion depends on it — the first stale-platform removal under the 4-month rule. Removed from the weekly tracker (8 → 7 projects). |
 
 ---
 

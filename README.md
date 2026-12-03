@@ -14,7 +14,7 @@ AllClaws conducts independent research on AI agent architectures and deployment 
 
 **35 Tier-1 platforms** in four categories (plus 7 harness ecosystems, see [governance](docs/governance.md)):
 
-**Claw Ecosystem (11):** OpenClaw, ClawTeam, GoClaw, IronClaw, Maxclaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
+**Claw Ecosystem (10):** OpenClaw, ClawTeam, GoClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
 
 **External Frameworks (17):** SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, OpenFang, kimi-code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, MetaGPT, Qwen-Agent, browser-use
 

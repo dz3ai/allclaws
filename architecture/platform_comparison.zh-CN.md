@@ -41,7 +41,7 @@
 
 | 领域 | 描述 | 示例 |
 |------|------|------|
-|| **个人力量倍增器** | 单用户或小团队；CLI 优先；本地部署 | OpenClaw、Nanobot、SmolAgents、Maxclaw、ZeroClaw、NanoClaw、aider、reasonix、copilot-cli、codex |
+|| **个人力量倍增器** | 单用户或小团队；CLI 优先；本地部署 | OpenClaw、Nanobot、SmolAgents、ZeroClaw、NanoClaw、aider、reasonix、copilot-cli、codex |
 | **企业自动化** | 多用户；云端部署；治理和合规；基于协议的工具访问 | GoClaw、LangGraph、Swarms、HiClaw、CrewAI |
 | **个人/企业（混合）** | 跨越两种范式 | IronClaw |
 | **学术** | 研究和教育重点 | Claw-AI-Lab、openhuman |
@@ -53,12 +53,12 @@
 | **原生** | 围绕 MCP 协议构建的框架 | Hermes-Agent |
 | **适配器** | MCP 作为集成层支持 | IronClaw、GoClaw、ZeroClaw、OpenClaw、HiClaw |
 | **抵制** | 明确避免 MCP 开销 | NanoClaw |
-| **无** | 无 MCP 集成 | ClawTeam、Maxclaw、Nanobot |
+| **无** | 无 MCP 集成 | ClawTeam、Nanobot |
 || **N/A** | 领域特定；MCP 不相关 | Claw-AI-Lab、aider、openhuman、copilot-cli、codex |
 
 ---
 
-## 第一部分：Claw 生态（11 个平台）
+## 第一部分：Claw 生态（10 个平台）
 
 ---
 
@@ -301,70 +301,6 @@ graph TD
     C --> M[工作区内存]
     C --> N[安全层]
     C --> O[DB PostgreSQL pgvector]
-```
-
----
-
-## Maxclaw
-
-**分类：** Go 1.24+ | ~189 stars | 个人力量倍增器
-**仓库：** [github.com/Lichas/maxclaw](https://github.com/Lichas/maxclaw)
-**状态：** 活跃
-
-### 概述
-
-Maxclaw 是一个 OpenClaw 风格的本地优先 Go AI 代理，强调低内存占用、完全本地化工作流和可视化界面（桌面 UI + Web UI 同端口）。提供自主执行、可派生子会话和 monorepo 感知上下文发现。
-
-### 关键原则
-
-- Go 原生资源效率
-- 完全本地执行（会话、记忆、日志）
-- 桌面 UI + Web UI 同端口
-- Monorepo 上下文感知（AGENTS.md、CLAUDE.md）
-- 自主模式与任务调度
-
-### 核心架构
-
-- **语言：** Go 1.24+
-- **入口点：** `cmd/main.go`
-- **架构模式：** 单代理 + 子会话派生
-- **关键模块：** 代理循环、工具系统、记忆（MEMORY.md + HISTORY.md）、频道（Telegram、WhatsApp、Discord、WebSocket）、调度器（cron/once/every）、monorepo 上下文发现
-- **MCP 状态：** 无
-- **部署：** 本地（跨平台）；二进制文件：`maxclaw` 和 `maxclaw-gateway`
-- **LLM 支持：** Anthropic + OpenAI 原生 SDK
-- **内存：** 分层 — MEMORY.md（长期）、HISTORY.md（会话）、heartbeat.md（活跃）
-- **数据库：** SQLite
-- **安全性：** 仅本地执行
-- **测试：** Go 测试
-
-### 架构图
-
-```mermaid
-graph TB
-    A[CLI 入口：cmd/main.go] --> B[代理循环]
-    B --> C[推理引擎]
-    B --> D[工具执行]
-    B --> E[会话管理器]
-    B --> F[记忆层]
-    B --> G[调度器]
-    B --> H[频道管理器]
-    C --> C1[工具注册表]
-    D --> D1[技能]
-    D --> D2[MCP 桥接]
-    D --> D3[自定义工具]
-    E --> E1[派生子会话]
-    E --> E2[独立上下文]
-    F --> F1[MEMORY.md]
-    F --> F2[HISTORY.md]
-    F --> F3[memory/heartbeat.md]
-    G --> G1[Cron 定时任务]
-    G --> G2[一次性任务]
-    H --> H1[Telegram]
-    H --> H2[WhatsApp Bridge]
-    H --> H3[Discord]
-    H --> H4[WebSocket]
-    B --> I[桌面 UI + Web UI]
-    B --> J[Monorepo 上下文发现]
 ```
 
 ---
@@ -1649,7 +1585,6 @@ graph TD
 | ClawTeam | Python 3.10+ | 个人力量倍增器 | ~884 |
 | GoClaw | Go 1.26 | 企业自动化 | ~1.3K |
 | IronClaw | Rust | 个人/企业（混合） | 增长中 |
-| Maxclaw | Go 1.24+ | 个人力量倍增器 | ~189 |
 | NanoClaw | TypeScript（Node.js） | 个人力量倍增器 | N/A |
 | Nanobot | Python 3.11+ | 个人力量倍增器 | ~37K |
 | ZeroClaw | Rust | 个人力量倍增器 | ~29K |
@@ -1685,14 +1620,13 @@ graph TD
 | **原生** | Hermes-Agent, AgentScope, OpenWorker |
 | **适配器** | OpenClaw、GoClaw、IronClaw、ZeroClaw、HiClaw、OpenFang、kimi-code、eliza、rocketride-server |
 | **抵制** | NanoClaw |
-| **无** | ClawTeam、Maxclaw、Nanobot |
 | **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, reasonix, openhuman, codex, agent-zero, praisonai, Dify, MetaGPT, Qwen-Agent |
 
 ### 架构模式矩阵
 
 | 模式 | 平台 |
 |------|------|
-| **单代理** | OpenClaw、IronClaw、Maxclaw、NanoClaw、Nanobot、ZeroClaw、Hermes-Agent |
+| **单代理** | OpenClaw、IronClaw、NanoClaw、Nanobot、ZeroClaw、Hermes-Agent |
 | **领导-工作者** | ClawTeam |
 | **网关/团队** | GoClaw |
 | **管理-工作者** | HiClaw |
@@ -1726,7 +1660,6 @@ graph TD
 | ClawTeam | 本地 + 可选 ZeroMQ P2P | JSON 文件 | 无（git worktrees） |
 | GoClaw | 二进制 + Docker | PostgreSQL 15+ | Docker 沙箱 |
 | IronClaw | 跨平台 | PostgreSQL 15+ | Docker + WASM |
-| Maxclaw | 本地（跨平台） | SQLite | 无 |
 | NanoClaw | macOS + 容器 | SQLite | Linux VM/容器 |
 | Nanobot | 跨平台（Python + Docker） | SQLite | Docker |
 | ZeroClaw | 原生（Linux 等） | SQLite | 无 |
@@ -1751,7 +1684,7 @@ graph TD
 | rocketride-server | Docker + 服务器 | 8+ 向量数据库 | Docker |
 | browser-use | 本地 / 云沙箱 | 无（云端持久化） | Chromium 沙箱 |
 
-### 完整 33 平台比较表
+### 完整 32 平台比较表
 
 | 平台 | 语言 | Stars | MCP | 架构 | 部署 | 领域 |
 |------|------|-------|-----|------|------|------|
@@ -1759,7 +1692,6 @@ graph TD
 | ClawTeam | Python | ~884 | 无 | 领导-工作者 | 本地 | 个人 |
 | GoClaw | Go | ~1.3K | 适配器 | 网关 + 团队 | 二进制 + Docker | 企业 |
 | IronClaw | Rust | 增长中 | 适配器 | 单代理 + WASM | 跨平台 | 混合 |
-| Maxclaw | Go | ~189 | 无 | 单代理 + 子会话 | 本地 | 个人 |
 | NanoClaw | TypeScript | N/A | 抵制 | 单代理 + 容器 | macOS + 容器 | 个人 |
 | Nanobot | Python | ~37K | 无 | 单代理 + 子代理 | 跨平台 | 个人 |
 | ZeroClaw | Rust | ~29K | 适配器 | 单代理 + trait | 原生 | 个人 |
@@ -1794,6 +1726,7 @@ graph TD
 |---|---|---|---|---|
 | kimi-cli | 1.52.0（最终版；上游 2026-09-21 归档，由 kimi-code 接替） | 2026-12-03 | §5.0 上游归档 | 支持 ACP 的 Python CLI 编程代理（跟踪时约 8.8K 星）。driver `longrun/drivers/kimi_cli.py` 随之移除；接替者 kimi-code 继续跟踪。 |
 | AutoGen | 0.7.5（最终版；上游 2026 年 10 月归档——「AutoGen is archived and no longer maintained」） | 2026-12-03 | §5.0 上游归档 | 微软研究院的多代理对话框架（跟踪时 58.5K 星），2026 年 4 月起处于维护模式。无 submodule；config.json 与运行时基准条目已移除。被 10 份研究报告引用，报告保持原样。 |
+| MaxClaw | 最后实质性提交 2026-06-13（最新 tag 为 2026-03-18 的 v0.1.2） | 2026-12-03 | §5 停滞平台归档 | 本地优先 Go 代理（约 189–228 星）。停滞 5.6 个月，无基准 driver，无报告结论依赖它——4 个月规则下的首次停滞平台移除。已从每周 tracker 中移除（8 → 7 个项目）。 |
 
 ---
 

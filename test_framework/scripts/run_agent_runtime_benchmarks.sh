@@ -168,11 +168,11 @@ CONFIG_FILE="$FRAMEWORK_DIR/config.json"
 if [ -f "$CONFIG_FILE" ] && [ "$HAS_JQ" = true ]; then
     SUPPORTED_PLATFORMS=($(jq -r '.supported_platforms[]' "$CONFIG_FILE"))
 else
-    SUPPORTED_PLATFORMS=(ironclaw zeroclaw openfang openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw maxclaw hiclaw clawteam nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai swarms aider rtl-claw)
+    SUPPORTED_PLATFORMS=(ironclaw zeroclaw openfang openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw hiclaw clawteam nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai swarms aider rtl-claw)
 fi
 
 # Full ordered list for report tables (all 24 platforms)
-ALL_PLATFORMS=(ironclaw zeroclaw openfang openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw maxclaw hiclaw clawteam nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai swarms aider rtl-claw)
+ALL_PLATFORMS=(ironclaw zeroclaw openfang openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw hiclaw clawteam nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai swarms aider rtl-claw)
 
 # ============================================================
 # Rust Platforms: ironclaw, zeroclaw
@@ -339,10 +339,10 @@ for platform in openfang openhuman; do
 done
 
 # ============================================================
-# Go Platforms: goclaw, maxclaw, hiclaw
+# Go Platforms: goclaw, hiclaw
 # ============================================================
 
-for platform in goclaw maxclaw hiclaw; do
+for platform in goclaw hiclaw; do
     platform_path="$ALLCLAWS_DIR/$platform"
     echo "--- $platform (Go) ---"
 

@@ -14,7 +14,7 @@ AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注�
 
 **35 个 Tier-1 平台**，分四个类别（另有 7 个 harness 生态，见[治理规则](docs/governance.zh-CN.md)）：
 
-**Claw 生态（11 个）：** OpenClaw、ClawTeam、GoClaw、IronClaw、Maxclaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、Hermes-Agent、Claw-AI-Lab
+**Claw 生态（10 个）：** OpenClaw、ClawTeam、GoClaw、IronClaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、Hermes-Agent、Claw-AI-Lab
 
 **外部框架（17 个）：** SmolAgents、LangGraph、CrewAI、Swarms、OpenAgents、OpenFang、kimi-code、AgentScope、Eliza、Agent Zero、PraisonAI、Rocketride、OpenWorker、Dify、MetaGPT、Qwen-Agent、browser-use
 

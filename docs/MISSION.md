@@ -31,7 +31,7 @@ A world where AI agent platforms are understood by their actual capabilities, no
 ### Scope
 
 **35 Platforms + 7 Agent Harness Ecosystems Tracked:**
-- **Claw Ecosystem (11):** OpenClaw, ClawTeam, GoClaw, IronClaw, Maxclaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
+- **Claw Ecosystem (10):** OpenClaw, ClawTeam, GoClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
 - **External Frameworks (17):** SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, OpenFang, Kimi Code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, MetaGPT, Qwen-Agent, browser-use
 - **CLI Coding Agents (4):** aider, copilot-cli, reasonix, codex
 - **Human Digital Twin (1):** openhuman

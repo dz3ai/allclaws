@@ -73,17 +73,6 @@ services:
     networks:
       - test-net
 
-  maxclaw-sandbox:
-    image: golang:1.23-alpine
-    container_name: maxclaw-test
-    volumes:
-      - ../maxclaw:/workspace:ro
-      - ./evals:/evals
-    working_dir: /workspace
-    command: tail -f /dev/null
-    networks:
-      - test-net
-
   hiclaw-sandbox:
     image: golang:1.23-alpine
     container_name: hiclaw-test

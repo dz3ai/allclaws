@@ -23,7 +23,7 @@ cd test_framework/
 
 **测量方式：**
 - **Rust 平台**（`ironclaw`、`zeroclaw`）：`time <binary> --help` — 测量进程创建 + 参数解析时间。
-- **Go 平台**（`goclaw`、`maxclaw`、`hiclaw`）：如果存在预编译二进制，采用同样方式。
+- **Go 平台**（`goclaw`、`hiclaw`）：如果存在预编译二进制，采用同样方式。
 - **TypeScript 平台**（`openclaw`、`nanoclaw`、`quantumclaw`）：`node -e "require('src/index.ts')"` — 测量 Node.js 启动 + 模块解析时间（非完整运行时初始化，因为 TypeScript 需要转译）。
 - **Python 平台**（`clawteam`、`nanobot`、`hermes-agent`、`claw-ai-lab`）：`python3 -c "import <module>"` — 测量解释器启动 + 模块导入时间。
 
@@ -109,7 +109,6 @@ cd test_framework/
 | nanoclaw | TypeScript | 是（解析） | 是 | dist/ | node_modules/ | 否 |
 | quantumclaw | TypeScript | 是（解析） | 是 | build/ | node_modules/ | 否 |
 | goclaw | Go | 是（需编译） | 是 | 是 | vendor/ | 是 |
-| maxclaw | Go | 是（需编译） | 是 | 是 | vendor/ | 是 |
 | hiclaw | Go | 是（需编译） | 是 | 是 | vendor/ | 是 |
 | clawteam | Python | 是（导入） | 是 | 不适用 | venv/ | 不适用 |
 | nanobot | Python | 是（导入） | 是 | 不适用 | venv/ | 不适用 |

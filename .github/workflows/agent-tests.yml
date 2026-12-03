@@ -18,7 +18,7 @@ jobs:
   # 静态分析测试
   # ============================================
   static-analysis:
-    name: Static Analysis (11 Platforms)
+    name: Static Analysis (10 Platforms)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -28,7 +28,6 @@ jobs:
           - clawteam
           - goclaw
           - ironclaw
-          - maxclaw
           - nanoclaw
           - nanobot
           - zeroclaw

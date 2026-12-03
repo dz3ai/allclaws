@@ -55,7 +55,7 @@ start_platform_sandbox() {
         zeroclaw|ironclaw)
             docker-compose up -d "${platform}-sandbox" 2>/dev/null || true
             ;;
-        goclaw|maxclaw|hiclaw)
+        goclaw|hiclaw)
             docker-compose up -d "${platform}-sandbox" 2>/dev/null || true
             ;;
         clawteam|nanobot|claw-ai-lab|hermes-agent)

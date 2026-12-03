@@ -220,7 +220,7 @@ class RuntimeBenchmark:
     # ------------------------------------------------------------------
 
     def _run_go_platforms(self):
-        platforms = ["goclaw", "maxclaw", "hiclaw"]
+        platforms = ["goclaw", "hiclaw"]
         for p in platforms:
             if p in self.skip or p not in self.platforms:
                 continue

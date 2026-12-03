@@ -159,14 +159,6 @@
       "status": "stale",
       "notes": "main stale 2026-09-10; latest activity release/2026-08-26 (2026-09-29)"
     },
-    "maxclaw": {
-      "default_branch": "main",
-      "active_branch": "main",
-      "stable_branches": [],
-      "release_patterns": ["v*"],
-      "status": "dormant",
-      "notes": "last tip 2026-06-13"
-    },
     "nanobot": {
       "default_branch": "main",
       "active_branch": "main",

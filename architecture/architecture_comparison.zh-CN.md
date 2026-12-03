@@ -6,7 +6,7 @@
 
 ---
 
-# 架构比较：Openclaw vs ClawTeam vs GoClaw vs IronClaw vs Maxclaw vs NanoClaw vs Nanobot vs Zeroclaw vs HiClaw vs QuantumClaw vs Hermes-Agent vs RTL-CLAW vs Claw-AI-Lab
+# 架构比较：Openclaw vs ClawTeam vs GoClaw vs IronClaw vs NanoClaw vs Nanobot vs Zeroclaw vs HiClaw vs QuantumClaw vs Hermes-Agent vs RTL-CLAW vs Claw-AI-Lab
 
 ## Openclaw 架构总结
 
@@ -325,90 +325,6 @@ graph TD
     C --> M[工作区内存]
     C --> N[安全层]
     C --> O[DB PostgreSQL pgvector]
-```
-
-## Maxclaw 架构总结
-
-**概述：** Maxclaw 是一个 OpenClaw 风格的本地优先 AI 代理，使用 Go 编写，强调低内存占用、完全本地化工作流和可视化界面（桌面 UI + Web UI）。提供自主执行、子会话派生和 monorepo 感知上下文发现。
-
-**关键原则：**
-- Go 原生资源效率
-- 完全本地执行（会话、记忆、日志）
-- 桌面 UI + Web UI 同端口运行
-- Monorepo 上下文感知（AGENTS.md、CLAUDE.md）
-- 自主模式，支持任务调度
-
-**核心架构：**
-- **语言：** Go 1.24+
-- **入口点：** `cmd/main.go`（CLI 入口点）
-- **模块：**
-  - `cmd/`（CLI 命令：onboard、skills、gateway、telegram bind）
-  - `internal/agent/`（代理循环和推理）
-  - `internal/tools/`（工具系统和执行）
-  - `internal/memory/`（MEMORY.md + HISTORY.md 分层记忆）
-  - `internal/channels/`（Telegram、WhatsApp Bridge、Discord、WebSocket）
-  - `internal/scheduler/`（cron/once/every 调度）
-  - `internal/config/`（config.json 配置管理）
-  - `internal/context/`（monorepo 上下文发现）
-- **执行模式：**
-  - `safe`：保守探索模式
-  - `ask`：默认交互模式
-  - `auto`：自主继续（无需手动审批）
-- **核心功能：**
-  - 低内存占用（Go 原生）
-  - 桌面 UI + Web UI（同端口）
-  - 派生子会话，独立上下文
-  - 自动任务标题（会话摘要，不覆盖内容）
-  - Monorepo 感知递归上下文发现
-  - 多渠道集成
-  - Cron 调度 + 每日记忆摘要
-- **二进制文件：**
-  - `maxclaw`：完整 CLI，包含所有命令
-  - `maxclaw-gateway`：独立后端，用于无头运行
-- **记忆分层：**
-  - `MEMORY.md`：长期知识存储
-  - `HISTORY.md`：会话历史
-  - `memory/heartbeat.md`：活跃上下文跟踪
-- **配置：** `~/.maxclaw/config.json`
-  - 提供商设置（Anthropic、OpenAI 原生 SDK）
-  - 代理默认配置（模型、工作空间、executionMode）
-
-### 架构图
-
-```mermaid
-graph TB
-    A[CLI 入口：cmd/main.go] --> B[代理循环]
-    B --> C[推理引擎]
-    B --> D[工具执行]
-    B --> E[会话管理器]
-    B --> F[记忆层]
-    B --> G[调度器]
-    B --> H[频道管理器]
-    C --> C1[工具注册表]
-    D --> D1[技能]
-    D --> D2[MCP 桥接]
-    D --> D3[自定义工具]
-    E --> E1[派生子会话]
-    E --> E2[独立上下文]
-    F --> F1[MEMORY.md]
-    F --> F2[HISTORY.md]
-    F --> F3[memory/heartbeat.md]
-    G --> G1[Cron 定时任务]
-    G --> G2[一次性任务]
-    G --> G3[周期性调度]
-    H --> H1[Telegram]
-    H --> H2[WhatsApp Bridge]
-    H --> H3[Discord]
-    H --> H4[WebSocket]
-    B --> I[桌面 UI + Web UI]
-    I --> I1[可视化设置]
-    I --> I2[流式聊天]
-    I --> I3[文件预览]
-    I --> I4[终端集成]
-    B --> J[Monorepo 上下文发现]
-    J --> J1[AGENTS.md]
-    J --> J2[CLAUDE.md]
-    J --> J3[递归搜索]
 ```
 
 ## NanoClaw 架构总结
@@ -914,31 +830,30 @@ graph TB
 
 ## 比较
 
-| 方面 | Openclaw | ClawTeam | GoClaw | IronClaw | Maxclaw | NanoClaw | Nanobot | Zeroclaw | HiClaw | QuantumClaw | Hermes-Agent | RTL-CLAW | Claw-AI-Lab | OpenWorker | Dify | MetaGPT | Qwen-Agent |
-|------|----------|----------|---------|-----------|---------|----------|---------|----------|---------|-------------|--------------|---------|-------------|------------|------|---------|------------|
-| | 语言 | TypeScript | Python 3.10+ | Go 1.26 | Rust | Go 1.24+ | TypeScript (Node.js) | Python 3.11+ | Rust | Go (operator)、Node/Python (manager) | Node.js | Python | Python + Verilog | Python 3.11+ + Node.js 18+ | Python / Go | Python + TypeScript | Python | Python |
-| | 重点 | 具有频道/插件的 CLI | 多代理群体协调 | 多代理网关与团队 | 安全个人 AI 助手 | 本地优先 Go 代理 | 个人 WhatsApp 助手 | 超轻量级助手 | 高性能运行时 | 企业级多代理运行时 | 自托管 AGEX 代理 | 研究驱动代理 | EDA 工作流自动化 | 实验室原生研究平台 | 基于 Worker 的代理运行时 | LLM 应用开发平台 | 多代理 SOP 框架 | Qwen 原生代理框架 |
-| | 模块化 | 插件基础扩展 | 任意 CLI 代理集成 | 工具注册表 + 钩子 | WASM 工具 + MCP + Docker | 代理循环 + 工具系统 | 单进程 + 容器 | AgentLoop/AgentRunner 分离 | Trait 基础扩展 | K8s operator + CRD + 无状态 worker | 代理派生 + ClawHub | 开源扩展 | 分层插件架构 | Claw Code Harness + 模块化代理 | 容器化 worker | 可视化工作流构建器 | 基于角色的代理 | 函数调用代理 + 工具 |
-| | 安全性 | CLI 安全性，编辑 | 代理隔离（git worktree） | 5 层防御 | WASM 沙箱 + 纵深防御 | 仅本地执行 | 容器隔离 | 安全加固 | 首要，互联网邻接 | 网关凭证隔离 | 信任内核（VALUES.md） | 安全检查 | 基于 Docker 的隔离 | HITL 门控 + 沙箱执行 | 进程隔离 | 应用级隔离 | 环境作用域 | 代码解释器沙箱 |
-| | 平台 | 跨平台（Mac、Win、Linux、移动） | 多平台代理 | 跨平台（二进制 + Docker） | 跨平台（Mac、Win、Linux） | 跨平台（Mac、Win、Linux） | macOS (launchctl)，容器化代理 | 跨平台（Python + Docker） | 原生（Linux 等） | Docker（所有平台） | Linux、VPS、RPi、Android | Linux、macOS、云 | 基于 Docker | 跨平台（Python + Node.js） | 跨平台（Docker） | 自托管、云 | 跨平台（Python） | 跨平台（Python） |
-| | 文档 | Mintlify 托管，i18n | 完整文档 | README + docs/ | README + docs/ | README + docs/ (i18n) | README + docs/ | README + docs/ | 本地 docs/，i18n | README + blog | README | README + docs/ | 技术报告 PDF | README + 展示示例 | README + docs/ | docs.dify.ai | docs.deepwisdom.cn | GitHub README + docs |
-| | 构建 | pnpm/bun | pip 从源码安装 | Go modules | Cargo | make build | npm + 容器构建 | pip/PyPI | Cargo | Docker compose | npm | pip | Docker 构建 | npm + pip（前端 + 后端） | Docker / pip | Docker Compose | pip install metagpt | pip install qwen-agent |
-| | 测试 | Vitest | 453 测试通过 | go test + race 检测 | Rust 测试 + 集成 | Go 测试 | 未指定 | tests/ 目录 | Rust 测试 | 未指定 | 未指定 | pytest | 未指定 | 端到端流程测试 | 单元 + 集成 | 后端 + 前端 | pytest | pytest |
-| | 频道 | 37+（核心 + 扩展） | 依赖代理 | 7+（Telegram、Discord、Slack 等） | REPL、HTTP、WASM、Web Gateway | Telegram、WA Bridge、Discord、WS | 仅 WhatsApp | 8+（Telegram、Discord、Slack 等） | 15+ | Matrix（内置服务器） | 5（Telegram、Discord、WhatsApp、Slack、Email） | Telegram、Discord | Web UI 网关 | Web UI（localhost:5903） | API 驱动 | Web、API、webhook | CLI、API | Web UI、API |
-| | 集成/扩展 | 媒体管道 | 多代理协调 | MCP、自定义工具、钩子 | WASM 工具、MCP、Docker | MCP、monorepo 发现 | 通过 Bash 的浏览器自动化 | ClawHub 技能、MCP | 外围设备（GPIO 等） | CoPaw、OpenClaw、自定义 | 12 MCP 服务器、3286+ 技能 | MCP、各种工具 | Yosys、EDA 工具 | Claw Code Harness、知识库 | MCP、自定义工具 | 100+ 工具集成、插件 | 自定义动作、工具 | 内置工具、自定义函数 |
-| | 运行时 | 基于 Node | 依赖具体代理 | 原生 Go 二进制文件 | 原生 + Docker Workers | 原生 Go 二进制文件 | Node + 容器化 Claude SDK | Python 运行时 | 原生适配器 | 多容器（Docker/K8s operator） | Node.js | Python | Docker + OpenClaw | Python + Node.js（Web UI） | 容器化 worker | Python + Node.js 容器 | Python 运行时 | Python 运行时 |
-| | 隔离 | 插件级 | 按代理 git worktree | 每用户工作空间（PostgreSQL） | WASM 沙箱 + 每作业容器 | 完全本地 | 每组容器 | 会话级别 | 模块级 | 按 worker 容器（无状态） | 按代理隔离 | 按会话 | Docker 容器 | 按项目沙箱 | 按 worker 容器 | 按应用沙箱 | 基于环境 | 代码解释器沙箱 |
-| | 内存 | 未指定 | 收件箱 + 任务 | PostgreSQL + pgvector | PostgreSQL + pgvector | MEMORY.md + HISTORY.md | 每组 CLAUDE.md | 会话历史 + 上下文压缩 | 具有嵌入的 Markdown/SQLite | MinIO 共享文件系统 | 三层（向量 + 知识 + 图谱） | 会话 + 基于文件 | 基于工作区 | 知识库（Markdown/Obsidian） | 外部存储 | 向量数据库（Weaviate 等） | 共享消息缓冲 | LLM 上下文窗口 |
-| | 数据库 | 未指定 | JSON 文件（基于文件） | PostgreSQL 15+（必需） | PostgreSQL（必需） | SQLite（本地） | SQLite | SQLite（本地） | SQLite | PostgreSQL + MinIO | SQLite | SQLite | 未指定 | 基于项目的存储 | 可配置 | PostgreSQL | 可选 Redis | 可选（RAG 存储） |
-| | LLM 支持 | Web 提供者 | 依赖具体代理 | 13+ 提供者（Anthropic 原生、OpenAI-compat） | 多提供者（NEAR AI、OpenAI 兼容） | Anthropic + OpenAI 原生 SDK | Claude Agent SDK | 通过 LiteLLM 多提供者 | 8 原生 + 29 兼容 | 网关管理 | 8+（Anthropic、OpenAI、Groq 等） | Anthropic、OpenAI、OpenRouter | OpenClaw 提供者 | 多模型回退链 | 多提供者 | 所有大模型提供商 | OpenAI 兼容、多提供者 | Qwen 系列、DashScope、OpenAI 兼容 |
-| | 代理支持 | 单代理 | 多代理群体 | 多代理团队 | 单代理 | 派生子会话 | 单代理 + 代理群体 | 单代理 + 子代理 | 单代理 | Manager-Workers | 多代理派生 | 单代理 | 单一 AI 代理 | 多代理研究团队 | Worker 池 | 工作流 + 代理节点 | 多代理角色（SOP） | 多代理（ReAct、函数调用） |
-| | 状态管理 | 基于网关 | 基于文件的 JSON | PostgreSQL 多租户 | PostgreSQL + pgvector | 本地文件系统 | SQLite | 基于会话 | 内部结构 | PostgreSQL + CRD 调和 | SQLite | 会话文件 | OpenClaw 状态 | FIFO 调度 + 检查点 | 外部状态存储 | PostgreSQL + Redis | 消息池 + 环境 | 基于会话 |
+| 方面 | Openclaw | ClawTeam | GoClaw | IronClaw | NanoClaw | Nanobot | Zeroclaw | HiClaw | QuantumClaw | Hermes-Agent | RTL-CLAW | Claw-AI-Lab | OpenWorker | Dify | MetaGPT | Qwen-Agent |
+|------|----------|----------|---------|-----------|----------|---------|----------|---------|-------------|--------------|---------|-------------|------------|------|---------|------------|
+| | 语言 | TypeScript | Python 3.10+ | Go 1.26 | Rust | TypeScript (Node.js) | Python 3.11+ | Rust | Go (operator)、Node/Python (manager) | Node.js | Python | Python + Verilog | Python 3.11+ + Node.js 18+ | Python / Go | Python + TypeScript | Python | Python |
+| | 重点 | 具有频道/插件的 CLI | 多代理群体协调 | 多代理网关与团队 | 安全个人 AI 助手 | 个人 WhatsApp 助手 | 超轻量级助手 | 高性能运行时 | 企业级多代理运行时 | 自托管 AGEX 代理 | 研究驱动代理 | EDA 工作流自动化 | 实验室原生研究平台 | 基于 Worker 的代理运行时 | LLM 应用开发平台 | 多代理 SOP 框架 | Qwen 原生代理框架 |
+| | 模块化 | 插件基础扩展 | 任意 CLI 代理集成 | 工具注册表 + 钩子 | WASM 工具 + MCP + Docker | 单进程 + 容器 | AgentLoop/AgentRunner 分离 | Trait 基础扩展 | K8s operator + CRD + 无状态 worker | 代理派生 + ClawHub | 开源扩展 | 分层插件架构 | Claw Code Harness + 模块化代理 | 容器化 worker | 可视化工作流构建器 | 基于角色的代理 | 函数调用代理 + 工具 |
+| | 安全性 | CLI 安全性，编辑 | 代理隔离（git worktree） | 5 层防御 | WASM 沙箱 + 纵深防御 | 容器隔离 | 安全加固 | 首要，互联网邻接 | 网关凭证隔离 | 信任内核（VALUES.md） | 安全检查 | 基于 Docker 的隔离 | HITL 门控 + 沙箱执行 | 进程隔离 | 应用级隔离 | 环境作用域 | 代码解释器沙箱 |
+| | 平台 | 跨平台（Mac、Win、Linux、移动） | 多平台代理 | 跨平台（二进制 + Docker） | 跨平台（Mac、Win、Linux） | macOS (launchctl)，容器化代理 | 跨平台（Python + Docker） | 原生（Linux 等） | Docker（所有平台） | Linux、VPS、RPi、Android | Linux、macOS、云 | 基于 Docker | 跨平台（Python + Node.js） | 跨平台（Docker） | 自托管、云 | 跨平台（Python） | 跨平台（Python） |
+| | 文档 | Mintlify 托管，i18n | 完整文档 | README + docs/ | README + docs/ | README + docs/ | README + docs/ | 本地 docs/，i18n | README + blog | README | README + docs/ | 技术报告 PDF | README + 展示示例 | README + docs/ | docs.dify.ai | docs.deepwisdom.cn | GitHub README + docs |
+| | 构建 | pnpm/bun | pip 从源码安装 | Go modules | Cargo | npm + 容器构建 | pip/PyPI | Cargo | Docker compose | npm | pip | Docker 构建 | npm + pip（前端 + 后端） | Docker / pip | Docker Compose | pip install metagpt | pip install qwen-agent |
+| | 测试 | Vitest | 453 测试通过 | go test + race 检测 | Rust 测试 + 集成 | 未指定 | tests/ 目录 | Rust 测试 | 未指定 | 未指定 | pytest | 未指定 | 端到端流程测试 | 单元 + 集成 | 后端 + 前端 | pytest | pytest |
+| | 频道 | 37+（核心 + 扩展） | 依赖代理 | 7+（Telegram、Discord、Slack 等） | REPL、HTTP、WASM、Web Gateway | 仅 WhatsApp | 8+（Telegram、Discord、Slack 等） | 15+ | Matrix（内置服务器） | 5（Telegram、Discord、WhatsApp、Slack、Email） | Telegram、Discord | Web UI 网关 | Web UI（localhost:5903） | API 驱动 | Web、API、webhook | CLI、API | Web UI、API |
+| | 集成/扩展 | 媒体管道 | 多代理协调 | MCP、自定义工具、钩子 | WASM 工具、MCP、Docker | 通过 Bash 的浏览器自动化 | ClawHub 技能、MCP | 外围设备（GPIO 等） | CoPaw、OpenClaw、自定义 | 12 MCP 服务器、3286+ 技能 | MCP、各种工具 | Yosys、EDA 工具 | Claw Code Harness、知识库 | MCP、自定义工具 | 100+ 工具集成、插件 | 自定义动作、工具 | 内置工具、自定义函数 |
+| | 运行时 | 基于 Node | 依赖具体代理 | 原生 Go 二进制文件 | 原生 + Docker Workers | Node + 容器化 Claude SDK | Python 运行时 | 原生适配器 | 多容器（Docker/K8s operator） | Node.js | Python | Docker + OpenClaw | Python + Node.js（Web UI） | 容器化 worker | Python + Node.js 容器 | Python 运行时 | Python 运行时 |
+| | 隔离 | 插件级 | 按代理 git worktree | 每用户工作空间（PostgreSQL） | WASM 沙箱 + 每作业容器 | 每组容器 | 会话级别 | 模块级 | 按 worker 容器（无状态） | 按代理隔离 | 按会话 | Docker 容器 | 按项目沙箱 | 按 worker 容器 | 按应用沙箱 | 基于环境 | 代码解释器沙箱 |
+| | 内存 | 未指定 | 收件箱 + 任务 | PostgreSQL + pgvector | PostgreSQL + pgvector | 每组 CLAUDE.md | 会话历史 + 上下文压缩 | 具有嵌入的 Markdown/SQLite | MinIO 共享文件系统 | 三层（向量 + 知识 + 图谱） | 会话 + 基于文件 | 基于工作区 | 知识库（Markdown/Obsidian） | 外部存储 | 向量数据库（Weaviate 等） | 共享消息缓冲 | LLM 上下文窗口 |
+| | 数据库 | 未指定 | JSON 文件（基于文件） | PostgreSQL 15+（必需） | PostgreSQL（必需） | SQLite | SQLite（本地） | SQLite | PostgreSQL + MinIO | SQLite | SQLite | 未指定 | 基于项目的存储 | 可配置 | PostgreSQL | 可选 Redis | 可选（RAG 存储） |
+| | LLM 支持 | Web 提供者 | 依赖具体代理 | 13+ 提供者（Anthropic 原生、OpenAI-compat） | 多提供者（NEAR AI、OpenAI 兼容） | Claude Agent SDK | 通过 LiteLLM 多提供者 | 8 原生 + 29 兼容 | 网关管理 | 8+（Anthropic、OpenAI、Groq 等） | Anthropic、OpenAI、OpenRouter | OpenClaw 提供者 | 多模型回退链 | 多提供者 | 所有大模型提供商 | OpenAI 兼容、多提供者 | Qwen 系列、DashScope、OpenAI 兼容 |
+| | 代理支持 | 单代理 | 多代理群体 | 多代理团队 | 单代理 | 单代理 + 代理群体 | 单代理 + 子代理 | 单代理 | Manager-Workers | 多代理派生 | 单代理 | 单一 AI 代理 | 多代理研究团队 | Worker 池 | 工作流 + 代理节点 | 多代理角色（SOP） | 多代理（ReAct、函数调用） |
+| | 状态管理 | 基于网关 | 基于文件的 JSON | PostgreSQL 多租户 | PostgreSQL + pgvector | SQLite | 基于会话 | 内部结构 | PostgreSQL + CRD 调和 | SQLite | 会话文件 | OpenClaw 状态 | FIFO 调度 + 检查点 | 外部状态存储 | PostgreSQL + Redis | 消息池 + 环境 | 基于会话 |
 
 ### 其他平台
 
 | 平台 | 语言 | 重点 | 最新版本 | 核心创新 |
 |------|------|------|---------|---------|
-| **Maxclaw** | Go 1.24+ | 本地优先代理 | v1.6.0 | 原生多代理派生 + 团队预设 |
 | **HiClaw** | Go (operator)、Node/Python | 企业级多代理 | v1.1.0 | 多容器 K8s operator 重写（基于 CRD） |
 | **QuantumClaw** | Node.js | 自托管 AGEX | v1.5.1 | 参考 AGEX 协议实现 |
 | **Hermes-Agent** | Python | 研究驱动 | 2026-04 | 上下文压缩改进 |
@@ -949,7 +864,7 @@ graph TB
 | **MetaGPT** | Python | 多代理 SOP 框架 | — | 基于角色的多代理与标准操作流程 |
 | **Qwen-Agent** | Python | Qwen 原生代理框架 | — | 函数调用代理与代码解释器沙箱 |
 
-所有平台都是自主代理项目，各有侧重：Openclaw 专注于具有广泛频道支持的 TypeScript CLI，ClawTeam 提供将单一代理转变为自组织团队的多代理群体协调，GoClaw 专注于具有多租户 PostgreSQL 和代理团队的多代理编排，IronClaw 通过 WASM 沙箱和多层防御机制优先考虑安全性，Maxclaw 以 Go 实现本地优先体验并配有桌面 UI 和资源效率，NanoClaw 是具有组隔离的容器化 WhatsApp 到 Claude 桥接，Nanobot 优先考虑超轻量级设计、最小资源占用和研究就绪的代码，Zeroclaw 强调 Rust 性能和硬件扩展性，HiClaw 提供企业级多代理编排和管理-工人架构，QuantumClaw 实现 AGEX 协议用于代理身份和信任，Hermes-Agent 提供研究驱动的上下文管理改进，RTL-CLAW 在 OpenClaw 框架上提供 AI 驱动的 IC 设计自动化，Claw-AI-Lab 通过 FIFO 调度和人在环路实现实验室原生多代理研究。
+所有平台都是自主代理项目，各有侧重：Openclaw 专注于具有广泛频道支持的 TypeScript CLI，ClawTeam 提供将单一代理转变为自组织团队的多代理群体协调，GoClaw 专注于具有多租户 PostgreSQL 和代理团队的多代理编排，IronClaw 通过 WASM 沙箱和多层防御机制优先考虑安全性，NanoClaw 是具有组隔离的容器化 WhatsApp 到 Claude 桥接，Nanobot 优先考虑超轻量级设计、最小资源占用和研究就绪的代码，Zeroclaw 强调 Rust 性能和硬件扩展性，HiClaw 提供企业级多代理编排和管理-工人架构，QuantumClaw 实现 AGEX 协议用于代理身份和信任，Hermes-Agent 提供研究驱动的上下文管理改进，RTL-CLAW 在 OpenClaw 框架上提供 AI 驱动的 IC 设计自动化，Claw-AI-Lab 通过 FIFO 调度和人在环路实现实验室原生多代理研究。
 
 
 ---
@@ -958,7 +873,7 @@ graph TB
 
 AllClaws 现在跟踪 **20 个平台**，涵盖 claw 生态和外部框架：
 
-**本文档**（13 个平台）：OpenClaw、ClawTeam、GoClaw、IronClaw、Maxclaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、QuantumClaw、Hermes-Agent、RTL-CLAW、Claw-AI-Lab
+**本文档**（12 个平台）：OpenClaw、ClawTeam、GoClaw、IronClaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、QuantumClaw、Hermes-Agent、RTL-CLAW、Claw-AI-Lab
 
 **另请参阅：**
 - **[external_frameworks.md](external_frameworks.md)** — SmolAgents、LangGraph、mcp-agent、CrewAI、Swarms、OpenAgents（AutoGen 已于 2026-12-03 移除）

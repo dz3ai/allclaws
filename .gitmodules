@@ -20,9 +20,6 @@
 [submodule "clawteam"]
 	path = clawteam
 	url = https://github.com/win4r/ClawTeam-OpenClaw.git
-[submodule "maxclaw"]
-	path = maxclaw
-	url = https://github.com/Lichas/maxclaw.git
 [submodule "hiclaw"]
 	path = hiclaw
 	url = https://github.com/agentscope-ai/HiClaw.git

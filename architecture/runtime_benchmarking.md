@@ -31,7 +31,6 @@ This document delivers Tier 1 results from May 7, 2026 and documents the Tier 2 
 | Platform | Source Files | Dependencies | Go Version | Dockerfile |
 |----------|-------------|-------------|-----------|------------|
 | **GoClaw** | 1,721 .go | 203 go mod | 1.26.0 | Yes |
-| **Maxclaw** | 129 .go | 33 go mod | 1.24.0 | No |
 | **HiClaw** | 151 .go | N/A | N/A | Yes |
 
 ### TypeScript Platforms

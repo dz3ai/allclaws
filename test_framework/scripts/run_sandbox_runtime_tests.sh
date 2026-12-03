@@ -309,7 +309,6 @@ declare -A PLATFORM_LANGUAGES=(
     ["zeroclaw"]="rust"
     ["ironclaw"]="rust"
     ["goclaw"]="go"
-    ["maxclaw"]="go"
     ["hiclaw"]="go"
     ["clawteam"]="python"
     ["nanobot"]="python"

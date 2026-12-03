@@ -18,7 +18,7 @@ _更新于 2026-12-01_
 - **ZeroClaw** — 大版本 `v0.9.0`（11 月 11 日，自 10 月 27 日 `v0.8.7` 以来首个）带来免配对的 OIDC 登录和文档书重写，随后是加固清扫：六个 RustSec 公告补丁、MCP SSE 端点限制在服务器同源、上传和编辑前要求读权限、SOP 决策默认拒绝。11 月 20 日 → 12 月 1 日有 248 次提交、无 tag：封存在证书账本中的 OIDC refresh grant、四项破坏性移除（退役 `gemini_cli`、IRC 与 Twitch 迁为注册表插件、删除根模块）、`file_read` glob 过滤，以及 Codex 设备码登录。
 - **NanoClaw** — `v2026.11.0` 从 `beta.1`（11 月 9 日）经 `rc.3`（11 月 19 日）到 **11 月 20 日的正式版**，之后是发布后维护。钉住 **Codex 0.169.0**，使 ChatGPT 登录能用 GPT-6.2。
 - **GoClaw** — 到 11 月 19 日共九个 beta（`v3.15.0-beta.242` → `.250`）：Mattermost 渠道、Anthropic 上下文窗口映射、Codex 流式工具调用排序、provider 用量记账、cron 重叠防护。11 月 19 日之后 `dev` 无提交。
-- **IronClaw、MaxClaw** — 整月无提交。**ClawTeam** — 仅文档（全月 17 次 README 提交，加了 Bilibili 链接和 AI 创作者大赛说明）。
+- **IronClaw** — 整月无提交；MaxClaw 已于 2026-12-03 归档（治理 §5）。**ClawTeam** — 仅文档（全月 17 次 README 提交，加了 Bilibili 链接和 AI 创作者大赛说明）。
 
 ### 基准研究：协议敏感性是模型属性
 
@@ -313,22 +313,6 @@ _数据说明：11 月 18 日文章的标题给出本地层 40/40，但把 `refa
 - Web 仪表板改进
 - 团队模板扩展
 - 计划审批工作流
-
----
-
-## Maxclaw
-
-**Go + TypeScript | ~189 星 | v0.1.x+ — 2026 年 5 月**
-
-### 个人力量倍增器模式
-- 本地优先部署
-- Monorepo 感知上下文
-- 桌面 UI + Web UI
-
-### 新功能
-- 子会话派生
-- 浏览器自动化
-- Systemd 部署
 
 ---
 
@@ -742,7 +726,7 @@ Rocketride 是由 nearai 为 near.ai 平台开发的基于 TypeScript 的代理�
 | **主要关注点** | 速度、成本 | 治理、合规 |
 | **部署** | 本地、单用户 | 云、多租户 |
 | **工具访问** | CLI、直接执行 | MCP、协议 |
-| **示例** | OpenClaw、Nanobot、SmolAgents、Maxclaw、IronClaw、ZeroClaw、NanoClaw | LangGraph、Swarms、HiClaw、GoClaw、CrewAI、AgentScope |
+| **示例** | OpenClaw、Nanobot、SmolAgents、IronClaw、ZeroClaw、NanoClaw | LangGraph、Swarms、HiClaw、GoClaw、CrewAI、AgentScope |
 
 ---
 
@@ -757,7 +741,6 @@ Rocketride 是由 nearai 为 near.ai 平台开发的基于 TypeScript 的代理�
 | Nanobot | ~3.7 万 | Python | 无 | 个人 |
 | NanoClaw | N/A | TypeScript | 抵制 | 个人 |
 | ClawTeam | ~884 | Python | 无 | 个人 |
-| Maxclaw | ~189 | Go+TS | 无 | 个人 |
 | HiClaw | N/A | Go+Shell | 适配器 | 企业 |
 | Hermes-Agent | N/A | Python | 原生 | 个人 |
 | Claw-AI-Lab | N/A | Python | N/A | 学术 |

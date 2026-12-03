@@ -6,7 +6,7 @@
 
 ---
 
-# Architecture Comparison: Openclaw vs ClawTeam vs GoClaw vs IronClaw vs Maxclaw vs NanoClaw vs Nanobot vs Zeroclaw vs HiClaw vs QuantumClaw vs Hermes-Agent vs RTL-CLAW vs Claw-AI-Lab
+# Architecture Comparison: Openclaw vs ClawTeam vs GoClaw vs IronClaw vs NanoClaw vs Nanobot vs Zeroclaw vs HiClaw vs QuantumClaw vs Hermes-Agent vs RTL-CLAW vs Claw-AI-Lab
 
 ## Openclaw Architecture Summary
 
@@ -325,90 +325,6 @@ graph TD
     C --> M[Workspace Memory]
     C --> N[Safety Layer]
     C --> O[DB PostgreSQL pgvector]
-```
-
-## Maxclaw Architecture Summary
-
-**Overview:** Maxclaw is an OpenClaw-style local-first AI agent written in Go, emphasizing low memory footprint, fully local workflow, and visual interfaces (desktop UI + web UI). It provides autonomous execution, spawn sub-sessions, and monorepo-aware context discovery.
-
-**Key Principles:**
-- Go-native resource efficiency
-- Fully local execution (sessions, memory, logs)
-- Desktop UI + Web UI on same port
-- Monorepo context awareness (AGENTS.md, CLAUDE.md)
-- Autonomous mode with task scheduling
-
-**Core Architecture:**
-- **Language:** Go 1.24+
-- **Entry Point:** `cmd/main.go` (CLI entrypoint)
-- **Modules:**
-  - `cmd/` (CLI commands: onboard, skills, gateway, telegram bind)
-  - `internal/agent/` (agent loop and reasoning)
-  - `internal/tools/` (tool system and execution)
-  - `internal/memory/` (MEMORY.md + HISTORY.md layering)
-  - `internal/channels/` (Telegram, WhatsApp Bridge, Discord, WebSocket)
-  - `internal/scheduler/` (cron/once/every scheduling)
-  - `internal/config/` (config.json management)
-  - `internal/context/` (monorepo discovery)
-- **Execution Modes:**
-  - `safe`: Conservative exploration
-  - `ask`: Default interactive mode
-  - `auto`: Autonomous continuation (no manual approval)
-- **Key Features:**
-  - Low memory footprint (Go native)
-  - Desktop UI + Web UI (same port)
-  - Spawn sub-sessions with independent context
-  - Automatic task titles (session summarization)
-  - Monorepo-aware recursive context discovery
-  - Multi-channel integrations
-  - Cron scheduling + daily memory digest
-- **Binaries:**
-  - `maxclaw`: Full CLI with all commands
-  - `maxclaw-gateway`: Standalone backend for headless use
-- **Memory Layering:**
-  - `MEMORY.md`: Long-term knowledge storage
-  - `HISTORY.md`: Session history
-  - `memory/heartbeat.md`: Active context tracking
-- **Configuration:** `~/.maxclaw/config.json`
-  - Provider settings (Anthropic, OpenAI native SDKs)
-  - Agent defaults (model, workspace, executionMode)
-
-### Architecture Diagram
-
-```mermaid
-graph TB
-    A[CLI Entry: cmd/main.go] --> B[Agent Loop]
-    B --> C[Reasoning Engine]
-    B --> D[Tool Execution]
-    B --> E[Session Manager]
-    B --> F[Memory Layer]
-    B --> G[Scheduler]
-    B --> H[Channel Manager]
-    C --> C1[Tool Registry]
-    D --> D1[Skills]
-    D --> D2[MCP Bridge]
-    D --> D3[Custom Tools]
-    E --> E1[Spawn Sub-Sessions]
-    E --> E2[Independent Context]
-    F --> F1[MEMORY.md]
-    F --> F2[HISTORY.md]
-    F --> F3[memory/heartbeat.md]
-    G --> G1[Cron Jobs]
-    G --> G2[Once Tasks]
-    G --> G3[Every Schedules]
-    H --> H1[Telegram]
-    H --> H2[WhatsApp Bridge]
-    H --> H3[Discord]
-    H --> H4[WebSocket]
-    B --> I[Desktop UI + Web UI]
-    I --> I1[Visual Settings]
-    I --> I2[Streaming Chat]
-    I --> I3[File Preview]
-    I --> I4[Terminal Integration]
-    B --> J[Monorepo Context Discovery]
-    J --> J1[AGENTS.md]
-    J --> J2[CLAUDE.md]
-    J --> J3[Recursive Search]
 ```
 
 ## NanoClaw Architecture Summary
@@ -889,31 +805,30 @@ graph TB
 
 ## Comparison
 
-| Aspect | Openclaw | ClawTeam | GoClaw | IronClaw | Maxclaw | NanoClaw | Nanobot | Zeroclaw | HiClaw | QuantumClaw | Hermes-Agent | RTL-CLAW | Claw-AI-Lab | OpenWorker | Dify | MetaGPT | Qwen-Agent |
-|--------|----------|----------|---------|-----------|---------|----------|---------|----------|---------|-------------|--------------|---------|-------------|------------|------|---------|------------|
-| Language | TypeScript | Python 3.10+ | Go 1.26 | Rust | Go 1.24+ | TypeScript (Node.js) | Python 3.11+ | Rust | Go (operator), Node/Python (manager) | Node.js | Python | Python + Verilog | Python 3.11+ + Node.js 18+ | Python / Go | Python + TypeScript | Python | Python |
-| Focus | CLI with channels/plugins | Multi-agent swarm coordination | Multi-agent gateway with teams | Secure personal AI assistant | Local-first Go agent | Personal WhatsApp assistant | Ultra-lightweight assistant | High-performance runtime | Enterprise multi-agent runtime | Self-hosted AGEX agent | Research-backed agent | EDA workflow automation | Lab-native research platform | Worker-based agent runtime | LLM app development platform | Multi-agent SOP framework | Qwen-native agent framework |
-| Modularity | Plugin-based extensions | Any CLI agent integration | Tool registry + hooks | WASM tools + MCP + Docker | Agent loop + tool system | Single process + containers | AgentLoop/AgentRunner separation | Trait-based extensions | K8s operator + CRDs + stateless workers | Agent spawning + ClawHub | Open source extension | Layered plugin architecture | Claw Code Harness + modular agents | Containerized workers | Visual workflow builder | Role-based agents | Function-calling agents + tools |
-| Security | CLI security, redaction | Agent isolation (git worktrees) | 5-layer defense | WASM sandbox + defense in depth | Local execution only | Container isolation | Security hardening | First-class, internet-adjacent | Gateway credential isolation | Trust kernel (VALUES.md) | Safety checks | Docker-based isolation | HITL gates + sandboxed execution | Process isolation | App-level isolation | Environment scoping | Code interpreter sandbox |
-| Platforms | Cross-platform (Mac, Win, Linux, mobile) | Multi-platform agents | Cross-platform (binary + Docker) | Cross-platform (Mac, Win, Linux) | Cross-platform (Mac, Win, Linux) | macOS (launchctl), containerized agents | Cross-platform (Python + Docker) | Native (Linux, etc.) | Docker (all platforms) | Linux, VPS, RPi, Android | Linux, macOS, cloud | Docker-based | Cross-platform (Python + Node.js) | Cross-platform (Docker) | Self-hosted, cloud | Cross-platform (Python) | Cross-platform (Python) |
-| Docs | Mintlify-hosted, i18n | Comprehensive docs | README + docs/ | README + docs/ | README + docs/ (i18n) | README + docs/ | README + docs/ | Local docs/, i18n | README + blog | README | README + docs/ | Technical report PDF | README + showcase examples | README + docs/ | docs.dify.ai | docs.deepwisdom.cn | GitHub README + docs |
-| Build | pnpm/bun | pip from source | Go modules | Cargo | make build | npm + container build | pip/PyPI | Cargo | Docker compose | npm | pip | Docker build | npm + pip (frontend + backend) | Docker / pip | Docker Compose | pip install metagpt | pip install qwen-agent |
-| Tests | Vitest | 453 tests pass | go test + race detector | Rust tests + integration | Go tests | Not specified | tests/ directory | Rust tests | Not specified | Not specified | pytest | Not specified | End-to-end pipeline testing | Unit + integration | Backend + frontend | pytest | pytest |
-| Channels | 37+ (core + extensions) | Agent-dependent | 7+ (Telegram, Discord, Slack, etc.) | REPL, HTTP, WASM, Web Gateway | Telegram, WA Bridge, Discord, WS | WhatsApp only | 8+ (Telegram, Discord, Slack, etc.) | 15+ | Matrix (built-in server) | 5 (Telegram, Discord, WhatsApp, Slack, Email) | Telegram, Discord | Web UI gateway | Web UI (localhost:5903) | API-driven | Web, API, webhooks | CLI, API | Web UI, API |
-| Integrations/Extensions | Media pipeline | Multi-agent coordination | MCP, custom tools, hooks | WASM tools, MCP, Docker | MCP, monorepo discovery | Browser automation via Bash | ClawHub skills, MCP | Peripherals (GPIO, etc.) | CoPaw, OpenClaw, custom | 12 MCP servers, 3,286+ skills | MCP, various tools | Yosys, EDA tools | Claw Code Harness, knowledge base | MCP, custom tools | 100+ tool integrations, plugins | Custom actions, tools | Built-in tools, custom functions |
-| Runtime | Node-based | Agent-specific | Native Go binary | Native with Docker workers | Native Go binary | Node + containerized Claude SDK | Python runtime | Native adapters | Multi-container (Docker/K8s operator) | Node.js | Python | Docker + OpenClaw | Python + Node.js (web UI) | Containerized workers | Python + Node.js containers | Python runtime | Python runtime |
-| Isolation | Plugin-level | Git worktree per agent | Per-user workspaces (PostgreSQL) | WASM sandbox + per-job containers | Fully local | Per-group containers | Session-level | Module-level | Per-worker containers (stateless) | Per-agent isolation | Per-session | Docker containers | Per-project sandbox | Per-worker containers | Per-app sandbox | Environment-based | Code interpreter sandbox |
-| Memory | Not specified | Inboxes + tasks | PostgreSQL + pgvector | PostgreSQL with pgvector | MEMORY.md + HISTORY.md | Per-group CLAUDE.md | Session history + context compaction | Markdown/SQLite with embeddings | MinIO shared filesystem | 3-layer (vector + knowledge + graph) | Conversation + file-based | Workspace-based | Knowledge base (Markdown/Obsidian) | External store | Vector DB (Weaviate, etc.) | Shared message buffer | LLM context window |
-| Database | Not specified | JSON files (file-based) | PostgreSQL 15+ (required) | PostgreSQL (required) | SQLite (local) | SQLite | SQLite (local) | SQLite | PostgreSQL + MinIO | SQLite | SQLite | Not specified | Project-based storage | Configurable | PostgreSQL | Optional Redis | Optional (RAG stores) |
-| LLM Support | Web provider | Agent-dependent | 13+ providers (Anthropic native, OpenAI-compat) | Multi-provider (NEAR AI, OpenAI-compatible) | Anthropic + OpenAI native SDKs | Claude Agent SDK | Multiple via LiteLLM | 8 native + 29 compat | Gateway-managed | 8+ (Anthropic, OpenAI, Groq, etc.) | Anthropic, OpenAI, OpenRouter | OpenClaw provider | Multi-model with fallback chain | Multi-provider | All major providers | OpenAI-compatible, many providers | Qwen family, DashScope, OpenAI-compat |
-| Agent Support | Single agent | Multi-agent swarms | Multi-agent teams | Single agent | Spawn sub-sessions | Single agent + Agent Swarms | Single agent + subagent | Single agent | Manager-Workers | Multi-agent spawning | Single agent | Single AI agent | Multi-agent research team | Worker pool | Workflow + agent nodes | Multi-agent roles (SOP) | Multi-agent (ReAct, function-calling) |
-| State Management | Gateway-based | File-based JSON | PostgreSQL multi-tenant | PostgreSQL + pgvector | Local filesystem | SQLite | Session-based | Internal structures | PostgreSQL + CRD reconciliation | SQLite | Session files | OpenClaw state | FIFO scheduling + checkpoints | External state store | PostgreSQL + Redis | Message pool + environment | Session-based |
+| Aspect | Openclaw | ClawTeam | GoClaw | IronClaw | NanoClaw | Nanobot | Zeroclaw | HiClaw | QuantumClaw | Hermes-Agent | RTL-CLAW | Claw-AI-Lab | OpenWorker | Dify | MetaGPT | Qwen-Agent |
+|--------|----------|----------|---------|-----------|----------|---------|----------|---------|-------------|--------------|---------|-------------|------------|------|---------|------------|
+| Language | TypeScript | Python 3.10+ | Go 1.26 | Rust | TypeScript (Node.js) | Python 3.11+ | Rust | Go (operator), Node/Python (manager) | Node.js | Python | Python + Verilog | Python 3.11+ + Node.js 18+ | Python / Go | Python + TypeScript | Python | Python |
+| Focus | CLI with channels/plugins | Multi-agent swarm coordination | Multi-agent gateway with teams | Secure personal AI assistant | Personal WhatsApp assistant | Ultra-lightweight assistant | High-performance runtime | Enterprise multi-agent runtime | Self-hosted AGEX agent | Research-backed agent | EDA workflow automation | Lab-native research platform | Worker-based agent runtime | LLM app development platform | Multi-agent SOP framework | Qwen-native agent framework |
+| Modularity | Plugin-based extensions | Any CLI agent integration | Tool registry + hooks | WASM tools + MCP + Docker | Single process + containers | AgentLoop/AgentRunner separation | Trait-based extensions | K8s operator + CRDs + stateless workers | Agent spawning + ClawHub | Open source extension | Layered plugin architecture | Claw Code Harness + modular agents | Containerized workers | Visual workflow builder | Role-based agents | Function-calling agents + tools |
+| Security | CLI security, redaction | Agent isolation (git worktrees) | 5-layer defense | WASM sandbox + defense in depth | Container isolation | Security hardening | First-class, internet-adjacent | Gateway credential isolation | Trust kernel (VALUES.md) | Safety checks | Docker-based isolation | HITL gates + sandboxed execution | Process isolation | App-level isolation | Environment scoping | Code interpreter sandbox |
+| Platforms | Cross-platform (Mac, Win, Linux, mobile) | Multi-platform agents | Cross-platform (binary + Docker) | Cross-platform (Mac, Win, Linux) | macOS (launchctl), containerized agents | Cross-platform (Python + Docker) | Native (Linux, etc.) | Docker (all platforms) | Linux, VPS, RPi, Android | Linux, macOS, cloud | Docker-based | Cross-platform (Python + Node.js) | Cross-platform (Docker) | Self-hosted, cloud | Cross-platform (Python) | Cross-platform (Python) |
+| Docs | Mintlify-hosted, i18n | Comprehensive docs | README + docs/ | README + docs/ | README + docs/ | README + docs/ | Local docs/, i18n | README + blog | README | README + docs/ | Technical report PDF | README + showcase examples | README + docs/ | docs.dify.ai | docs.deepwisdom.cn | GitHub README + docs |
+| Build | pnpm/bun | pip from source | Go modules | Cargo | npm + container build | pip/PyPI | Cargo | Docker compose | npm | pip | Docker build | npm + pip (frontend + backend) | Docker / pip | Docker Compose | pip install metagpt | pip install qwen-agent |
+| Tests | Vitest | 453 tests pass | go test + race detector | Rust tests + integration | Not specified | tests/ directory | Rust tests | Not specified | Not specified | pytest | Not specified | End-to-end pipeline testing | Unit + integration | Backend + frontend | pytest | pytest |
+| Channels | 37+ (core + extensions) | Agent-dependent | 7+ (Telegram, Discord, Slack, etc.) | REPL, HTTP, WASM, Web Gateway | WhatsApp only | 8+ (Telegram, Discord, Slack, etc.) | 15+ | Matrix (built-in server) | 5 (Telegram, Discord, WhatsApp, Slack, Email) | Telegram, Discord | Web UI gateway | Web UI (localhost:5903) | API-driven | Web, API, webhooks | CLI, API | Web UI, API |
+| Integrations/Extensions | Media pipeline | Multi-agent coordination | MCP, custom tools, hooks | WASM tools, MCP, Docker | Browser automation via Bash | ClawHub skills, MCP | Peripherals (GPIO, etc.) | CoPaw, OpenClaw, custom | 12 MCP servers, 3,286+ skills | MCP, various tools | Yosys, EDA tools | Claw Code Harness, knowledge base | MCP, custom tools | 100+ tool integrations, plugins | Custom actions, tools | Built-in tools, custom functions |
+| Runtime | Node-based | Agent-specific | Native Go binary | Native with Docker workers | Node + containerized Claude SDK | Python runtime | Native adapters | Multi-container (Docker/K8s operator) | Node.js | Python | Docker + OpenClaw | Python + Node.js (web UI) | Containerized workers | Python + Node.js containers | Python runtime | Python runtime |
+| Isolation | Plugin-level | Git worktree per agent | Per-user workspaces (PostgreSQL) | WASM sandbox + per-job containers | Per-group containers | Session-level | Module-level | Per-worker containers (stateless) | Per-agent isolation | Per-session | Docker containers | Per-project sandbox | Per-worker containers | Per-app sandbox | Environment-based | Code interpreter sandbox |
+| Memory | Not specified | Inboxes + tasks | PostgreSQL + pgvector | PostgreSQL with pgvector | Per-group CLAUDE.md | Session history + context compaction | Markdown/SQLite with embeddings | MinIO shared filesystem | 3-layer (vector + knowledge + graph) | Conversation + file-based | Workspace-based | Knowledge base (Markdown/Obsidian) | External store | Vector DB (Weaviate, etc.) | Shared message buffer | LLM context window |
+| Database | Not specified | JSON files (file-based) | PostgreSQL 15+ (required) | PostgreSQL (required) | SQLite | SQLite (local) | SQLite | PostgreSQL + MinIO | SQLite | SQLite | Not specified | Project-based storage | Configurable | PostgreSQL | Optional Redis | Optional (RAG stores) |
+| LLM Support | Web provider | Agent-dependent | 13+ providers (Anthropic native, OpenAI-compat) | Multi-provider (NEAR AI, OpenAI-compatible) | Claude Agent SDK | Multiple via LiteLLM | 8 native + 29 compat | Gateway-managed | 8+ (Anthropic, OpenAI, Groq, etc.) | Anthropic, OpenAI, OpenRouter | OpenClaw provider | Multi-model with fallback chain | Multi-provider | All major providers | OpenAI-compatible, many providers | Qwen family, DashScope, OpenAI-compat |
+| Agent Support | Single agent | Multi-agent swarms | Multi-agent teams | Single agent | Single agent + Agent Swarms | Single agent + subagent | Single agent | Manager-Workers | Multi-agent spawning | Single agent | Single AI agent | Multi-agent research team | Worker pool | Workflow + agent nodes | Multi-agent roles (SOP) | Multi-agent (ReAct, function-calling) |
+| State Management | Gateway-based | File-based JSON | PostgreSQL multi-tenant | PostgreSQL + pgvector | SQLite | Session-based | Internal structures | PostgreSQL + CRD reconciliation | SQLite | Session files | OpenClaw state | FIFO scheduling + checkpoints | External state store | PostgreSQL + Redis | Message pool + environment | Session-based |
 
 ### Additional Platforms
 
 | Platform | Language | Focus | Latest Release | Key Innovation |
 |----------|----------|---------|----------------|----------------|
-| **Maxclaw** | Go 1.24+ | Local-first agent | v1.6.0 | Native multi-agent spawning + team presets |
 | **HiClaw** | Go (operator), Node/Python | Enterprise multi-agent | v1.1.0 | Multi-container K8s operator rewrite (CRD-based) |
 | **QuantumClaw** | Node.js | Self-hosted AGEX | v1.5.1 | Reference AGEX protocol implementation |
 | **Hermes-Agent** | Python | Research-backed | 2026-04 | Context compaction improvements |
@@ -924,7 +839,7 @@ graph TB
 | **MetaGPT** | Python | Multi-agent SOP framework | — | Role-based multi-agent with standardized operating procedures |
 | **Qwen-Agent** | Python | Qwen-native agent framework | — | Function-calling agents with code interpreter sandbox |
 
-All platforms are autonomous agent projects with distinct focuses: Openclaw focuses on TypeScript CLI with extensive channel support, ClawTeam provides multi-agent swarm coordination that transforms single agents into self-organizing teams, GoClaw focuses on multi-agent orchestration with multi-tenant PostgreSQL and agent teams, IronClaw prioritizes security through WASM sandboxing and multi-layer defense mechanisms, Maxclaw offers an OpenClaw-style local-first experience in Go with desktop UI and resource efficiency, NanoClaw is a containerized WhatsApp-to-Claude bridge with group isolation, Nanobot prioritizes ultra-lightweight design with minimal footprint and research-ready code, Zeroclaw emphasizes Rust performance and hardware extensibility, HiClaw brings enterprise-grade multi-agent orchestration with Manager-Workers architecture, QuantumClaw implements the AGEX protocol for agent identity and trust, Hermes-Agent provides research-backed context management improvements, RTL-CLAW delivers AI-driven IC design automation on the OpenClaw framework, and Claw-AI-Lab enables lab-native multi-agent research with FIFO scheduling and human-in-the-loop capabilities.
+All platforms are autonomous agent projects with distinct focuses: Openclaw focuses on TypeScript CLI with extensive channel support, ClawTeam provides multi-agent swarm coordination that transforms single agents into self-organizing teams, GoClaw focuses on multi-agent orchestration with multi-tenant PostgreSQL and agent teams, IronClaw prioritizes security through WASM sandboxing and multi-layer defense mechanisms, NanoClaw is a containerized WhatsApp-to-Claude bridge with group isolation, Nanobot prioritizes ultra-lightweight design with minimal footprint and research-ready code, Zeroclaw emphasizes Rust performance and hardware extensibility, HiClaw brings enterprise-grade multi-agent orchestration with Manager-Workers architecture, QuantumClaw implements the AGEX protocol for agent identity and trust, Hermes-Agent provides research-backed context management improvements, RTL-CLAW delivers AI-driven IC design automation on the OpenClaw framework, and Claw-AI-Lab enables lab-native multi-agent research with FIFO scheduling and human-in-the-loop capabilities.
 
 
 ---
@@ -933,7 +848,7 @@ All platforms are autonomous agent projects with distinct focuses: Openclaw focu
 
 AllClaws now tracks **20 platforms** across both claw ecosystem and external frameworks:
 
-**This document** (13 platforms): OpenClaw, ClawTeam, GoClaw, IronClaw, Maxclaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, QuantumClaw, Hermes-Agent, RTL-CLAW, Claw-AI-Lab
+**This document** (12 platforms): OpenClaw, ClawTeam, GoClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, QuantumClaw, Hermes-Agent, RTL-CLAW, Claw-AI-Lab
 
 **See also:**
 - **[external_frameworks.md](external_frameworks.md)** — SmolAgents, LangGraph, mcp-agent, CrewAI, Swarms, OpenAgents (AutoGen removed 2026-12-03)

@@ -55,7 +55,6 @@ declare -A AGENT_PROJECTS=(
   ["zeroclaw"]="ZeroClaw - Zero-dependency Agent"
   ["nanobot"]="Nanobot - Multi-agent Research"
   ["clawteam"]="ClawTeam - OpenClaw Extensions"
-  ["maxclaw"]="MaxClaw - Enhanced Agent Framework"
 )
 
 # CLI parsing

@@ -4,7 +4,7 @@
 
 ## Overview
 
-This skill monitors 8 AI agent platforms (OpenClaw, NanoClaw, IronClaw, GoClaw, ZeroClaw, Nanobot, ClawTeam, MaxClaw) tracked in the allclaws project, analyzes their changes, and updates research documentation with findings.
+This skill monitors 7 AI agent platforms (OpenClaw, NanoClaw, IronClaw, GoClaw, ZeroClaw, Nanobot, ClawTeam) tracked in the allclaws project, analyzes their changes, and updates research documentation with findings.
 
 ## What It Does
 
