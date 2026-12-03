@@ -1,8 +1,53 @@
-# 最新进展：个人 AI 代理生态系统（2026 年 4-5 月）
+# 最新进展：个人 AI 代理生态系统（截至 2026 年 11 月）
 
 **[English](LATEST_UPDATES.md)** | 中文
 
-> 追踪 11 个 claw 生态平台、18 个外部框架、5 个 CLI 编程代理和 1 个人类数字孪生平台的重大更新 — 架构革新、MCP 采用争论、企业 vs 个人模式、安全发展（2026 年 4-8 月）。
+> 追踪 11 个 claw 生态平台、18 个外部框架、5 个 CLI 编程代理和 1 个人类数字孪生平台的重大更新。2026 年 11 月的平台动态与基准发现排在最前，其后是各平台的常设参考，这部分自本页上一版（2026 年 8 月 20 日）以来未变动。
+
+---
+## 2026-11
+
+_更新于 2026-12-01_
+
+**覆盖范围。** 平台动态来自本月三次子模块跟踪运行 — **11 月 2 日 → 11 月 13 日**（[报告](reports/weekly/2026-11-13-submodule-weekly.md)）、**11 月 13 日 → 11 月 20 日**（[报告](reports/weekly/2026-11-20-submodule-weekly.md)）和 **11 月 20 日 → 12 月 1 日**（[报告](reports/weekly/2026-12-01-submodule-weekly.md)）— 覆盖 8 个跟踪项目。中文版与本次修订同步更新。
+
+**关键发现：**
+
+- **OpenClaw** — 三个窗口合计约 11,000 次提交（4,019 + 2,353 + 4,648），日均提交在最后一个窗口升至 422；**11 月共 27 个版本 tag**（整个十月为 28 个），12 月 1 日又添一个。**11 月 2 → 13 日窗口**有 7 个被当期周报漏掉——`v2026.10.10`、`v2026.11.5-beta.1`、`v2026.11.1` → `.3`、`v2026.11.5-beta.2`，以及对九月线的回补 `v2026.9.37`——它们是随着后来的 `--tags` 拉取才到的；**11 月 13–20 日那一周** 7 个（`v2026.11.4`、`.5`、`.6`、`v2026.11.5-beta.3`/`beta.4`、10 月线回补 `v2026.10.33`、`v2026.11.10-beta.1`）；**11 月 20 日 → 12 月 1 日** 14 个，其中 13 个在 11 月内：九天内的七个稳定补丁 `v2026.11.7` → `.13`、`v2026.11.10-beta.2`/`.3`、回补 `v2026.10.34`，以及 12 月列车的 `v2026.12.1-beta.1` → `.4`。`v2026.11.10`（11 月 25 日）是特性版本 — Deep Research、Knowledge、Browser handoff — 其 changelog 给出的规模是 7,671 个 PR、349 位贡献者；`v2026.11.6` 为 386 个 PR、157 位。所检查的 tag 没有一个落在 `main` 上；`main` 在这个窗口里忙于 iOS 应用冲刺、Google AI Ultra 与 Codex 额度的登录，以及 `test` 提交周环比五倍的增长。早先的主题延续：turn 跨 Gateway 重启存活、更低的启动内存、凭据脱敏与 SecretRef 保留、ChatGPT/GPT-6.2 对齐。
+- **NanoBot** — `v0.4.1`（11 月 6 日），随后 100+ 次提交并发布 `v0.4.2`（11 月 21 日）：退役全局共享会话的破坏性重构、子代理性能工作、畸形主机名在 DNS 解析前即拒绝、WebUI 会话管理重设计，以及 — 12 月 1 日 — **新建 profile 默认限制在自己的 workspace 内**。
+- **ZeroClaw** — 大版本 `v0.9.0`（11 月 11 日，自 10 月 27 日 `v0.8.7` 以来首个）带来免配对的 OIDC 登录和文档书重写，随后是加固清扫：六个 RustSec 公告补丁、MCP SSE 端点限制在服务器同源、上传和编辑前要求读权限、SOP 决策默认拒绝。11 月 20 日 → 12 月 1 日有 248 次提交、无 tag：封存在证书账本中的 OIDC refresh grant、四项破坏性移除（退役 `gemini_cli`、IRC 与 Twitch 迁为注册表插件、删除根模块）、`file_read` glob 过滤，以及 Codex 设备码登录。
+- **NanoClaw** — `v2026.11.0` 从 `beta.1`（11 月 9 日）经 `rc.3`（11 月 19 日）到 **11 月 20 日的正式版**，之后是发布后维护。钉住 **Codex 0.169.0**，使 ChatGPT 登录能用 GPT-6.2。
+- **GoClaw** — 到 11 月 19 日共九个 beta（`v3.15.0-beta.242` → `.250`）：Mattermost 渠道、Anthropic 上下文窗口映射、Codex 流式工具调用排序、provider 用量记账、cron 重叠防护。11 月 19 日之后 `dev` 无提交。
+- **IronClaw、MaxClaw** — 整月无提交。**ClawTeam** — 仅文档（全月 17 次 README 提交，加了 Bilibili 链接和 AI 创作者大赛说明）。
+
+### 基准研究：协议敏感性是模型属性
+
+本月两项实验改变了测试平台给 harness 排名的方式。
+
+**双层对比（11 月 18 日）。** 同样四个 driver — hermes、aider、kimi_code、reasonix — 对本地 `qwen36-35b-mtp` 和云端 `glm-5.3` 各跑五个任务：80 次运行。在本地模型上，`refactor-multi` 的结构检查（"这个公式在全仓库最多出现一次"）对四个 driver 全部失败（0/8）。在 glm-5.3 上，hermes 2/2 通过、reasonix 1/2，kimi_code 和 aider 两次重复仍然失败。Aider 在 `legacy-migrate` 上走向相反：本地 2/2，云端 0/2。报告的解读：对一直失败的 driver，限制在于 harness 如何把约束传达给模型，而非模型的原始能力。
+
+**协议分解（11 月 21–23 日）。** 对全部 29 个跟踪仓库做源码级扫描，按驱动模型的方式给每个 harness 分类 — **原生 function-calling 17、纯文本 1（aider）、混合 5、框架 4、骑乘宿主或本地不可检 2**（[分类报告](reports/harness-function-calling-taxonomy.md)）。随后在 `qwen3-coder-30b` 上用两个网格检验该分类；7 个 harness 的那个：
+
+| harness | 协议 | 通过（满分 10） |
+|---|---|---:|
+| reasonix | 原生 | 6 |
+| hermes | 原生 | 6 |
+| nanobot | 原生 | 6 |
+| openclaw | 原生 | 6 |
+| goclaw | 原生 | 3 |
+| aider | 文本 | 0 |
+| kimi_code | 原生 | 0 |
+
+原生 harness 合计 27/50，aider 0/10，kimi_code 0/10。在 35B 通才模型上，原先四个 driver 不分协议都是 8/10，所以对协议的敏感性是 coder 模型的属性，不是 harness 的属性。报告保留两个未决问题：kimi_code 按源码是原生的，却在两个网格里一次都没通过；任务难度排序随模型重排 — `legacy-migrate` 在 35B 上 8/8、在 coder-30b 上 1/14，而 `refactor-multi` 从 0/8 升到 3/14。
+
+来源：[11 月 18 日文章（英文）](/allclaws/blog/2026/11/18/the-model-harness-interaction/) · [11 月 23 日文章](/allclaws/blog/2026/11/23/protocol-split-function-calling-zh/) · [分类报告](reports/harness-function-calling-taxonomy.md)。
+
+### 测试平台变更
+
+- **双层长时运行网格** — 在本地层之外新增云层（glm-5.3）（[11 月 14 日文章，英文](/allclaws/blog/2026/11/14/test-platform-first-cohort-closed/)）。
+- **本地层迁至 fleet 路由**（11 月 20 日）— `test_framework/longrun/local_model.env` 中的 `LOCAL_MODEL_BASE` 现指向 `http://192.168.3.26:8000/v1`。
+- **新增三个 driver**（11 月 22 日）— nanobot、goclaw、openclaw 加入 driver 集合，使 11 月 23 日的网格达到 7 个 harness。
+- 任务验证改为自包含、路径可移植；scratch worktree 默认建在仓库之外。
 
 ---
 
@@ -26,11 +71,21 @@
 14. **browser-use 添加（2026 年 8 月）** — browser-use（Python，MIT，约 11 万星）作为第 18 个外部框架、第 35 号平台添加；依据治理 Q4-7 裁决成为首个计算机操作（浏览器）类别代表。Chromium CDP 代理循环、类型化动作 schema，以 MCP server 形态发布
 15. **Harness 生态扩张（2026 年 8 月）** — DeepSeek Harness（dsh，首个厂商一方 harness，基于 Cordis 插件树组合）与 Pi（Earendil Works，自扩展 harness）作为 harness 生态 #6-7 添加；Pi 列 Tier 2，dsh 待 1.0 前列 Tier 3
 
+**2026 年 11 月新增：**
+
+16. **发布节奏进入多轨并行** — OpenClaw 同时维护 10 月回补线、11.x 稳定线和 12.1 beta 列车，当月最后九天连发七个稳定补丁（[11 月 20 日文章](/allclaws/blog/2026/11/20/weekly-highlights-release-train-week-zh/)、[12 月 1 日报告](reports/weekly/2026-12-01-submodule-weekly.md)）。
+17. **协议敏感性是模型属性** — harness 排名只在测得它的那个（模型 × harness × 任务）单元内成立；见上文基准研究。
+18. **一次上游发布浪潮，多处涟漪** — OpenClaw 刷新了 ChatGPT 模型列表和 GPT-6.2 缓存测试，NanoClaw 则为 ChatGPT 登录钉住 Codex 0.169.0。
+19. **边界收敛工作** — ZeroClaw 将 MCP SSE 端点限制在服务器同源，并让 SOP 决策在答案不可用时默认拒绝；OpenClaw 脱敏内联凭据并保留由 SecretRef 支撑的密钥。
+20. **本地测试层接入 fleet 路由** — 长时运行基准的本地层现在通过一个路由端点访问模型，不再逐模型开端口。
+21. **默认即安全** — NanoBot 把新 profile 限制在自己的 workspace，ZeroClaw 加了 `file_read` glob 过滤和 Slack 动作白名单，OpenClaw 脱敏调试抓包中的凭据；安全状态从可选项变成了默认值（[12 月 1 日报告](reports/weekly/2026-12-01-submodule-weekly.md)）。
+22. **发布 tag 不在 `main` 上** — 所检查的 OpenClaw 11 月 tag 没有一个是 `main` 的祖先；发布在一条携带未压缩历史的独立线上切出，所以 `main` 的日志不等于一个发布的内容。
+
 ---
 
 ## 研究里程碑（H2 2026）
 
-平台跟踪之外的已完成研究——完整路线图状态见 [ROADMAP.zh-CN.md](ROADMAP.zh-CN.md)（13 项已完成 12 项）：
+平台跟踪之外的已完成研究——完整路线图状态见 [ROADMAP.zh-CN.md](ROADMAP.zh-CN.md)（13 项全部完成）：
 
 - [x] MCP 生态深度分析（5 个阶段）— [reports/mcp-deep-dive-phase4-5-synthesis.md](reports/mcp-deep-dive-phase4-5-synthesis.md)
 - [x] 企业治理框架分析 — [reports/enterprise-governance-analysis.md](reports/enterprise-governance-analysis.md)
@@ -42,6 +97,11 @@
 - [x] 平台治理与质量门槛（Q4-6）— 三层跟踪模型、Tier-1 上限 35 — [governance.zh-CN.md](governance.zh-CN.md)
 - [x] 品类覆盖缺口闭合（Q4-7）— 评估 6 个候选，browser-use 以 #35 入选（首个 computer-use 代表）
 - [x] 长时运行代理基准测试（Q4-4）— ✅ 10-08 完成：30 次运行、6 平台 × 4 场景、疲劳协议跑通、花费 ~$0.40、每周 CI 已合并 — [long-running-benchmarks-2026.md](reports/long-running-benchmarks-2026.md)
+
+**11 月新增研究（不在 H2 路线图内）：**
+
+- [x] **Harness function-calling 分类** — 全部 29 个跟踪仓库按驱动协议分类（原生 17、纯文本 1、混合 5、框架 4、骑乘宿主或本地不可检 2）— [harness-function-calling-taxonomy.md](reports/harness-function-calling-taxonomy.md)
+- [x] **双层对比与协议分解基准网格** — 本地 35B 对比云端 glm-5.3，随后在 coder-30b 上跑 7 个 harness；数据见下文表格，来源见 11 月章节
 
 ## 测试与基准结果
 
@@ -78,6 +138,17 @@
 | HiClaw | ~25,000 | ~400 .go | ~35,000 | ~40 go | ~30 |
 | Hermes-Agent | ~8,000 | ~60 .py | ~8,000 | ~15 pip | ~12 |
 | Claw-AI-Lab | ~10,000 | ~50 .py | ~7,000 | ~25 pip | ~8 |
+
+**长时运行基准网格（2026 年 11 月）：**
+
+| 网格 | 模型 | Harness | 运行数 | 结果 |
+|---|---|---|---:|---|
+| 本地层（11 月 18 日文章） | `qwen36-35b-mtp` | hermes、aider、kimi_code、reasonix | 40 | 32/40 — 每个 driver 8/10；`refactor-multi` 0/8 |
+| 云层（11 月 18 日文章） | `glm-5.3`（智谱 coding plan） | hermes、aider、kimi_code、reasonix | 40 | 33/40 — hermes 10/10、reasonix 9/10、kimi_code 8/10、aider 6/10 |
+| coder-30b，4 个 harness（11 月 21 日） | `qwen3-coder-30b` | hermes、reasonix、kimi_code、aider | 40 | 13/40 — hermes 7/10、reasonix 6/10、kimi_code 0/10、aider 0/10 |
+| coder-30b，7 个 harness（11 月 23 日文章） | `qwen3-coder-30b` | 上述四个加 nanobot、openclaw、goclaw | 70 | 27/70 — reasonix、hermes、nanobot、openclaw 各 6/10；goclaw 3/10；aider 与 kimi_code 0/10 |
+
+_数据说明：11 月 18 日文章的标题给出本地层 40/40，但把 `refactor-multi`（0/8）算进去后其逐 driver 表格合计为 32/40；此处以表格数字为准。_
 
 ---
 
@@ -371,7 +442,7 @@ copilot-cli 是 GitHub 的 Copilot 驱动终端代理，将 AI 辅助直接带�
 
 **TypeScript | 约 11.3K 星 | 2026 年 5 月**
 
-**状态：** 活跃 — DeepSeek 原生编程代理
+**状态：** **上游已于 2026-11-12 归档**——最终版 v2.61.0；README 通告"不再有发布、修复或 issue 处理"；MIT 许可，欢迎 fork。DeepSeek 原生编程代理。在 11 月双层网格中仍排名第二（17/20），coder-30b 上 6/10——两个网格都是从 9 月 22 日的钉选（`4d4700a`）构建的，并非最终版。
 
 ### 概述
 reasonix（DeepSeek-Reasonix）是一个面向终端的 DeepSeek 原生 AI 编程代理。围绕前缀缓存稳定性设计，实现长会话中的低 token 成本，达到约 99.82% 的缓存命中率。使用 Ink（React for CLI）构建 TUI 界面。

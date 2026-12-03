@@ -7,18 +7,18 @@ English | **[中文](LATEST_UPDATES.zh-CN.md)**
 ---
 ## 2026-11
 
-_Updated on 2026-11-26_
+_Updated on 2026-12-01_
 
-**Coverage.** Platform movement comes from the two weekly submodule tracker runs — **Nov 2 → Nov 13** ([report](reports/weekly/2026-11-13-submodule-weekly.md)) and **Nov 13 → Nov 20** ([report](reports/weekly/2026-11-20-submodule-weekly.md)) — across the 8 tracked projects. Nov 20 → 26 has not been tracked yet, and the Chinese version of this page has not been refreshed for November.
+**Coverage.** Platform movement comes from the three submodule tracker runs of the month — **Nov 2 → Nov 13** ([report](reports/weekly/2026-11-13-submodule-weekly.md)), **Nov 13 → Nov 20** ([report](reports/weekly/2026-11-20-submodule-weekly.md)) and **Nov 20 → Dec 1** ([report](reports/weekly/2026-12-01-submodule-weekly.md)) — across the 8 tracked projects. The Chinese version of this page is refreshed in step with this revision.
 
 **Key Findings:**
 
-- **OpenClaw** — about 6,400 commits across the two windows (4,019 + 2,353) and **7 tags in the Nov 13–20 week**: `v2026.11.5-beta.3`/`beta.4`, `v2026.11.4`, `v2026.11.5`, `v2026.11.6`, a `v2026.10.33` backport on the October line, and `v2026.11.10-beta.1`. `v2026.11.6` alone carries 386 PRs and 157 contributors. Themes: turns surviving Gateway restarts, lower startup memory, credential redaction and SecretRef preservation, ChatGPT/GPT-6.2 alignment.
-- **NanoBot** — `v0.4.1` (Nov 6), then 100+ commits with no further tag: a breaking refactor that retires the global shared session, subagent performance work, a WebUI sprint, and malformed hostnames rejected before DNS resolution.
-- **ZeroClaw** — major `v0.9.0` (Nov 11, first since `v0.8.7` on Oct 27) with pairing-free OIDC login and a docs-book rewrite, then a hardening sweep: six RustSec advisory patches, MCP SSE endpoints confined to the server origin, read access required before uploads and edits, fail-closed SOP decisions.
-- **NanoClaw** — `v2026.11.0` from `beta.1` (Nov 9) to `rc.3` (Nov 19). Pins **Codex 0.169.0** so ChatGPT logins can use GPT-6.2.
-- **GoClaw** — nine betas (`v3.15.0-beta.242` → `.250`): Mattermost channel, Anthropic context-window mapping, Codex streamed tool-call ordering, provider usage accounting, cron overlap prevention.
-- **IronClaw, MaxClaw** — no commits. **ClawTeam** — documentation only (13 README commits adding a Bilibili link).
+- **OpenClaw** — about 11,000 commits across the three windows (4,019 + 2,353 + 4,648), with the daily rate rising to 422 in the last one, and **27 version tags in November** (28 in all of October) plus one more on Dec 1. The **Nov 2 → 13 window** carried 7 that its digest missed — `v2026.10.10`, `v2026.11.5-beta.1`, `v2026.11.1` → `.3`, `v2026.11.5-beta.2` and a `v2026.9.37` backport to the September line — because they only arrived with later `--tags` fetches; the **Nov 13–20 week** 7 (`v2026.11.4`, `.5`, `.6`, `v2026.11.5-beta.3`/`beta.4`, a `v2026.10.33` backport, `v2026.11.10-beta.1`); the **Nov 20 → Dec 1 window** 14, 13 of them in November: seven stable patches `v2026.11.7` → `.13` in nine days, `v2026.11.10-beta.2`/`.3`, the `v2026.10.34` backport, and the December train's `v2026.12.1-beta.1` → `.4`. `v2026.11.10` (Nov 25) is the feature release — Deep Research, Knowledge and Browser handoff — with 7,671 PRs and 349 contributors per its changelog; `v2026.11.6` carried 386 PRs and 157. None of the tags checked sits on `main`, which spent the window on an iOS app sprint, Google AI Ultra and Codex-credit sign-in, and a fivefold week-over-week rise in `test` commits. Earlier themes hold: turns surviving Gateway restarts, lower startup memory, credential redaction and SecretRef preservation, ChatGPT/GPT-6.2 alignment.
+- **NanoBot** — `v0.4.1` (Nov 6), then 100+ commits and `v0.4.2` (Nov 21): a breaking refactor that retires the global shared session, subagent performance work, malformed hostnames rejected before DNS resolution, a WebUI session-management redesign, and — on Dec 1 — **new profiles restricted to their workspace by default**.
+- **ZeroClaw** — major `v0.9.0` (Nov 11, first since `v0.8.7` on Oct 27) with pairing-free OIDC login and a docs-book rewrite, then a hardening sweep: six RustSec advisory patches, MCP SSE endpoints confined to the server origin, read access required before uploads and edits, fail-closed SOP decisions. Nov 20 → Dec 1 brought 248 commits and no tag: OIDC refresh grants sealed in a certificate ledger, four breaking removals (`gemini_cli` retired, IRC and Twitch moved to registry plugins, root modules deleted), `file_read` glob filtering, and a Codex device-code login.
+- **NanoClaw** — `v2026.11.0` from `beta.1` (Nov 9) through `rc.3` (Nov 19) to **final on Nov 20**, then post-release maintenance. Pins **Codex 0.169.0** so ChatGPT logins can use GPT-6.2.
+- **GoClaw** — nine betas (`v3.15.0-beta.242` → `.250`) through Nov 19: Mattermost channel, Anthropic context-window mapping, Codex streamed tool-call ordering, provider usage accounting, cron overlap prevention. No commits on `dev` after Nov 19.
+- **IronClaw, MaxClaw** — no commits all month. **ClawTeam** — documentation only (17 README commits across the month, adding a Bilibili link and an AI creator contest note).
 
 ### Benchmark research: protocol sensitivity is a model property
 
@@ -72,11 +72,13 @@ April-May 2026 revealed four defining trends shaping the ecosystem:
 
 **November 2026 additions:**
 
-16. **Release cadence went multi-track** — OpenClaw backported to its October line, patched November stable and opened the next train's beta in the same week ([Nov 20 post](/allclaws/blog/2026/11/20/weekly-highlights-release-train-week/)).
+16. **Release cadence went multi-track** — OpenClaw maintained its October backport line, the 11.x stable line and the 12.1 beta train at once, with seven stable patches in the last nine days of the month ([Nov 20 post](/allclaws/blog/2026/11/20/weekly-highlights-release-train-week/), [Dec 1 report](reports/weekly/2026-12-01-submodule-weekly.md)).
 17. **Protocol sensitivity is a model property** — a harness ranking only holds for the (model × harness × task) cell it was measured in; see the benchmark research above.
 18. **One upstream release wave, many ripples** — OpenClaw refreshed ChatGPT model lists and GPT-6.2 cache tests while NanoClaw pinned Codex 0.169.0 for ChatGPT logins.
 19. **Confinement work** — ZeroClaw confined MCP SSE endpoints to the server origin and made SOP decisions fail closed; OpenClaw redacted inline credentials and preserved SecretRef-backed keys.
 20. **Local test tier behind a fleet router** — the long-run benchmark's local tier now reaches its models through one router endpoint instead of per-model ports.
+21. **Safe by default** — NanoBot restricts new profiles to their workspace, ZeroClaw adds `file_read` glob filtering and a Slack action allowlist, OpenClaw masks credentials in debug captures; the safe state became the default rather than an option ([Dec 1 report](reports/weekly/2026-12-01-submodule-weekly.md)).
+22. **Release tags off `main`** — none of OpenClaw's November tags checked is an ancestor of `main`; releases are cut on a separate line with unsquashed history, so `main`'s log is not a release's contents.
 
 ---
 
@@ -440,7 +442,7 @@ copilot-cli is GitHub's Copilot-powered terminal agent that brings AI assistance
 
 **TypeScript | ~11.3K stars | May 2026**
 
-**Status:** Active — DeepSeek-native coding agent
+**Status:** **Archived upstream on 2026-11-12** — final release v2.61.0; per the README notice, "no further releases, fixes or issue triage"; MIT-licensed, forks welcome. DeepSeek-native coding agent. Still ranked second in the November two-tier grid (17/20) and 6/10 on coder-30b — both grids built from the September 22 pin (`4d4700a`), not the final release.
 
 ### Overview
 reasonix (DeepSeek-Reasonix) is a DeepSeek-native AI coding agent for the terminal. Engineered around prefix-cache stability for low token costs across long sessions, it achieves ~99.82% cache hit rates. Built with Ink (React for CLI) for its TUI.
