@@ -613,7 +613,7 @@ graph TB
 
 ---
 
-## Part 2: External Frameworks (17 Platforms)
+## Part 2: External Frameworks (16 Platforms)
 
 ---
 
@@ -1274,38 +1274,6 @@ Visual workflow platform for LLM applications. Drag-and-drop workflow nodes defi
 
 ---
 
-## MetaGPT
-
-**Classification:** Python | ~69K stars | Multi-Agent-Role-Playing
-**Repository:** [github.com/geekan/MetaGPT](https://github.com/geekan/MetaGPT)
-**Status:** Stalled (last commit January 2026, last release v0.8.2 March 2025)
-
-### Overview
-
-Role-playing multi-agent framework driven by Standard Operating Procedures (SOP). Agents follow pre-defined role sequences: Product Manager → Architect → Engineer → QA Engineer. Each role has specific actions and deliverables. The role-playing metaphor is elegant for demos but fragile in production.
-
-### Key Principles
-
-- SOP (Standard Operating Procedure) metaphor
-- Role hierarchy (PM → Architect → Engineer → QA)
-- Data Interpreter mode (v0.8.0: separate data analysis alongside software dev)
-- Research-oriented design
-
-### Core Architecture
-
-- **Language:** Python
-- **Entry Point:** CLI / library import
-- **Architecture Pattern:** Multi-agent role-playing, SOP-driven
-- **Key Modules:** `metagpt/actions/` (action primitives), `metagpt/environment/` (shared environment for agent communication), `metagpt/configs/` (model/tool config), `metagpt/document_store/` (RAG and document retrieval)
-- **MCP Status:** N/A
-- **Deployment:** Hybrid (local + cloud)
-- **LLM Support:** OpenAI-compatible API
-- **Memory:** Shared environment state
-- **Database:** Not specified
-- **Security:** Not specified
-
----
-
 ## Qwen-Agent
 
 **Classification:** Python | ~16.9K stars | Model-Coupled-Framework
@@ -1652,7 +1620,6 @@ graph TD
 | browser-use | Python | Computer-Use (Browser) | ~109.7K |
 | OpenWorker | Python / Rust / TS | Desktop-Native-Agent | ~12K |
 | Dify | Python + TypeScript | Visual-Workflow-Platform | ~150K |
-| MetaGPT | Python | Multi-Agent-Role-Playing | ~69K |
 | Qwen-Agent | Python | Model-Coupled-Framework | ~16.9K |
 
 ### MCP Adoption Matrix
@@ -1663,7 +1630,7 @@ graph TD
 | **Adapter** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw, OpenFang, kimi-code, eliza, rocketride-server |
 | **Resistant** | NanoClaw |
 | **MCP server** | browser-use |
-| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, reasonix, openhuman, codex, agent-zero, praisonai, Dify, MetaGPT, Qwen-Agent |
+| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, reasonix, openhuman, codex, agent-zero, praisonai, Dify, Qwen-Agent |
 
 ### Architecture Pattern Matrix
 
@@ -1689,7 +1656,6 @@ graph TD
 | **Plugin-based agent OS (monorepo)** | eliza |
 | **Desktop-native (human-in-loop)** | OpenWorker |
 | **Visual workflow pipeline** | Dify |
-| **SOP role-playing multi-agent** | MetaGPT |
 | **Model-coupled framework** | Qwen-Agent |
 | **Single-agent autonomous** | agent-zero |
 | **Multi-agent Workforce** | praisonai |
@@ -1729,7 +1695,7 @@ graph TD
 | rocketride-server | Docker + server | 8+ vector databases | Docker |
 | browser-use | Local / Cloud sandbox | None (cloud persistence) | Chromium sandbox |
 
-### Full 32-Platform Comparison Table
+### Full 31-Platform Comparison Table
 
 | Platform | Language | Stars | MCP | Architecture | Deployment | Field |
 |----------|----------|-------|-----|-------------|------------|-------|
@@ -1772,6 +1738,7 @@ Platforms leave the catalog under `docs/governance.md` §5 and are recorded here
 | kimi-cli | 1.52.0 (final; archived upstream 2026-09-21, superseded by kimi-code) | 2026-12-03 | §5.0 upstream archival | Python CLI coding agent with ACP support (~8.8K stars at tracking). Driver `longrun/drivers/kimi_cli.py` removed with it; its successor kimi-code stays tracked. |
 | AutoGen | 0.7.5 (final; archived upstream October 2026 — "AutoGen is archived and no longer maintained") | 2026-12-03 | §5.0 upstream archival | Microsoft Research's multi-agent conversation framework (58.5K stars at tracking), in maintenance mode since April 2026. No submodule; its config.json and runtime-benchmark entries are removed. Cited by 10 research reports, which stay as written. |
 | MaxClaw | last substantive commit 2026-06-13 (v0.1.2, 2026-03-18, is the newest tag) | 2026-12-03 | §5 stale-platform archival | Local-first Go agent (~189–228 stars). Stale 5.6 months, no benchmark driver, and no report conclusion depends on it — the first stale-platform removal under the 4-month rule. Removed from the weekly tracker (8 → 7 projects). |
+| MetaGPT — **demoted to Tier 2** | last substantive commit 2026-01-21 (last release v0.8.2; ~69K stars) | 2026-12-03 | §5 demotion path | SOP role-playing multi-agent framework: stale 10.4 months but cited in 7 reports. Submodule, config.json and runtime-benchmark entries removed; its section stays in [external_frameworks.md](external_frameworks.md) as the Tier-2 record. |
 
 ---
 

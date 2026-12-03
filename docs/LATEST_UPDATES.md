@@ -764,7 +764,6 @@ Rocketride is a TypeScript-based agent server developed by nearai for the near.a
 | Rocketride | N/A | TypeScript | N/A | Enterprise |
 | OpenWorker | ~9.8K | Python/Rust | Native | Personal/Enterprise |
 | Dify | ~150K | TypeScript/Python | Native | Enterprise |
-| MetaGPT | ~69K | Python | N/A | Enterprise |
 | Qwen-Agent | ~16K | Python | Native | Personal/Enterprise |
 | browser-use | ~110K | Python | Native (server) | Personal |
 

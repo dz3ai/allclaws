@@ -764,7 +764,6 @@ Rocketride 是由 nearai 为 near.ai 平台开发的基于 TypeScript 的代理�
 | Rocketride | N/A | TypeScript | N/A | 企业 |
 | OpenWorker | 约 9.8K | Python/Rust | 原生 | 个人/企业 |
 | Dify | 约 15 万 | TypeScript/Python | 原生 | 企业 |
-| MetaGPT | 约 6.9 万 | Python | N/A | 企业 |
 | Qwen-Agent | 约 1.6 万 | Python | 原生 | 个人/企业 |
 | browser-use | 约 11 万 | Python | 原生（server）| 个人 |
 

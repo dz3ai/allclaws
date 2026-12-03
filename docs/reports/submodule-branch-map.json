@@ -90,14 +90,6 @@
       "release_patterns": ["v*", "[0-9]*"],
       "status": "active"
     },
-    "coding-agents/external-frameworks/metagpt": {
-      "default_branch": "main",
-      "active_branch": "main",
-      "stable_branches": ["dev"],
-      "release_patterns": ["v*"],
-      "status": "dormant",
-      "notes": "dev last 2024-02-07"
-    },
     "coding-agents/external-frameworks/openworker": {
       "default_branch": "main",
       "active_branch": "main",

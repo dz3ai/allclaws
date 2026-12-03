@@ -12,11 +12,11 @@ AllClaws conducts independent research on AI agent architectures and deployment 
 
 ## 🗂️ What We Track
 
-**35 Tier-1 platforms** in four categories (plus 7 harness ecosystems, see [governance](docs/governance.md)):
+**35 Tier-1 platforms** in four categories (plus 7 harness ecosystems and MetaGPT at Tier 2, see [governance](docs/governance.md)):
 
 **Claw Ecosystem (10):** OpenClaw, ClawTeam, GoClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
 
-**External Frameworks (17):** SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, OpenFang, kimi-code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, MetaGPT, Qwen-Agent, browser-use
+**External Frameworks (16):** SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, OpenFang, kimi-code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, Qwen-Agent, browser-use
 
 **CLI Coding Agents (4):** aider, copilot-cli, reasonix, codex
 

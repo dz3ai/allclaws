@@ -31,7 +31,6 @@
     "rocketride-server",
     "openworker",
     "dify",
-    "metagpt",
     "qwen-agent",
     "browser-use"
   ],
@@ -66,7 +65,6 @@
     "praisonai": "../praisonai",
     "rocketride-server": "../rocketride-server",
     "dify": "../coding-agents/external-frameworks/dify",
-    "metagpt": "../coding-agents/external-frameworks/metagpt",
     "qwen-agent": "../coding-agents/external-frameworks/qwen-agent",
     "openworker": "../coding-agents/external-frameworks/openworker",
     "browser-use": "../browser-use"

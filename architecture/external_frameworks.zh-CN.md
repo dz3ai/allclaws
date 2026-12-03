@@ -22,7 +22,7 @@
 | **OpenAgents** | TypeScript | N/A | 分布式代理网络 | 摘要 |
 | **OpenWorker** | Python/Rust/TS | ~9.8k | 桌面原生代理协作者 | 完整 |
 | **Dify** | Python/TS | ~150k | 可视化工作流平台 | 完整 |
-| **MetaGPT** | Python | ~69k | SOP 驱动多代理框架 | 摘要 |
+| **MetaGPT** (Tier 2) | Python | ~69k | SOP 驱动多代理框架 | 摘要 |
 | **Qwen-Agent** | Python | ~16.9k | Qwen 耦合代理框架 | 摘要 |
 
 **集成级别：** 外部框架通过文档分析而非 git 子模块跟踪。它们代表与 claw 生态平台进行比较的行业标准。
@@ -442,7 +442,7 @@ Dify 代表**可视化、平台优先**的代理开发方法——与 SmolAgents
 
 ## 10. MetaGPT
 
-**状态：** 停滞（最后提交 2026 年 1 月，最后发布 2025 年 3 月） | **语言：** Python | **Stars：** ~69k
+**状态：** **Tier 2——2026-12-03 降级**（治理 §5：自 2026-01-21 停滞；最后发布 v0.8.2。submodule、`config.json` 与运行时基准条目已移除；本章节作为 Tier-2 记录保留） | **语言：** Python | **Stars：** ~69k
 **版本：** v0.8.2 | **许可证：** MIT
 **仓库：** [github.com/geekan/MetaGPT](https://github.com/geekan/MetaGPT)
 
@@ -561,7 +561,7 @@ Qwen-Agent 代表**模型耦合框架**范式——有意识地为单一模型�
 | **OpenAgents** | 云 | 自定义 | 企业 | 多 |
 | **OpenWorker** | 桌面 | MCP | 个人 | 单一 |
 | **Dify** | 云/VPC/自托管 | 可视化管道 | 两者 | 平台 |
-| **MetaGPT** | 本地 | SOP 角色 | 研究 | 多 |
+| **MetaGPT** (Tier 2) | 本地 | SOP 角色 | 研究 | 多 |
 | **Qwen-Agent** | 混合 | 模型耦合 | 两者 | 单一 + 多 |
 
 ### 关键见解

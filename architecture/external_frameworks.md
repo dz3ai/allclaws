@@ -22,7 +22,7 @@ This document provides detailed analysis of 11 significant external AI agent fra
 | **OpenAgents** | TypeScript | N/A | Distributed agent networks | Summary |
 | **OpenWorker** | Python/Rust/TS | ~9.8k | Desktop-native agent coworker | Full |
 | **Dify** | Python/TS | ~150k | Visual workflow platform | Full |
-| **MetaGPT** | Python | ~69k | SOP-driven multi-agent framework | Summary |
+| **MetaGPT** (Tier 2) | Python | ~69k | SOP-driven multi-agent framework | Summary |
 | **Qwen-Agent** | Python | ~16.9k | Qwen-coupled agent framework | Summary |
 
 **Integration Level:** External frameworks are tracked via documentation analysis rather than git submodules. They represent industry standards for comparison with claw ecosystem platforms.
@@ -442,7 +442,7 @@ Dify represents the **visual, platform-first** approach to agent development —
 
 ## 10. MetaGPT
 
-**Status:** Stalled (last commit Jan 2026, last release Mar 2025) | **Language:** Python | **Stars:** ~69k
+**Status:** **Tier 2 — demoted 2026-12-03** (governance §5: stale since 2026-01-21; last release v0.8.2. Submodule, `config.json` and runtime-benchmark entries removed; this section is retained as the Tier-2 record) | **Language:** Python | **Stars:** ~69k
 **Version:** v0.8.2 | **License:** MIT
 **Repository:** [github.com/geekan/MetaGPT](https://github.com/geekan/MetaGPT)
 
@@ -561,7 +561,7 @@ Qwen-Agent represents the **model-coupled framework** paradigm — the deliberat
 | **OpenAgents** | Cloud | Custom | Enterprise | Multi |
 | **OpenWorker** | Desktop | MCP | Personal | Single |
 | **Dify** | Cloud/VPC/Self | Visual pipeline | Both | Platform |
-| **MetaGPT** | On-prem | SOP roles | Research | Multi |
+| **MetaGPT** (Tier 2) | On-prem | SOP roles | Research | Multi |
 | **Qwen-Agent** | Hybrid | Model-coupled | Both | Single + Multi |
 
 ### Key Insights

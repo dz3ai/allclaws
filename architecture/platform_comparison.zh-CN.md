@@ -613,7 +613,7 @@ graph TB
 
 ---
 
-## 第二部分：外部框架（17 个平台）
+## 第二部分：外部框架（16 个平台）
 
 ---
 
@@ -1236,38 +1236,6 @@ graph TB
 
 ---
 
-## MetaGPT
-
-**分类：** Python | ~69K 星 | 多 Agent 角色扮演
-**仓库：** [github.com/geekan/MetaGPT](https://github.com/geekan/MetaGPT)
-**状态：** 停滞（最后提交 2026 年 1 月，最后发版 v0.8.2 2025 年 3 月）
-
-### 概述
-
-SOP（标准操作流程）驱动的角色扮演多 Agent 框架。Agent 遵循预定义角色序列：产品经理 → 架构师 → 工程师 → QA 工程师。每个角色有特定的动作和交付物。角色扮演隐喻在 Demo 中很优雅，但在生产环境中很脆弱。
-
-### 关键原则
-
-- SOP（标准操作流程）隐喻
-- 角色层级（PM → 架构师 → 工程师 → QA）
-- Data Interpreter 模式（v0.8.0：在软件开发之外增加独立数据分析模式）
-- 研究导向设计
-
-### 核心架构
-
-- **语言：** Python
-- **入口点：** CLI / 库导入
-- **架构模式：** 多 Agent 角色扮演、SOP 驱动
-- **核心模块：** `metagpt/actions/`（动作原语）、`metagpt/environment/`（共享通信环境）、`metagpt/configs/`（模型/工具配置）、`metagpt/document_store/`（RAG 与文档检索）
-- **MCP 状态：** N/A
-- **部署：** 混合（本地 + 云）
-- **LLM 支持：** OpenAI 兼容 API
-- **记忆：** 共享环境状态
-- **数据库：** 未指定
-- **安全：** 未指定
-
----
-
 ## Qwen-Agent
 
 **分类：** Python | ~16.9K 星 | 模型耦合框架
@@ -1610,7 +1578,6 @@ graph TD
 | browser-use | Python | 计算机操作（浏览器） | ~109.7K |
 | OpenWorker | Python / Rust / TS | 桌面原生 Agent | ~12K |
 | Dify | Python + TypeScript | 可视化工作流平台 | ~150K |
-| MetaGPT | Python | 多 Agent 角色扮演 | ~69K |
 | Qwen-Agent | Python | 模型耦合框架 | ~16.9K |
 
 ### MCP 采用矩阵
@@ -1620,7 +1587,7 @@ graph TD
 | **原生** | Hermes-Agent, AgentScope, OpenWorker |
 | **适配器** | OpenClaw、GoClaw、IronClaw、ZeroClaw、HiClaw、OpenFang、kimi-code、eliza、rocketride-server |
 | **抵制** | NanoClaw |
-| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, reasonix, openhuman, codex, agent-zero, praisonai, Dify, MetaGPT, Qwen-Agent |
+| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, reasonix, openhuman, codex, agent-zero, praisonai, Dify, Qwen-Agent |
 
 ### 架构模式矩阵
 
@@ -1645,7 +1612,6 @@ graph TD
 | **基于插件的 Agent OS（monorepo）** | eliza |
 | **桌面原生（人在环路）** | OpenWorker |
 | **可视化工作流管道** | Dify |
-| **SOP 角色扮演多 Agent** | MetaGPT |
 | **模型耦合框架** | Qwen-Agent |
 | **单代理自主** | agent-zero |
 | **多代理劳动力** | praisonai |
@@ -1684,7 +1650,7 @@ graph TD
 | rocketride-server | Docker + 服务器 | 8+ 向量数据库 | Docker |
 | browser-use | 本地 / 云沙箱 | 无（云端持久化） | Chromium 沙箱 |
 
-### 完整 32 平台比较表
+### 完整 31 平台比较表
 
 | 平台 | 语言 | Stars | MCP | 架构 | 部署 | 领域 |
 |------|------|-------|-----|------|------|------|
@@ -1727,6 +1693,7 @@ graph TD
 | kimi-cli | 1.52.0（最终版；上游 2026-09-21 归档，由 kimi-code 接替） | 2026-12-03 | §5.0 上游归档 | 支持 ACP 的 Python CLI 编程代理（跟踪时约 8.8K 星）。driver `longrun/drivers/kimi_cli.py` 随之移除；接替者 kimi-code 继续跟踪。 |
 | AutoGen | 0.7.5（最终版；上游 2026 年 10 月归档——「AutoGen is archived and no longer maintained」） | 2026-12-03 | §5.0 上游归档 | 微软研究院的多代理对话框架（跟踪时 58.5K 星），2026 年 4 月起处于维护模式。无 submodule；config.json 与运行时基准条目已移除。被 10 份研究报告引用，报告保持原样。 |
 | MaxClaw | 最后实质性提交 2026-06-13（最新 tag 为 2026-03-18 的 v0.1.2） | 2026-12-03 | §5 停滞平台归档 | 本地优先 Go 代理（约 189–228 星）。停滞 5.6 个月，无基准 driver，无报告结论依赖它——4 个月规则下的首次停滞平台移除。已从每周 tracker 中移除（8 → 7 个项目）。 |
+| MetaGPT——**降级为 Tier 2** | 最后实质性提交 2026-01-21（最后发布 v0.8.2；约 69K 星） | 2026-12-03 | §5 降级路径 | SOP 角色扮演多代理框架：停滞 10.4 个月，但被 7 份报告引用。submodule、config.json 与运行时基准条目已移除；其章节保留在 [external_frameworks.zh-CN.md](external_frameworks.zh-CN.md) 作为 Tier-2 记录。 |
 
 ---
 

@@ -37,7 +37,7 @@ The initial phase of AllClaws catalogued 34 platforms (reaching 35 by August 202
 - **Claw Ecosystem (10):** OpenClaw, ClawTeam, GoClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
 - **CLI Coding Agents (4):** aider, copilot-cli, reasonix, codex
 - **Human Digital Twin (1):** openhuman
-- **External Frameworks (16):** SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, OpenFang, kimi-code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, MetaGPT, Qwen-Agent
+- **External Frameworks (15):** SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, OpenFang, kimi-code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, Qwen-Agent
 
 ### 2. MCP Ecosystem Deep-Dive
 

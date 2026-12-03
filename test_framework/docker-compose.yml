@@ -142,19 +142,6 @@ services:
   # ============================================
   # 新增平台 — 中国生态 (Q3-6)
   # ============================================
-  metagpt-sandbox:
-    image: python:3.11-slim
-    container_name: metagpt-test
-    volumes:
-      - ../coding-agents/external-frameworks/metagpt:/workspace:ro
-      - ./evals:/evals
-    working_dir: /workspace
-    command: tail -f /dev/null
-    networks:
-      - test-net
-    environment:
-      - PYTHONUNBUFFERED=1
-
   qwen-agent-sandbox:
     image: python:3.11-slim
     container_name: qwen-agent-test

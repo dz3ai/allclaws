@@ -31,7 +31,6 @@ _PYTHON_IMPORTS = {
     "swarms": ("import swarms", "import swarms"),
     "aider": ("import aider", "import aider"),
     # China ecosystem (Q3-6)
-    "metagpt": ("import metagpt", "import metagpt"),
     "qwen-agent": ("import qwen_agent", "import qwen_agent"),
     "agentscope": ("import agentscope", "import agentscope"),
     # Other external frameworks
@@ -469,7 +468,7 @@ class RuntimeBenchmark:
         internal = ["clawteam", "nanobot", "hermes-agent", "claw-ai-lab"]
         external = ["smolagents", "langgraph",
                     "crewai", "swarms", "aider",
-                    "metagpt", "qwen-agent", "agentscope",
+                    "qwen-agent", "agentscope",
                     "agent-zero", "praisonai", "openworker"]
         for p in internal + external:
             if p in self.skip or p not in self.platforms:
