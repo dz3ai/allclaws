@@ -115,6 +115,11 @@ class DriverBase(abc.ABC):
 
     name: ClassVar[str] = "base"
     binary: ClassVar[str] = ""
+    # True only for drivers kept to reproduce published results after their
+    # upstream was archived (docs/governance.md §5.0). Frozen drivers are
+    # never maintained, are pinned to the build the published grid used, and
+    # are labelled "frozen" in every result and report.
+    frozen: ClassVar[bool] = False
 
     def __init__(self, repo_root: Path):
         self.repo_root = Path(repo_root).resolve()

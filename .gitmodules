@@ -35,6 +35,9 @@
 [submodule "coding-agents/cli-agents/copilot-cli"]
 	path = coding-agents/cli-agents/copilot-cli
 	url = https://github.com/github/copilot-cli.git
+# FROZEN 2026-12-03 (docs/governance.md §5.0): upstream archived 2026-11-12 (final v2.61.0).
+# Kept, pinned at 4d4700a (2026-09-22), only so longrun/drivers/reasonix.py can build the
+# binary the November 2026 grids ran. Do not update the pin.
 [submodule "coding-agents/cli-agents/reasonix"]
 	path = coding-agents/cli-agents/reasonix
 	url = https://github.com/esengine/DeepSeek-Reasonix.git

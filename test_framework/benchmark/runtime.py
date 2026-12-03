@@ -668,7 +668,7 @@ class RuntimeBenchmark:
         if the binary is available, cold-start time via --version/--help.
         """
         cli_platforms = ["kimi-code", "codex",
-                         "reasonix", "rocketride-server"]
+                         "rocketride-server"]
         for p in cli_platforms:
             if p in self.skip or p not in self.platforms:
                 continue

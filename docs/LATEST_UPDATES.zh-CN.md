@@ -30,7 +30,6 @@ _更新于 2026-12-01_
 
 | harness | 协议 | 通过（满分 10） |
 |---|---|---:|
-| reasonix | 原生 | 6 |
 | hermes | 原生 | 6 |
 | nanobot | 原生 | 6 |
 | openclaw | 原生 | 6 |
@@ -422,12 +421,6 @@ copilot-cli 是 GitHub 的 Copilot 驱动终端代理，将 AI 辅助直接带�
 
 ---
 
-### reasonix
-
-**TypeScript | 约 11.3K 星 | 2026 年 5 月**
-
-**状态：** **上游已于 2026-11-12 归档**——最终版 v2.61.0；README 通告"不再有发布、修复或 issue 处理"；MIT 许可，欢迎 fork。DeepSeek 原生编程代理。在 11 月双层网格中仍排名第二（17/20），coder-30b 上 6/10——两个网格都是从 9 月 22 日的钉选（`4d4700a`）构建的，并非最终版。
-
 ### 概述
 reasonix（DeepSeek-Reasonix）是一个面向终端的 DeepSeek 原生 AI 编程代理。围绕前缀缓存稳定性设计，实现长会话中的低 token 成本，达到约 99.82% 的缓存命中率。使用 Ink（React for CLI）构建 TUI 界面。
 
@@ -752,7 +745,6 @@ Rocketride 是由 nearai 为 near.ai 平台开发的基于 TypeScript 的代理�
 | OpenFang | 约 17.6K | Rust | 适配器 | 个人 |
 | aider | 约 68K | Python | 无 | 个人 |
 | copilot-cli | N/A | TypeScript | ACP | 个人 |
-| reasonix | 约 11.3K | TypeScript | 无 | 个人 |
 | openhuman | N/A | Rust | N/A | 学术 |
 | Kimi CLI | 约 8.8K | Python | ACP | 个人 |
 | Kimi Code | 约 1.4K | TypeScript | 原生 | 个人/企业 |

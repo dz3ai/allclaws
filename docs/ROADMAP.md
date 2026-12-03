@@ -35,7 +35,7 @@ The initial phase of AllClaws catalogued 34 platforms (reaching 35 by August 202
 
 **Scope:**
 - **Claw Ecosystem (10):** OpenClaw, ClawTeam, GoClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
-- **CLI Coding Agents (4):** aider, copilot-cli, reasonix, codex
+- **CLI Coding Agents (3):** aider, copilot-cli, codex
 - **Human Digital Twin (1):** openhuman
 - **External Frameworks (15):** SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, OpenFang, kimi-code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, Qwen-Agent
 
@@ -317,7 +317,7 @@ Five paradigms emerged independently across multiple tracked platforms in the sa
 **Frequency:** Weekly
 **Activities:**
 - Run test suite on all 13 claw ecosystem platforms
-- CLI Coding Agents (aider, copilot-cli, reasonix, codex) are tracked via documentation review rather than automated tests, as they are external frameworks without local test targets
+- CLI Coding Agents (aider, copilot-cli, codex) are tracked via documentation review rather than automated tests, as they are external frameworks without local test targets
 - Track test pass/fail rates
 - Investigate failures
 - Update test cases as platforms evolve

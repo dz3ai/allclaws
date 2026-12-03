@@ -422,12 +422,6 @@ copilot-cli is GitHub's Copilot-powered terminal agent that brings AI assistance
 
 ---
 
-### reasonix
-
-**TypeScript | ~11.3K stars | May 2026**
-
-**Status:** **Archived upstream on 2026-11-12** — final release v2.61.0; per the README notice, "no further releases, fixes or issue triage"; MIT-licensed, forks welcome. DeepSeek-native coding agent. Still ranked second in the November two-tier grid (17/20) and 6/10 on coder-30b — both grids built from the September 22 pin (`4d4700a`), not the final release.
-
 ### Overview
 reasonix (DeepSeek-Reasonix) is a DeepSeek-native AI coding agent for the terminal. Engineered around prefix-cache stability for low token costs across long sessions, it achieves ~99.82% cache hit rates. Built with Ink (React for CLI) for its TUI.
 
@@ -752,7 +746,6 @@ Rocketride is a TypeScript-based agent server developed by nearai for the near.a
 | OpenFang | ~17.6K | Rust | Adapter | Personal |
 | aider | ~68K | Python | None | Personal |
 | copilot-cli | N/A | TypeScript | ACP | Personal |
-| reasonix | ~11.3K | TypeScript | None | Personal |
 | openhuman | N/A | Rust | N/A | Academic |
 | Kimi CLI | ~8.8K | Python | ACP | Personal |
 | Kimi Code | ~1.4K | TypeScript | Native | Personal/Enterprise |

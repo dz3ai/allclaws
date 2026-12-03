@@ -45,6 +45,11 @@ def _scored(run: dict[str, Any]) -> bool:
     return False
 
 
+
+def _is_frozen(run: dict) -> bool:
+    """True for runs produced by a frozen driver (governance §5.0) — see DriverBase.frozen."""
+    return bool(run.get("frozen") or (run.get("extra") or {}).get("frozen"))
+
 def summarize(runs: list[dict[str, Any]]) -> dict[str, Any]:
     """Grid-level aggregates: per-platform pass rates, tokens, cost, time."""
     by_platform: dict[str, list[dict]] = {}
@@ -66,6 +71,7 @@ def summarize(runs: list[dict[str, Any]]) -> dict[str, Any]:
             "median_tokens_out": _median(tout),
             "median_wall_seconds": round(_median(wall), 1),
             "total_cost_usd": round(sum(cost), 4),
+            "frozen": any(_is_frozen(r) for r in prows),
         }
     return {
         "generated": time.strftime("%Y-%m-%dT%H-%M-%S"),
@@ -141,8 +147,9 @@ def render_markdown(summary: dict[str, Any], runs: list[dict[str, Any]]) -> str:
         "|---|---|---|---|---|---|---|",
     ]
     for platform, s in summary["platforms"].items():
+        label = f"{platform} (frozen)" if s.get("frozen") else platform
         lines.append(
-            f"| {platform} | {s['runs']} | {s['pass_rate']:.0%} | "
+            f"| {label} | {s['runs']} | {s['pass_rate']:.0%} | "
             f"{s['median_tokens_in']:,} | {s['median_tokens_out']:,} | "
             f"{s['median_wall_seconds']} | {s['total_cost_usd']:.4f} |"
         )
@@ -152,8 +159,9 @@ def render_markdown(summary: dict[str, Any], runs: list[dict[str, Any]]) -> str:
     for r in runs:
         scored = "PASS" if _scored(r) else "FAIL"
         notes = (r.get("notes") or "").replace("|", "/")[:60]
+        plat = str(r.get("platform") or "?") + (" (frozen)" if _is_frozen(r) else "")
         lines.append(
-            f"| {r.get('platform')} | {r.get('task_id')} | {r.get('status')} | "
+            f"| {plat} | {r.get('task_id')} | {r.get('status')} | "
             f"{scored} | {r.get('wall_seconds', 0):.0f} | "
             f"{r.get('tokens_in') or 0:,}/{r.get('tokens_out') or 0:,} | {notes} |"
         )

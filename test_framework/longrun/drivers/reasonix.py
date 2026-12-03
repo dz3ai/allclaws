@@ -68,6 +68,13 @@ METRICS_REL = ".longrun/reasonix-metrics.json"  # relative to cwd (the worktree)
 class ReasonixDriver(DriverBase):
     name = "reasonix"
     binary = ""  # resolved in prepare()
+    # FROZEN 2026-12-03 (governance §5.0). Upstream esengine/DeepSeek-Reasonix
+    # was archived 2026-11-12 (final release v2.61.0, never benchmarked here).
+    # The submodule stays pinned at 4d4700a (2026-09-22) — the build the
+    # November 2026 grids ran (two-tier: 17/20; coder-30b: 6/10) — so those
+    # results stay reproducible. Do not update the pin; do not add features.
+    frozen = True
+    FROZEN_PIN = "4d4700a (2026-09-22); upstream archived 2026-11-12, final v2.61.0"
 
     def __init__(self, repo_root: Path):
         super().__init__(repo_root)

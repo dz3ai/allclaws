@@ -180,6 +180,7 @@ def run_one(
             proc_spec = driver.run(worktree, spec)
             payload = {
                 "platform": driver.name,
+                "frozen": bool(getattr(driver, "frozen", False)),
                 "task_id": spec.id,
                 "repeat": repeat,
                 "status": "dry-run",
@@ -270,6 +271,10 @@ def run_one(
             if archived and result is not None:
                 result.extra["artifacts_archived"] = archived
             cleanup_worktree(worktree)
+
+    if getattr(driver, "frozen", False) and result is not None:
+        # governance §5.0: a frozen driver (archived upstream) is labelled in every result
+        result.extra["frozen"] = True
 
     _write_result(run_dir, result, repeat)
     return result.to_dict() | {"score": result.extra.get("score", {}), "repeat": repeat}

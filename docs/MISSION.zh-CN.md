@@ -33,7 +33,7 @@ AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注�
 **跟踪的 35 个平台 + 7 个 Agent Harness 生态：**
 - **Claw 生态（10 个）：** OpenClaw、ClawTeam、GoClaw、IronClaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、Hermes-Agent、Claw-AI-Lab
 - **外部框架（16 个）：** SmolAgents、LangGraph、CrewAI、Swarms、OpenAgents、OpenFang、Kimi Code、AgentScope、Eliza、Agent Zero、PraisonAI、Rocketride、OpenWorker、Dify、Qwen-Agent、browser-use
-- **CLI 编程代理（4 个）：** aider、copilot-cli、reasonix、codex
+- **CLI 编程代理（3 个）：** aider、copilot-cli、codex
 - **人类数字孪生（1 个）：** openhuman
 - **Agent Harnesses & Toolchains（7 个）：** UltraWorkers（claw-code 等）、HarnessX（Darwin Agent）、OmniCoreAgent、Harmonist（GammaLab）、SIA（hexo-ai）、DeepSeek Harness（dsh）、Pi
 

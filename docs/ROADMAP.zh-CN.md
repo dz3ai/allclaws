@@ -35,7 +35,7 @@ AllClaws 的初期阶段对 34 个平台进行了编目并分析了其架构。2
 
 **范围：**
 - **Claw 生态（10 个）：** OpenClaw、ClawTeam、GoClaw、IronClaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、Hermes-Agent、Claw-AI-Lab
-- **CLI 编程代理（4 个）：** aider、copilot-cli、reasonix、codex
+- **CLI 编程代理（3 个）：** aider、copilot-cli、codex
 - **人类数字孪生（1 个）：** openhuman
 - **外部框架（15 个）：** SmolAgents、LangGraph、CrewAI、Swarms、OpenAgents、OpenFang、kimi-code、AgentScope、Eliza、Agent Zero、PraisonAI、Rocketride、OpenWorker、Dify、Qwen-Agent
 
@@ -313,7 +313,7 @@ Google 的 Agent-to-Agent (A2A) 协议、Anthropic 的 MCP 以及 OpenAI/Cursor 
 **频率：** 每周
 **活动：**
 - 在所有 13 个 claw 生态平台上运行测试套件
-- CLI 编程代理（aider、copilot-cli、reasonix、codex）通过文档审查进行跟踪，而非自动化测试，因为它们是没有本地测试目标的外部框架
+- CLI 编程代理（aider、copilot-cli、codex）通过文档审查进行跟踪，而非自动化测试，因为它们是没有本地测试目标的外部框架
 - 跟踪测试通过/失败率
 - 调查失败原因
 - 随平台演进更新测试用例

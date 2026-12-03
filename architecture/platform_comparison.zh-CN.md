@@ -14,7 +14,7 @@
 
 - **Claw 生态（11 个）：** 起源于 Claw/OpenClaw 生态或与之紧密关联的平台。
 - **外部框架（18 个）：** 用于生态比较的行业参考框架。
-- **CLI 编程代理（4 个）：** 基于终端的 AI 编程助手（aider、reasonix、copilot-cli、codex）。
+- **CLI 编程代理（4 个）：** 基于终端的 AI 编程助手（aider、copilot-cli、codex）。
 - **人类数字孪生（1 个）：** 学术/研究平台（openhuman）。
 
 ### 关键跨平台模式（2026 年 8 月）
@@ -41,7 +41,7 @@
 
 | 领域 | 描述 | 示例 |
 |------|------|------|
-|| **个人力量倍增器** | 单用户或小团队；CLI 优先；本地部署 | OpenClaw、Nanobot、SmolAgents、ZeroClaw、NanoClaw、aider、reasonix、copilot-cli、codex |
+|| **个人力量倍增器** | 单用户或小团队；CLI 优先；本地部署 | OpenClaw、Nanobot、SmolAgents、ZeroClaw、NanoClaw、aider、copilot-cli、codex |
 | **企业自动化** | 多用户；云端部署；治理和合规；基于协议的工具访问 | GoClaw、LangGraph、Swarms、HiClaw、CrewAI |
 | **个人/企业（混合）** | 跨越两种范式 | IronClaw |
 | **学术** | 研究和教育重点 | Claw-AI-Lab、openhuman |
@@ -1300,7 +1300,7 @@ graph TB
 - **安全：** 沙箱浏览器上下文；可选隐身代理；profile 隔离
 - **测试：** pytest + pre-commit
 
-## 第三部分：CLI 编程代理（4 个平台）
+## 第三部分：CLI 编程代理（3 个平台）
 
 ---
 
@@ -1397,51 +1397,6 @@ graph TD
     A --> F[GitHub 集成]
     F --> G[仓库上下文]
     F --> H[PR/Issue 上下文]
-```
-
----
-
-## reasonix
-
-**分类：** TypeScript | ~11.3K stars | 个人力量倍增器
-**仓库：** [github.com/esengine/DeepSeek-Reasonix](https://github.com/esengine/DeepSeek-Reasonix)
-**状态：** 活跃
-
-### 概述
-
-Reasonix 是一个基于 DeepSeek 推理能力的 AI 驱动 CLI 编程代理。提供基于终端的代码生成、编辑和解释功能，专注于复杂编程任务的链式思维推理。采用 MIT 许可证。
-
-### 关键原则
-
-- 推理优先 — 利用 DeepSeek 的链式思维进行复杂问题分解
-- CLI 原生 — 为终端工作流设计
-- TypeScript — 现代、类型安全的实现
-- 开源 — MIT 许可证
-
-### 核心架构
-
-- **语言：** TypeScript
-- **入口点：** CLI
-- **架构模式：** 终端编程代理 + 推理管道
-- **关键模块：** 推理引擎、CLI 界面、代码编辑器、文件系统访问
-- **MCP 状态：** N/A
-- **部署：** 本地（npm install）
-- **LLM 支持：** DeepSeek
-- **内存：** 基于会话
-- **数据库：** 无
-- **安全性：** 仅本地执行
-- **测试：** 未指定
-
-### 架构图
-
-```mermaid
-graph TD
-    A[CLI 入口] --> B[推理引擎]
-    B --> C[DeepSeek LLM]
-    B --> D[代码编辑器]
-    B --> E[文件系统访问]
-    A --> F[会话管理器]
-    F --> G[上下文窗口]
 ```
 
 ---
@@ -1566,7 +1521,6 @@ graph TD
 | OpenAgents | TypeScript | 企业自动化 | N/A |
 | AgentScope | Python 3.11+ | 个人/企业（混合） | ~25.8K |
 | aider | Python | 个人力量倍增器 | ~68K |
-||| reasonix | TypeScript | 个人力量倍增器 | ~11.3K |
 ||| copilot-cli | TypeScript | 个人力量倍增器 | N/A |
 |||| openhuman | Rust | 学术 | N/A |
 ||| OpenFang | Rust | 个人力量倍增器 | ~17.6K |
@@ -1587,7 +1541,7 @@ graph TD
 | **原生** | Hermes-Agent, AgentScope, OpenWorker |
 | **适配器** | OpenClaw、GoClaw、IronClaw、ZeroClaw、HiClaw、OpenFang、kimi-code、eliza、rocketride-server |
 | **抵制** | NanoClaw |
-| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, reasonix, openhuman, codex, agent-zero, praisonai, Dify, Qwen-Agent |
+| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, openhuman, codex, agent-zero, praisonai, Dify, Qwen-Agent |
 
 ### 架构模式矩阵
 
@@ -1605,7 +1559,6 @@ graph TD
 | **代码生成** | SmolAgents |
 | **研究管道** | Claw-AI-Lab |
 | **结对编程（REPL）** | aider |
-| **终端代理（推理）** | reasonix |
 | **终端代理（ACP）** | copilot-cli |
 | **Agent OS（Hands）** | OpenFang |
 | **CLI → LLM → Shell 执行** | codex |
@@ -1639,7 +1592,6 @@ graph TD
 | OpenAgents | 云端（分布式） | 未指定 | 未指定 |
 | AgentScope | 混合（本地 + FastAPI） | Redis（可选）/ 内存 | Docker / E2B |
 | aider | 本地 CLI | SQLite | 无 |
-| reasonix | 本地 CLI | 无 | 无 |
 | copilot-cli | 本地 CLI | GitHub API | 无 |
 || openhuman | 本地/自托管 | SQLite | Docker |
 ||| OpenFang | 跨平台（单一二进制） | SQLite | 无 |
@@ -1650,7 +1602,7 @@ graph TD
 | rocketride-server | Docker + 服务器 | 8+ 向量数据库 | Docker |
 | browser-use | 本地 / 云沙箱 | 无（云端持久化） | Chromium 沙箱 |
 
-### 完整 31 平台比较表
+### 完整 30 平台比较表
 
 | 平台 | 语言 | Stars | MCP | 架构 | 部署 | 领域 |
 |------|------|-------|-----|------|------|------|
@@ -1672,7 +1624,6 @@ graph TD
 | AgentScope | Python | ~25.8K | 原生 | 事件驱动多代理 | 混合 | 个人/企业 |
 | OpenFang | Rust | ~17.6K | 适配器 | Agent OS | 单一二进制 | 个人 |
 | aider | Python | ~68K | N/A | 结对编程 (REPL) | 本地 CLI | 个人 |
-| reasonix | TypeScript | ~11.3K | N/A | 终端代理 (推理) | 本地 CLI | 个人 |
 | copilot-cli | TypeScript | N/A | N/A | 终端代理 (ACP) | 本地 CLI | 个人 |
 || openhuman | Rust | N/A | N/A | 数字孪生模拟 | 本地 | 学术 |
 ||| OpenFang | Rust | ~17.6K | 适配器 | Agent OS | 单一二进制 | 个人 |
@@ -1694,6 +1645,7 @@ graph TD
 | AutoGen | 0.7.5（最终版；上游 2026 年 10 月归档——「AutoGen is archived and no longer maintained」） | 2026-12-03 | §5.0 上游归档 | 微软研究院的多代理对话框架（跟踪时 58.5K 星），2026 年 4 月起处于维护模式。无 submodule；config.json 与运行时基准条目已移除。被 10 份研究报告引用，报告保持原样。 |
 | MaxClaw | 最后实质性提交 2026-06-13（最新 tag 为 2026-03-18 的 v0.1.2） | 2026-12-03 | §5 停滞平台归档 | 本地优先 Go 代理（约 189–228 星）。停滞 5.6 个月，无基准 driver，无报告结论依赖它——4 个月规则下的首次停滞平台移除。已从每周 tracker 中移除（8 → 7 个项目）。 |
 | MetaGPT——**降级为 Tier 2** | 最后实质性提交 2026-01-21（最后发布 v0.8.2；约 69K 星） | 2026-12-03 | §5 降级路径 | SOP 角色扮演多代理框架：停滞 10.4 个月，但被 7 份报告引用。submodule、config.json 与运行时基准条目已移除；其章节保留在 [external_frameworks.zh-CN.md](external_frameworks.zh-CN.md) 作为 Tier-2 记录。 |
+| Reasonix | v2.61.0（最终版；上游 2026-11-12 归档——「不再维护……不再有发布、修复或 issue 处理」） | 2026-12-03 | §5.0 上游归档 | DeepSeek 原生终端编程代理（跟踪时约 11.3K 星）。在 2026 年 11 月双层网格中排名第二（17/20），coder-30b 上 6/10，构建自 2026-09-22 的钉选 `4d4700a`——冻结的 driver 保留的正是这一构建，使那些网格保持可复现；v2.61.0 本身从未跑过。driver `longrun/drivers/reasonix.py` 为 FROZEN，并在每份报告中标注。 |
 
 ---
 

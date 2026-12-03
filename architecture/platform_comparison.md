@@ -14,7 +14,7 @@ The 35 platforms divide into four groups:
 
 - **Claw Ecosystem (11):** Platforms originating within or closely associated with the Claw/OpenClaw ecosystem.
 - **External Frameworks (18):** Industry-reference frameworks tracked for ecosystem comparison.
-- **CLI Coding Agents (4):** AI-powered terminal-based coding assistants (aider, reasonix, copilot-cli, codex).
+- **CLI Coding Agents (4):** AI-powered terminal-based coding assistants (aider, copilot-cli, codex).
 - **Human Digital Twin (1):** Academic/research platform (openhuman).
 
 ### Key Cross-Cutting Patterns (August 2026)
@@ -1356,7 +1356,7 @@ graph TD
     B --> K[Done / final answer]
 ```
 
-## Part 3: CLI Coding Agents (4 Platforms)
+## Part 3: CLI Coding Agents (3 Platforms)
 
 ---
 
@@ -1453,51 +1453,6 @@ graph TD
     A --> F[GitHub Integration]
     F --> G[Repo Context]
     F --> H[PR/Issue Context]
-```
-
----
-
-## reasonix
-
-**Classification:** TypeScript | ~11.3K stars | Personal-Force-Multiplier
-**Repository:** [github.com/esengine/DeepSeek-Reasonix](https://github.com/esengine/DeepSeek-Reasonix)
-**Status:** Active
-
-### Overview
-
-Reasonix is an AI-powered CLI coding agent built on DeepSeek's reasoning capabilities. It provides terminal-based code generation, editing, and explanation with a focus on chain-of-thought reasoning for complex coding tasks. Licensed under MIT.
-
-### Key Principles
-
-- Reasoning-first — leverages DeepSeek's chain-of-thought for complex problem decomposition
-- CLI-native — designed for terminal workflows
-- TypeScript — modern, type-safe implementation
-- Open source — MIT license
-
-### Core Architecture
-
-- **Language:** TypeScript
-- **Entry Point:** CLI
-- **Architecture Pattern:** Terminal coding agent with reasoning pipeline
-- **Key Modules:** Reasoning engine, CLI interface, code editor, file system access
-- **MCP Status:** N/A
-- **Deployment:** Local (npm install)
-- **LLM Support:** DeepSeek
-- **Memory:** Session-based
-- **Database:** None
-- **Security:** Local-only execution
-- **Testing:** Not specified
-
-### Architecture Diagram
-
-```mermaid
-graph TD
-    A[CLI Entry] --> B[Reasoning Engine]
-    B --> C[DeepSeek LLM]
-    B --> D[Code Editor]
-    B --> E[File System Access]
-    A --> F[Session Manager]
-    F --> G[Context Window]
 ```
 
 ---
@@ -1607,7 +1562,6 @@ graph TD
 | OpenAgents | TypeScript | Enterprise-Automation | N/A |
 | AgentScope | Python 3.11+ | Personal/Enterprise (Hybrid) | ~25.8K |
 | aider | Python | Personal-Force-Multiplier | ~68K |
-| reasonix | TypeScript | Personal-Force-Multiplier | ~11.3K |
 | copilot-cli | TypeScript | Personal-Force-Multiplier | N/A |
 | openhuman | Rust | Academic | N/A |
 | OpenFang | Rust | Personal-Force-Multiplier | ~17.6K |
@@ -1630,7 +1584,7 @@ graph TD
 | **Adapter** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw, OpenFang, kimi-code, eliza, rocketride-server |
 | **Resistant** | NanoClaw |
 | **MCP server** | browser-use |
-| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, reasonix, openhuman, codex, agent-zero, praisonai, Dify, Qwen-Agent |
+| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, openhuman, codex, agent-zero, praisonai, Dify, Qwen-Agent |
 
 ### Architecture Pattern Matrix
 
@@ -1648,7 +1602,6 @@ graph TD
 | **Code generation** | SmolAgents |
 | **Research pipeline** | Claw-AI-Lab |
 | **Pair-programming (REPL)** | aider |
-| **Terminal agent (reasoning)** | reasonix |
 | **Terminal agent (ACP)** | copilot-cli |
 | **Agent OS (Hands)** | OpenFang |
 | **Plugin-based framework** | kimi-code |
@@ -1683,7 +1636,6 @@ graph TD
 | OpenAgents | Cloud (distributed) | Not specified | Not specified |
 | AgentScope | Hybrid (local + FastAPI) | Redis (optional) / in-memory | Docker / E2B |
 | aider | Local CLI | SQLite | None |
-| reasonix | Local CLI | None | None |
 | copilot-cli | Local CLI | GitHub API | None |
 | openhuman | Local / Self-hosted | SQLite | Docker |
 | OpenFang | Cross-platform (single binary) | SQLite | None |
@@ -1695,7 +1647,7 @@ graph TD
 | rocketride-server | Docker + server | 8+ vector databases | Docker |
 | browser-use | Local / Cloud sandbox | None (cloud persistence) | Chromium sandbox |
 
-### Full 31-Platform Comparison Table
+### Full 30-Platform Comparison Table
 
 | Platform | Language | Stars | MCP | Architecture | Deployment | Field |
 |----------|----------|-------|-----|-------------|------------|-------|
@@ -1717,7 +1669,6 @@ graph TD
 | AgentScope | Python | ~25.8K | Native | Event-driven multi-agent | Hybrid | Personal/Enterprise |
 | OpenFang | Rust | ~17.6K | Adapter | Agent OS | Single binary | Personal |
 | aider | Python | ~68K | N/A | Pair-programming (REPL) | Local CLI | Personal |
-| reasonix | TypeScript | ~11.3K | N/A | Terminal agent (reasoning) | Local CLI | Personal |
 | copilot-cli | TypeScript | N/A | N/A | Terminal agent (ACP) | Local CLI | Personal |
 | openhuman | Rust | N/A | N/A | Digital twin simulation | Local | Academic |
 | kimi-code | TypeScript | ~1.4K | Adapter | Plugin-based framework | Cross-platform | Personal |
@@ -1739,6 +1690,7 @@ Platforms leave the catalog under `docs/governance.md` §5 and are recorded here
 | AutoGen | 0.7.5 (final; archived upstream October 2026 — "AutoGen is archived and no longer maintained") | 2026-12-03 | §5.0 upstream archival | Microsoft Research's multi-agent conversation framework (58.5K stars at tracking), in maintenance mode since April 2026. No submodule; its config.json and runtime-benchmark entries are removed. Cited by 10 research reports, which stay as written. |
 | MaxClaw | last substantive commit 2026-06-13 (v0.1.2, 2026-03-18, is the newest tag) | 2026-12-03 | §5 stale-platform archival | Local-first Go agent (~189–228 stars). Stale 5.6 months, no benchmark driver, and no report conclusion depends on it — the first stale-platform removal under the 4-month rule. Removed from the weekly tracker (8 → 7 projects). |
 | MetaGPT — **demoted to Tier 2** | last substantive commit 2026-01-21 (last release v0.8.2; ~69K stars) | 2026-12-03 | §5 demotion path | SOP role-playing multi-agent framework: stale 10.4 months but cited in 7 reports. Submodule, config.json and runtime-benchmark entries removed; its section stays in [external_frameworks.md](external_frameworks.md) as the Tier-2 record. |
+| Reasonix | v2.61.0 (final; archived upstream 2026-11-12 — "no longer maintained… no further releases, fixes or issue triage") | 2026-12-03 | §5.0 upstream archival | DeepSeek-native terminal coding agent (~11.3K stars at tracking). Ranked 2nd (17/20) in the November 2026 two-tier grid and 6/10 on coder-30b, built from the 2026-09-22 pin `4d4700a` — the build the frozen driver keeps, so those grids stay reproducible; v2.61.0 itself was never benchmarked. Driver `longrun/drivers/reasonix.py` is FROZEN and labelled as such in every report. |
 
 ---
 

@@ -18,7 +18,7 @@ AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注�
 
 **外部框架（16 个）：** SmolAgents、LangGraph、CrewAI、Swarms、OpenAgents、OpenFang、kimi-code、AgentScope、Eliza、Agent Zero、PraisonAI、Rocketride、OpenWorker、Dify、Qwen-Agent、browser-use
 
-**CLI 编程代理（4 个）：** aider、copilot-cli、reasonix、codex
+**CLI 编程代理（3 个）：** aider、copilot-cli、codex
 
 **人类数字孪生（1 个）：** openhuman
 

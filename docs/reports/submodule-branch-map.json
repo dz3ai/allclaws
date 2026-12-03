@@ -72,8 +72,8 @@
       "active_branch": "studio",
       "stable_branches": ["main-v2", "v1"],
       "release_patterns": ["studio-v*", "v*"],
-      "status": "dual-line",
-      "notes": "2.x=studio (default); 1.x=main-v2 maintenance; v1 legacy"
+      "status": "frozen",
+      "notes": "FROZEN 2026-12-03 (governance §5.0): upstream archived 2026-11-12, final v2.61.0; pinned at 4d4700a for the longrun driver — do not update"
     },
     "coding-agents/external-frameworks/agentscope": {
       "default_branch": "main",

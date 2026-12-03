@@ -212,7 +212,7 @@ def t_kimi_code():
 
 check("aider ProcSpec", t_aider)
 check("codex prepare + ProcSpec", t_codex)
-check("reasonix ProcSpec (stubbed binary)", t_reasonix)
+check("reasonix ProcSpec (FROZEN driver, stubbed binary)", t_reasonix)
 check("opencode REAL prepare + ProcSpec", t_opencode)
 check("smolagents ProcSpec (stubbed venv)", t_smolagents)
 check("hermes ProcSpec (stubbed venv)", t_hermes)
