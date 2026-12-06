@@ -143,27 +143,28 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Set up Docker Compose
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y docker-compose
-
+      # Compose v2 ("docker compose") is preinstalled on ubuntu-latest. The legacy
+      # "docker-compose" v1 binary is not, which is why every scheduled run since
+      # 2026-11-22 died here with "command not found" (fixed 2026-12-06).
       - name: Start sandbox environments
         run: |
           cd test_framework
-          docker-compose up -d
-          docker-compose ps
+          docker compose version
+          docker compose up -d
+          docker compose ps
 
       - name: Verify sandbox health
         run: |
           cd test_framework
           echo "Checking container health..."
-          RUNNING=$(docker-compose ps | grep "Up" | wc -l)
-          TOTAL=$(docker-compose ps --services 2>/dev/null | wc -l)
+          # Read the JSON form rather than parsing "ps" text, whose layout differs
+          # between Compose versions; flatten copes with both array and line output.
+          RUNNING=$(docker compose ps --format json | jq -s 'flatten | [.[] | select(.State == "running")] | length')
+          TOTAL=$(docker compose ps --format json | jq -s 'flatten | length')
           echo "$RUNNING/$TOTAL services running"
           if [ "$RUNNING" -ne "$TOTAL" ] || [ "$TOTAL" -eq 0 ]; then
             echo "ERROR: Not all containers healthy"
-            docker-compose ps
+            docker compose ps -a
             exit 1
           fi
           echo "All sandbox services are healthy."
@@ -172,7 +173,7 @@ jobs:
         if: always()
         run: |
           cd test_framework
-          docker-compose down
+          docker compose down
 
   # ============================================
   # 生成综合报告
