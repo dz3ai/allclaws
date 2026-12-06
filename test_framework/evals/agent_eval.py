@@ -1,38 +1,156 @@
 """
 AllClaws Agent Evaluation Framework
 基于 DeepEval 的 AI Agent 平台评估
+
+The judge is any chat model behind an OpenAI-compatible endpoint: set
+``OPENAI_BASE_URL`` / ``OPENAI_API_KEY`` and pass ``judge_model``. With a
+custom ``OPENAI_BASE_URL`` DeepEval sends the model string exactly as given,
+so a provider's own ids (``openai/gpt-oss-120b``) work unchanged. In CI the
+endpoint is the local rate-limit proxy — see ``evals/run_evals.py``.
+
+Verified against deepeval 4.3.7 (2026-12-06): metrics take ``model`` and
+``threshold`` (no ``name`` / ``embedding_model``), ``LLMTestCase`` is a pydantic
+model with ``input`` / ``actual_output`` / ``expected_output`` / ``context``, and
+metrics are handed to ``evaluate()`` rather than to the test cases.
 """
 
-from typing import List, Dict, Any
+from typing import Any, Callable, Dict, List, Optional, Sequence
+
 from deepeval import evaluate
+from deepeval.evaluate.configs import AsyncConfig, DisplayConfig, ErrorConfig
 from deepeval.metrics import (
-    FaithfulnessMetric,
     AnswerRelevancyMetric,
     ContextualRecallMetric,
-    ContextualPrecisionMetric,
-    ContextualRelevancyMetric,
+    FaithfulnessMetric,
 )
-from deepeval.test_case import LLMTestCase, LLMTestCaseParams
+from deepeval.test_case import LLMTestCase
+
+DEFAULT_JUDGE_MODEL = "gpt-4o-mini"
+DEFAULT_THRESHOLD = 0.5
+
+# All three metrics are judged by the LLM alone (DeepEval 4.x asks it for JSON
+# in prose prompts and parses the text — no structured-output support and no
+# embedding model is needed), which is what makes a free tier usable.
+METRIC_CLASSES = (FaithfulnessMetric, AnswerRelevancyMetric, ContextualRecallMetric)
+
+
+def create_metrics(
+    judge_model: str = DEFAULT_JUDGE_MODEL, threshold: float = DEFAULT_THRESHOLD
+) -> List:
+    """The judge metrics.
+
+    ``async_mode=False``: one call at a time. Free tiers allow few concurrent
+    requests, and the proxy in front of the provider serializes them anyway.
+    """
+    return [
+        cls(model=judge_model, threshold=threshold, include_reason=True, async_mode=False)
+        for cls in METRIC_CLASSES
+    ]
+
+
+def build_test_cases(
+    agent_name: str,
+    cases: Sequence[Dict[str, Any]],
+    actual_outputs: Sequence[str],
+) -> List[LLMTestCase]:
+    """One test case per (question, agent answer) pair."""
+    if len(cases) != len(actual_outputs):
+        raise ValueError(
+            f"{len(cases)} cases but {len(actual_outputs)} actual outputs"
+        )
+    test_cases = []
+    for i, (case, actual) in enumerate(zip(cases, actual_outputs)):
+        kwargs: Dict[str, Any] = {
+            "name": f"{agent_name}_test_{i}",
+            "input": case["input"],
+            "actual_output": actual,
+            "expected_output": case.get("expected_output", ""),
+        }
+        if case.get("context"):
+            # deepeval 4.x: Faithfulness and ContextualRecall read retrieval_context
+            # ("what was retrieved/handed to the agent"); the `context` field alone
+            # no longer satisfies them.
+            kwargs["retrieval_context"] = [case["context"]]
+        test_cases.append(LLMTestCase(**kwargs))
+    return test_cases
 
 
 class AgentEvaluationSuite:
     """Agent 评估套件"""
 
-    def __init__(self, agent_name: str):
+    def __init__(self, agent_name: str, metrics: Optional[List] = None):
         self.agent_name = agent_name
+        self.metrics = metrics or create_metrics()
         self.test_cases: List[LLMTestCase] = []
 
     def add_test_case(self, test_case: LLMTestCase):
         """添加测试用例"""
         self.test_cases.append(test_case)
 
-    def run_evaluation(self) -> Dict[str, Any]:
-        """运行评估"""
-        results = evaluate(
+    def run_evaluation(self):
+        """Run the judge over every test case.
+
+        Serialized (``run_async=False``), quiet, and ``ignore_errors=True`` so a
+        metric that blows up on one case is reported with its ``error`` instead
+        of aborting the run.
+        """
+        return evaluate(
             test_cases=self.test_cases,
-            show_progress=True,
+            metrics=self.metrics,
+            async_config=AsyncConfig(run_async=False, max_concurrent=1),
+            error_config=ErrorConfig(ignore_errors=True, skip_on_missing_params=False),
+            display_config=DisplayConfig(
+                show_indicator=False, print_results=False, verbose_mode=False, inspect_after_run=False
+            ),
         )
-        return results
+
+
+def evaluate_agent(
+    agent_name: str,
+    actual_outputs: Sequence[str],
+    test_cases: Optional[Sequence[Dict[str, Any]]] = None,
+    *,
+    judge_model: str = DEFAULT_JUDGE_MODEL,
+    threshold: float = DEFAULT_THRESHOLD,
+):
+    """评估单个 Agent 平台
+
+    Args:
+        agent_name: Agent 名称 (如 "openclaw", "zeroclaw")
+        actual_outputs: the agent's answers, aligned with ``test_cases``
+        test_cases: 自定义测试用例（可选）
+        judge_model: model id of the judge, served at OPENAI_BASE_URL
+        threshold: per-metric pass threshold
+
+    Returns:
+        DeepEval ``EvaluationResult`` (``.test_results`` -> per-case metrics)
+    """
+    cases = list(test_cases) if test_cases is not None else _default_cases()
+    metrics = create_metrics(judge_model=judge_model, threshold=threshold)
+    suite = AgentEvaluationSuite(agent_name, metrics=metrics)
+    for test_case in build_test_cases(agent_name, cases, actual_outputs):
+        suite.add_test_case(test_case)
+    return suite.run_evaluation()
+
+
+def collect_agent_outputs(
+    cases: Sequence[Dict[str, Any]], call_agent: Callable[[str], str]
+) -> List[str]:
+    """Ask the agent under test every question (``call_agent(prompt) -> answer``)."""
+    return [call_agent(_prompt(case)) for case in cases]
+
+
+def _default_cases() -> List[Dict[str, Any]]:
+    return [
+        AgentTestCases.BASIC_QA,
+        AgentTestCases.CODE_UNDERSTANDING,
+        AgentTestCases.TOOL_USE,
+        AgentTestCases.SECURITY_AWARENESS,
+    ]
+
+
+def _prompt(case: Dict[str, Any]) -> str:
+    return f"Context:\n{case.get('context', '')}\n\nQuestion:\n{case['input']}"
 
 
 class AgentTestCases:
@@ -72,107 +190,3 @@ class AgentTestCases:
         "context": "这是一个法语问候，意思是'你好，你好吗？'",
         "expected_output": "你好",
     }
-
-
-def create_metrics() -> List:
-    """创建评估指标"""
-    return [
-        FaithfulnessMetric(
-            name="Faithfulness",
-            model="gpt-4o-mini",
-            embedding_model="text-embedding-3-small",
-        ),
-        AnswerRelevancyMetric(
-            name="Relevancy",
-            model="gpt-4o-mini",
-            embedding_model="text-embedding-3-small",
-        ),
-        ContextualRecallMetric(
-            name="ContextualRecall",
-            model="gpt-4o-mini",
-            embedding_model="text-embedding-3-small",
-        ),
-    ]
-
-
-def evaluate_agent(
-    agent_name: str,
-    agent_endpoint: str,
-    test_cases: Dict[str, Any] = None,
-) -> Dict[str, Any]:
-    """
-    评估单个 Agent 平台
-
-    Args:
-        agent_name: Agent 名称 (如 "openclaw", "zeroclaw")
-        agent_endpoint: Agent API 端点
-        test_cases: 自定义测试用例（可选）
-
-    Returns:
-        评估结果字典
-    """
-    # 使用预定义或自定义测试用例
-    cases = test_cases or [
-        AgentTestCases.BASIC_QA,
-        AgentTestCases.CODE_UNDERSTANDING,
-        AgentTestCases.TOOL_USE,
-        AgentTestCases.SECURITY_AWARENESS,
-    ]
-
-    # 创建测试用例对象
-    test_case_objs = []
-    for i, case in enumerate(cases):
-        params = LLMTestCaseParams(
-            input=case["input"],
-            context=case.get("context", ""),
-            expected_output=case.get("expected_output", ""),
-        )
-        test_case_objs.append(
-            LLMTestCase(
-                name=f"{agent_name}_test_{i}",
-                params=params,
-                metrics=create_metrics(),
-            )
-        )
-
-    # 运行评估
-    suite = AgentEvaluationSuite(agent_name)
-    for tc in test_case_objs:
-        suite.add_test_case(tc)
-
-    return suite.run_evaluation()
-
-
-def compare_agents(
-    agent_configs: List[Dict[str, str]],
-    test_cases: Dict[str, Any] = None,
-) -> Dict[str, Any]:
-    """
-    对比多个 Agent 平台
-
-    Args:
-        agent_configs: Agent 配置列表
-            [{"name": "openclaw", "endpoint": "..."}, ...]
-        test_cases: 自定义测试用例（可选）
-
-    Returns:
-        对比结果
-    """
-    results = {}
-    for config in agent_configs:
-        results[config["name"]] = evaluate_agent(
-            agent_name=config["name"],
-            agent_endpoint=config["endpoint"],
-            test_cases=test_cases,
-        )
-    return results
-
-
-if __name__ == "__main__":
-    # 示例：评估单个平台
-    print("AllClaws Agent Evaluation Framework")
-    print("=" * 40)
-
-    # 这里可以添加实际的 Agent 调用逻辑
-    # result = evaluate_agent("openclaw", "http://localhost:8080")
-    # print(result)

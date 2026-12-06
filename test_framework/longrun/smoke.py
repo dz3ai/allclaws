@@ -104,6 +104,16 @@ def assert_model_mapping(d, worktree, spec, empty_as_unset=False):
 print("== drivers ==")
 
 
+def host_check(label, fn):
+    """Checks that need a CLI installed on this host. CI runners have none:
+    LONGRUN_SMOKE_SKIP_HOST=1 reports them as skipped instead of failed."""
+    if os.environ.get("LONGRUN_SMOKE_SKIP_HOST") == "1":
+        print(f"skip  {label} (LONGRUN_SMOKE_SKIP_HOST=1: needs a CLI installed on this host)")
+        return
+    check(label, fn)
+
+
+
 def t_aider():
     d = load_driver("aider", REPO_ROOT)
     ps = d.run(Path(tempfile.mkdtemp()), fake_spec())
@@ -211,9 +221,9 @@ def t_kimi_code():
 
 
 check("aider ProcSpec", t_aider)
-check("codex prepare + ProcSpec", t_codex)
+host_check("codex prepare + ProcSpec", t_codex)
 check("reasonix ProcSpec (FROZEN driver, stubbed binary)", t_reasonix)
-check("opencode REAL prepare + ProcSpec", t_opencode)
+host_check("opencode REAL prepare + ProcSpec", t_opencode)
 check("smolagents ProcSpec (stubbed venv)", t_smolagents)
 check("hermes ProcSpec (stubbed venv)", t_hermes)
 check("kimi_code ProcSpec (stubbed binary)", t_kimi_code)

@@ -119,11 +119,30 @@ Measures codebase scale:
 
 ### 3. Sandbox Runtime Tests
 
-Runs applications in containers and detects:
-- Version mismatches (Rust edition2024, Go version)
-- Build failures (cargo check, go build)
-- Missing dependencies
-- Configuration issues
+Starts nothing itself — bring the sandboxes up first — then checks each platform's
+toolchain against the platform's own manifests and runs the cheap builds:
+- Version mismatches (`go.mod`, `Cargo.toml` rust-version/edition, `requires-python`, `engines.node`)
+- Build failures (`go build ./...`; `cargo check` with `SANDBOX_RUNTIME_DEEP=1`)
+- Missing dependencies, missing manifests
+
+```bash
+docker compose up -d                                      # sandboxes first
+bash scripts/run_sandbox_runtime_tests.sh                 # every platform with a running sandbox
+SANDBOX_RUNTIME_FAIL_ON=critical,error \
+  bash scripts/run_sandbox_runtime_tests.sh goclaw        # exit 1 on error-level findings
+```
+
+Findings land in `results/<timestamp>/sandbox_findings.{json,md}`. The script only reports
+unless `SANDBOX_RUNTIME_FAIL_ON` names severities; behind a restricted network pass a Go module
+proxy with `SANDBOX_EXEC_ENV="-e GOPROXY=https://goproxy.cn,direct"`.
+
+### 4. Weekly CI — Sandboxed Tests
+
+The `Sandboxed Tests` job (every Sunday, or by hand) runs three suites: longrun integrity
+(no model), the sandbox runtime tests above (no model), and an opt-in free-LLM group — a
+provider probe, the DeepEval agent evals and one live longrun canary. Only wiring problems fail
+the job; model quality is reported. It needs one secret, `FREE_LLM_API_KEY`. Details:
+[docs/sandboxed-testing-guide.md](docs/sandboxed-testing-guide.md).
 
 ## Prerequisites
 
@@ -162,12 +181,15 @@ The framework auto-detects your container runtime:
 ### Environment Variables
 
 ```bash
-# DeepEval (optional)
-DEEPEVAL_API_KEY=your_key
+# Free-LLM suites (probe, evals, live canary) — any OpenAI-compatible free tier.
+# Default endpoint/model: Zhipu BigModel glm-4.7-flash.
+FREE_LLM_API_KEY=...
+FREE_LLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4
+FREE_LLM_MODEL=glm-4.7-flash
 
-# LLM APIs for evaluation
-OPENAI_API_KEY=sk-...
-ANTHROPIC_API_KEY=sk-...
+# Running evals/run_evals.py directly
+OPENAI_BASE_URL=https://open.bigmodel.cn/api/paas/v4
+OPENAI_API_KEY=...
 ```
 
 ## Individual Test Scripts

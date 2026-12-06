@@ -8,6 +8,11 @@ on:
     # 每周日 UTC 00:00 运行完整测试
     - cron: '0 0 * * 0'
   workflow_dispatch:
+    inputs:
+      strict:
+        description: 'Also fail the job when the free-model eval scores fall below threshold or the live canary does not solve its task (not only on broken wiring)'
+        type: boolean
+        default: false
 
 env:
   DOCKER_BUILDKIT: 1
@@ -129,19 +134,71 @@ jobs:
           retention-days: 30
 
   # ============================================
-  # 沙盒化测试 (可选)
+  # 沙盒化测试 — 每周（或手动）运行真实的测试套件
+  #   1  longrun integrity      不涉及模型：driver、任务 spec、fixtures、参考补丁
+  #   2  sandbox runtime tests  不涉及模型：各平台沙盒内的工具链与构建检查
+  #   3  free-LLM suites        免费额度的模型：探活、DeepEval 评估、一次真实的 longrun canary
   # ============================================
   sandboxed-tests:
     name: Sandboxed Tests
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     needs: benchmarks
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: read          # agent harnesses run in this job: no write token
+    defaults:
+      run:
+        # No "-e": a suite that fails must still record its exit code for the
+        # "Summary and gate" step, which alone decides the job result.
+        shell: 'bash {0}'
+    env:
+      # Free-tier LLM for suite 3 (opt-in). Without the FREE_LLM_API_KEY secret
+      # that suite reports "skipped" and the job stays green. Default: Zhipu
+      # BigModel's GLM-4.7-Flash (free input and output). Point it at another
+      # provider with the repository variables FREE_LLM_BASE_URL / FREE_LLM_MODEL
+      # (any OpenAI-compatible free tier: Groq, OpenRouter ":free", Gemini, z.ai).
+      FREE_LLM_BASE_URL: ${{ vars.FREE_LLM_BASE_URL || 'https://open.bigmodel.cn/api/paas/v4' }}
+      FREE_LLM_MODEL: ${{ vars.FREE_LLM_MODEL || 'glm-4.7-flash' }}
+      FREE_LLM_EMBED_MODEL: ${{ vars.FREE_LLM_EMBED_MODEL }}
+      SANDBOX_RUNTIME_CI: "1"
+      SANDBOX_RUNTIME_FAIL_ON: "critical,error"
+      # HiClaw's Go module (agentteams-controller) does not build without cgo at
+      # the pinned commit — kine v0.13.5: "undefined: generic.RegisterDriver"
+      # (seen 2026-12-06). Upstream breakage, outside this repo's control: keep
+      # reporting it, stop it from failing the job. Delete the line to make it
+      # blocking again.
+      SANDBOX_RUNTIME_KNOWN: "hiclaw:build"
+      LONGRUN_SMOKE_SKIP_HOST: "1"
+      CI_ARTIFACTS: ${{ github.workspace }}/test_framework/results/ci
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           submodules: recursive
+          persist-credentials: false     # nothing in this job may push
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up uv and the task-suite interpreter
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh -s -- -q
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          # The task suites call /usr/bin/python3 -m pytest (spec.json, verify_task.sh)
+          sudo apt-get install -y -qq python3-pytest
+          mkdir -p "$CI_ARTIFACTS"
+
+      # Each suite records its own exit code; the suites all run, and the
+      # "Summary and gate" step turns them into the job result.
+      - name: Suite 1 — longrun integrity (no LLM)
+        run: |
+          set -o pipefail
+          bash test_framework/scripts/ci_longrun_integrity.sh 2>&1 | tee "$CI_ARTIFACTS/integrity.log"
+          echo "${PIPESTATUS[0]}" > "$CI_ARTIFACTS/integrity.rc"
 
       # Compose v2 ("docker compose") is preinstalled on ubuntu-latest. The legacy
       # "docker-compose" v1 binary is not, which is why every scheduled run since
@@ -154,6 +211,7 @@ jobs:
           docker compose ps
 
       - name: Verify sandbox health
+        id: health
         run: |
           cd test_framework
           echo "Checking container health..."
@@ -165,9 +223,46 @@ jobs:
           if [ "$RUNNING" -ne "$TOTAL" ] || [ "$TOTAL" -eq 0 ]; then
             echo "ERROR: Not all containers healthy"
             docker compose ps -a
+            docker compose logs --tail 30 deepeval-runner
             exit 1
           fi
           echo "All sandbox services are healthy."
+
+      - name: Suite 2 — sandbox runtime tests (no LLM)
+        if: steps.health.outcome == 'success'
+        run: |
+          set -o pipefail
+          bash test_framework/scripts/run_sandbox_runtime_tests.sh 2>&1 | tee "$CI_ARTIFACTS/runtime.log"
+          echo "${PIPESTATUS[0]}" > "$CI_ARTIFACTS/runtime.rc"
+
+      # The harnesses talk to a local proxy that holds the key, serializes calls
+      # and waits out the free tier's 429s; only the proxy sees the real secret.
+      - name: Suite 3 — free-LLM probe, evals and live canary
+        if: steps.health.outcome == 'success'
+        env:
+          FREE_LLM_API_KEY: ${{ secrets.FREE_LLM_API_KEY }}
+        run: |
+          set -o pipefail
+          bash test_framework/scripts/ci_free_llm.sh 2>&1 | tee "$CI_ARTIFACTS/free_llm.log"
+          echo "${PIPESTATUS[0]}" > "$CI_ARTIFACTS/free_llm.rc"
+
+      - name: Summary and gate
+        if: always()
+        env:
+          HEALTH_OK: ${{ steps.health.outcome == 'success' && '1' || '0' }}
+          STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.strict == true && '1' || '0' }}
+        run: bash test_framework/scripts/ci_job_summary.sh
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sandboxed-tests-${{ github.run_id }}
+          path: |
+            test_framework/results/
+            test_framework/benchmark_results/longrun/
+          retention-days: 30
+          if-no-files-found: warn
 
       - name: Cleanup
         if: always()
