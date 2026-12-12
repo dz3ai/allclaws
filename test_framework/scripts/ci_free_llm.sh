@@ -120,6 +120,12 @@ else
 fi
 
 # ---------------------------------------------------------------- 2. evals
+# DeepEval's per-attempt HTTP timeout defaults to ~7s, but on a free tier every
+# call needs 30-170s of wall time (the proxy's 429 back-off plus generation).
+# Without this override every metric attempt dies mid-back-off and all metrics
+# error out ("TimeoutError: call timed out after 6.87s (per attempt)") — seen
+# live on glm-4.7-flash, 2026-12-12. The variable name is deepeval's own.
+attempt_timeout="${FREE_LLM_DEEPEVAL_ATTEMPT_TIMEOUT:-300}"
 if [ "${FREE_LLM_SKIP_EVALS:-0}" = "1" ]; then
     status EVALS skipped
     say "**Evals: skipped** (FREE_LLM_SKIP_EVALS=1)."
@@ -129,7 +135,9 @@ else
         say "Running the evals on the host (FREE_LLM_EVAL_MODE=host)."
         ( cd "$OUT" && OPENAI_API_KEY=local-proxy OPENAI_BASE_URL="$PROXY/v1" \
             FREE_LLM_MODEL="$MODEL" FREE_LLM_EMBED_MODEL="$EMBED_MODEL" \
-            DEEPEVAL_TELEMETRY_OPT_IN=NO "$PYTHON" "$FRAMEWORK_DIR/evals/run_evals.py" --out "$OUT" ) \
+            DEEPEVAL_TELEMETRY_OPT_IN=NO \
+            DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE="$attempt_timeout" \
+            "$PYTHON" "$FRAMEWORK_DIR/evals/run_evals.py" --out "$OUT" ) \
             >"$OUT/evals.log" 2>&1 || rc=$?
     else
         # the container installs deepeval in its start-up command; wait for it (≤ 10 min)
@@ -146,6 +154,7 @@ else
             -e FREE_LLM_MODEL="$MODEL" \
             -e FREE_LLM_EMBED_MODEL="$EMBED_MODEL" \
             -e DEEPEVAL_TELEMETRY_OPT_IN=NO \
+            -e DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE="$attempt_timeout" \
             deepeval-runner python /app/run_evals.py --out /results/free_llm \
             >"$OUT/evals.log" 2>&1 || rc=$?
     fi
@@ -194,11 +203,16 @@ else
         LONGRUN_DIR="$FRAMEWORK_DIR/benchmark_results/longrun"
         before="$(ls -d "$LONGRUN_DIR"/*/ 2>/dev/null | sort | tail -n1)"
         rc=0
+        # FREE_LLM_CANARY_TIMEOUT_MINUTES overrides the task spec's 20 min: on
+        # the free tier a single streamed response can occupy 10+ minutes
+        # (429 back-off + thinking), and 20 min yielded 0 turns with an edit.
+        # Still report-only: a timeout is a quality signal, not broken wiring.
         ( cd "$FRAMEWORK_DIR" && \
           OPENAI_API_BASE="$PROXY/v1" OPENAI_API_KEY=local-proxy \
           LONGRUN_AIDER_MODEL="openai/$MODEL" \
           PYTHONPATH=. "$PYTHON" -m longrun.cli run \
-              --drivers "$DRIVER" --tasks "$TASK" --repeats 1 --model "$MODEL" ) \
+              --drivers "$DRIVER" --tasks "$TASK" --repeats 1 --model "$MODEL" \
+              --timeout-minutes "${FREE_LLM_CANARY_TIMEOUT_MINUTES:-35}" ) \
           >"$OUT/canary.log" 2>&1 || rc=$?
 
         run_dir="$(ls -d "$LONGRUN_DIR"/*/ 2>/dev/null | sort | tail -n1)"

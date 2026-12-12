@@ -142,7 +142,9 @@ jobs:
   sandboxed-tests:
     name: Sandboxed Tests
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # ~25 min for suites 1-2, ~15-20 min for the evals (each judge call waits
+    # out the free tier's 429s), ~35 min canary + install: headroom to 120.
+    timeout-minutes: 120
     needs: benchmarks
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     permissions:
@@ -158,6 +160,8 @@ jobs:
       # BigModel's GLM-4.7-Flash (free input and output). Point it at another
       # provider with the repository variables FREE_LLM_BASE_URL / FREE_LLM_MODEL
       # (any OpenAI-compatible free tier: Groq, OpenRouter ":free", Gemini, z.ai).
+      # Tuning knobs read by ci_free_llm.sh: FREE_LLM_DEEPEVAL_ATTEMPT_TIMEOUT
+      # (per-attempt judge timeout, s) and FREE_LLM_CANARY_TIMEOUT_MINUTES.
       FREE_LLM_BASE_URL: ${{ vars.FREE_LLM_BASE_URL || 'https://open.bigmodel.cn/api/paas/v4' }}
       FREE_LLM_MODEL: ${{ vars.FREE_LLM_MODEL || 'glm-4.7-flash' }}
       FREE_LLM_EMBED_MODEL: ${{ vars.FREE_LLM_EMBED_MODEL }}

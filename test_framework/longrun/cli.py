@@ -36,9 +36,14 @@ def cmd_run(args: argparse.Namespace) -> int:
     if not drivers or not tasks:
         print("--drivers and --tasks must be non-empty")
         return 2
+    timeout_override = args.timeout_minutes
+    if timeout_override is not None and not 1 <= int(timeout_override) <= 240:
+        print(f"--timeout-minutes {timeout_override} out of range 1-240")
+        return 2
     print(
         f"[longrun] grid: {len(drivers)} drivers x {len(tasks)} tasks x {args.repeats} "
         f"repeats | model={args.model or 'env'} | ceiling ${BUDGET_CEILING_USD}"
+        + (f" | timeout override {timeout_override}min" if timeout_override else "")
     )
     try:
         out = run_grid(
@@ -48,6 +53,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             dry_run=args.dry_run,
             repeats=args.repeats,
             model=args.model,
+            timeout_minutes=timeout_override,
         )
     except BudgetExhausted as e:
         print(f"[longrun] BUDGET HARD STOP: {e}", file=sys.stderr)
@@ -101,6 +107,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--tasks-root", default=str(Path(__file__).resolve().parent.parent / "tasks"))
     sp.add_argument("--repeats", type=int, default=1)
     sp.add_argument("--model", default=None, help=f"pin model for this batch ({', '.join(KNOWN_MODELS[:4])}...)")
+    sp.add_argument("--timeout-minutes", type=int, default=None,
+                    help="override every task spec's timeout_minutes (1-240), e.g. for slow free-tier models")
     sp.add_argument("--dry-run", action="store_true",
                     help="build ProcSpec + validate spec/driver wiring, no launch")
     sp.set_defaults(func=run_wrapper)

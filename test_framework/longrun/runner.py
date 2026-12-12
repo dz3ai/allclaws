@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import dataclasses
 from pathlib import Path
 
 from longrun import scoring
@@ -368,11 +369,17 @@ def run_grid(
     dry_run: bool = False,
     repeats: int = 1,
     model: str | None = None,
+    timeout_minutes: int | None = None,
 ) -> dict:
     """Run a (drivers × tasks × repeats) grid under the spend ceiling.
 
     Sequential per-platform (plan guardrail: no parallel burn). Every launch
     checks the ledger first; ceiling breach aborts the whole grid.
+
+    timeout_minutes: optional batch-wide override of each task spec's
+    timeout_minutes (1-240). Free-tier models can need more wall time than a
+    spec written for paid providers; the CI canary uses this instead of
+    editing the shared task spec.
     """
     results_root = results_root or DEFAULT_RESULTS_ROOT
     stamp = timestamp()
@@ -387,6 +394,10 @@ def run_grid(
     for repeat in range(1, max(1, repeats) + 1):
         for task_id in task_ids:
             spec = load_spec(tasks_root / task_id / "spec.json")
+            if timeout_minutes is not None:
+                if not 1 <= int(timeout_minutes) <= 240:
+                    raise ValueError(f"timeout_minutes {timeout_minutes} out of range 1-240")
+                spec = dataclasses.replace(spec, timeout_minutes=int(timeout_minutes))
             for driver_name in drivers:
                 ok, why = ledger.check_run_allowed(spec.cost_cap_usd)
                 if not ok:
