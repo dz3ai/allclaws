@@ -1,10 +1,27 @@
-# Latest Updates: Personal AI Agent Ecosystem (through November 2026)
+# Latest Updates: Personal AI Agent Ecosystem (through December 2026)
 
 English | **[中文](LATEST_UPDATES.zh-CN.md)**
 
-> Tracking major changes across 10 claw ecosystem platforms, 16 external frameworks, 3 CLI coding agents, and 1 human digital twin platform — 30 Tier-1 platforms after the Q4 2026 governance review (archived and demoted platforms are listed in the historical appendix of [platform_comparison.md](../architecture/platform_comparison.md)). November 2026 platform movement and benchmark findings come first, followed by the standing per-platform reference, which is unchanged since the previous revision of this page (August 20, 2026).
+> Tracking major changes across 10 claw ecosystem platforms, 16 external frameworks, 3 CLI coding agents, and 1 human digital twin platform — 30 Tier-1 platforms after the Q4 2026 governance review (archived and demoted platforms are listed in the historical appendix of [platform_comparison.md](../architecture/platform_comparison.md)). December mid-month and November 2026 platform movement and benchmark findings come first, followed by the standing per-platform reference, which is unchanged since the previous revision of this page (August 20, 2026).
 
 ---
+## 2026-12
+
+_Updated on 2026-12-12_ (mid-month run; window Dec 1 → Dec 12)
+
+**Coverage.** Mid-month run of the submodule tracker across the 7 tracked projects ([weekly digest](reports/weekly/2026-12-12-submodule-weekly.md), per-project reports `reports/<project>_2026-12.md`). MaxClaw left the tracked set after the Q4 governance review. The Chinese version of this page is not yet synced for this section.
+
+**Key Findings:**
+
+- **OpenClaw** — 4,895 commits (~408/day, 139 contributors) and **12 stable tags in 12 days**: `v2026.12.1` → `.10` (+ `.6-1`), about one per day through Dec 12, plus an October-line backport `v2026.10.35` and betas `v2026.12.9-beta.1`–`.3`, `v2026.12.12-beta.1`. The recommended ChatGPT model moved to **GPT-6.3 Astra**, with Astra Persistent reasoning across runtimes; the security-audit stream matured (self-suppression warnings, dangerous HTTP tool aliases flagged, loopback binds classified); iOS/sidebar work targeted large conversation lists. Notable reversal: `test` commits fell 761 → 185 while `fix` rose 2,754 → 3,638.
+- **NanoBot** — 260 commits and **`v0.5.0`** (Dec 7), the first minor since `v0.4.2`: a WebUI redesign wave (liquid glass, Git-History Trajectory reasoning shell, project-grouped active chats, conversation search), **GPT-6.3 Astra reasoning** in the OpenAI and Codex providers, ACP stdio clients, agent-managed session-local triggers, Russian i18n.
+- **ZeroClaw** — 260 commits, no tag: install-integrity fixes (SHA256SUMS anchored to exact asset filenames), `glob_search` allowed-root gating extended to `~/` and drive letters, OIDC refresh grants handed off at device enrollment, built-in skills gated behind runtime profiles, Sofya opt-in web search.
+- **NanoClaw** — 11 commits, quiet: **CVE-2026-137199** fixed via cross-spawn 7.0.6 → 7.1.2, and **Codex 0.177.1 pinned so ChatGPT logins can use GPT-6.3 Astra** (up from 0.169.0/GPT-6.2).
+- **GoClaw** — resumed after 12 days of silence: 71 commits on `dev` and **62 betas** (`v3.15.0-beta.251` → `.312`), topped by a security-hardening sweep (cloud-metadata-address blocking, provider/STT/Slack/TTS secret masking, Authorization-header redaction, ACP workspace-boundary symlink resolution, tenant-admin gates) and heavy provider churn (gemini-2.0-flash defaults retired, MiniMax M4/H3, DashScope video/TTS).
+- **IronClaw / ClawTeam** — dormant; no commits this window.
+
+---
+
 ## 2026-11
 
 _Updated on 2026-12-01_

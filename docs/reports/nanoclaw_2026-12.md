@@ -1,91 +1,54 @@
 # NanoClaw - Lightweight Python Agent - Update Report
 
-**Generated:** 2026-12-01 23:29:53
-**Tracking Period:** 2026-11-20 to 2026-12-01
+**Generated:** 2026-12-12 23:15:17
+**Tracking Period:** 2026-12-01 to 2026-12-12
 
 ## Recent Commits
 
-### agent-images: v2026.11.0 -> v2026.11.0-20261130T0209 (#4592)
-- **Date:** 2026-12-01
-- **Author:** nanoclaw-image-refresh[bot]
-- **Commit:** 2867883a4b4b09f72614a620318d213542c50c50
-### chore(deps): bump @clack/core to 1.6.0 and @clack/prompts to 1.9.0 together (#4557)
-- **Date:** 2026-12-01
+### fix(add-codex): pin Codex 0.177.1 so ChatGPT logins can use GPT-6.3 Astra (#4670)
+- **Date:** 2026-12-11
 - **Author:** glifocat
-- **Commit:** 0378e942bba92e665b6927bdc399746d6cde233b
-### chore(deps-dev): bump the agent-runner-dev group across 1 directory with 2 updates (#4274)
-- **Date:** 2026-12-01
-- **Author:** dependabot[bot]
-- **Commit:** dcca092c0a4ece90c1c6c86df7350f5ed47953ab
-### chore(deps): bump actions/checkout from 4.4.0 to 7.0.1 (#4308)
-- **Date:** 2026-11-27
-- **Author:** dependabot[bot]
-- **Commit:** 6b57f87f8871d8a908d8d5b90b7c5abe176b0b8e
-### test(agent-runner): accept a numeric signalCode from @types/bun 1.4 (#4562)
-- **Date:** 2026-11-26
+- **Commit:** eab515915d922f7d9ae3d9d70af8bb6cdfa45e18
+### fix(update): create the backup tag with tag.gpgSign disabled (#4567)
+- **Date:** 2026-12-11
 - **Author:** glifocat
-- **Commit:** 310f739b4351d7a1148b28b4933691eb6248ab69
-### fix(update): say where a detached HEAD is and how to fix it (#4527)
-- **Date:** 2026-11-26
+- **Commit:** 5867425df1226049876978930ced5246b895c3c9
+### fix(setup): count a webhook Slack as set up in verify (#4288)
+- **Date:** 2026-12-11
 - **Author:** glifocat
-- **Commit:** addb00f14df626ab6299034c1f43b8717c5b8fd0
-### Replace nanoclaw-favicon.png with the cropped mascot on a pale tile (3c) (#4424)
-- **Date:** 2026-11-26
+- **Commit:** 21523f92a672c012cbbf1c95c9f0714391d99892
+### test(release): run the release target guard without the developer's git config (#4618)
+- **Date:** 2026-12-11
+- **Author:** Ed Harrod
+- **Commit:** 0c8a7cb35e6d2ff55ea38fc2d5974f0f2e2ac63f
+### test(group-skills): pin the fixture file mode so the copy test is umask-independent (#4091)
+- **Date:** 2026-12-11
+- **Author:** Tim Chopoorian
+- **Commit:** fa3b6a7c7b34ddf5c2a0e24efc9ae7129ed49c86
+### test(stale): pin the web-flow branch to the author date (#4146)
+- **Date:** 2026-12-11
 - **Author:** glifocat
-- **Commit:** 17601cf24939020a0739c1ee99dffca60bb834de
-### agent-images: v2026.11.0 -> v2026.11.0-20261125T0659 (#4571)
-- **Date:** 2026-11-26
-- **Author:** nanoclaw-image-refresh[bot]
-- **Commit:** 9c5467db788272eb5ac6ddbd2c08824535c3ed33
-### chore(deps-dev): bump typescript from 5.9.3 to 6.0.3 (#4284)
-- **Date:** 2026-11-24
-- **Author:** dependabot[bot]
-- **Commit:** 9774cb596a32039d9464d78174ec5ed9531a9898
-### chore(deps-dev): bump the dev-minor-patch group across 1 directory with 6 updates (#4532)
-- **Date:** 2026-11-24
-- **Author:** dependabot[bot]
-- **Commit:** 5f06b882d4deb1ff5d1db38772f73a4bd1327999
-### chore(deps): bump @anthropic-ai/sdk in /container/agent-runner (#4546)
-- **Date:** 2026-11-24
-- **Author:** dependabot[bot]
-- **Commit:** f2dba70da8e2f9d632f20442f816b45b281c5e22
-### chore(deps): bump @anthropic-ai/claude-agent-sdk (#4545)
-- **Date:** 2026-11-24
-- **Author:** dependabot[bot]
-- **Commit:** 5c4f45ba65b295d598dce23bd186c877bbf01e26
-### chore(deps): bump better-sqlite3 from 13.0.3 to 13.2.0 (#4547)
-- **Date:** 2026-11-24
-- **Author:** dependabot[bot]
-- **Commit:** 89cba3691d58b4d292a168a3c1f90304a1a4b21a
-### fix(setup): default the product-email question to no (#4376)
-- **Date:** 2026-11-24
-- **Author:** glifocat
-- **Commit:** 85d2f22c1cfff9acd2509589bde66141406d7087
-### fix(cli): add-mount --rw, so a read-write mount is expressible (--ro is currently a no-op) (#3742)
-- **Date:** 2026-11-24
-- **Author:** Steve Lambert
-- **Commit:** cd78eebc6a2d0e3bd614ded9c485433363cf01b5
-### fix(add-onecli): fail setup when gateway readiness rejects (#4434)
-- **Date:** 2026-11-22
-- **Author:** 周星星同学
-- **Commit:** 53099d281f894521049e3930ee9e56d0dad7c1cf
-### chore(deps): bump yaml from 2.9.0 to 2.9.1 (#4311)
-- **Date:** 2026-11-21
-- **Author:** dependabot[bot]
-- **Commit:** 80ce34aa2780d3f6f9525551452271af0eddfcdb
-### chore(deps): bump pnpm/action-setup (#4401)
-- **Date:** 2026-11-21
-- **Author:** dependabot[bot]
-- **Commit:** 58b77b060ca67b738e7420d31e16d1ce345a662d
-### agent-images: v2026.11.0 -> v2026.11.0-20261121T0916 (#4520)
-- **Date:** 2026-11-21
-- **Author:** nanoclaw-image-refresh[bot]
-- **Commit:** 080bd780981342f0567da7be424821ee7edb4a1b
-### ci(verify-agent-image): skip the size check when the old image can't be read (#4514)
-- **Date:** 2026-11-21
-- **Author:** glifocat
-- **Commit:** 4b8427ab21f2a059e9857b15c2ffd1d26a417529
-... and more (showing recent 20 commits)
+- **Commit:** 8b35bb66354bf655e659ce37a76cd1159f8c9f84
+### feat(router): add restrict-only per-wiring engagement gate (#4654)
+- **Date:** 2026-12-08
+- **Author:** amit-shafnir
+- **Commit:** 0a94186254c43887db465f2707d8401d42973860
+### fix(cross-session-context): carry platformMessageId on live sibling echoes (#4653)
+- **Date:** 2026-12-08
+- **Author:** amit-shafnir
+- **Commit:** 3530f76ff0dcffe9ebd5a287b16ef95b7059ea1d
+### fix(router): silently drop denied admin slash commands when not waking (#4655)
+- **Date:** 2026-12-08
+- **Author:** amit-shafnir
+- **Commit:** ac8880b976f3ffb8fdebc8bb3c81a10fe50ae462
+### fix(permissions): skip user upsert in name-prompt interceptor when no prompt matches (#4652)
+- **Date:** 2026-12-08
+- **Author:** amit-shafnir
+- **Commit:** 83a1b5ed511d7b5355ecd61708ad43cf2d1303fd
+### chore(deps): bump cross-spawn 7.0.6 -> 7.1.2 (CVE-2026-137199) (#4630)
+- **Date:** 2026-12-03
+- **Author:** Moshe Krupper
+- **Commit:** 7189cc58ef24e10c12734b7a466093ebd0bbd22a
 
 ## Recent Releases
 
@@ -107,8 +70,6 @@
 
 ## Documentation Updates
 
-- **.claude/skills/add-rtk/SKILL.md** - Updated: 2026-11-24
-- **docs/SECURITY.md** - Updated: 2026-11-24
-- **RELEASING.md** - Updated: 2026-11-20
-- **CHANGELOG.md** - Updated: 2026-11-20
-- **README.md** - Updated: 2026-11-20
+- **.claude/skills/add-codex/SKILL.md** - Updated: 2026-12-11
+- **docs/setup-wiring.md** - Updated: 2026-12-11
+- **docs/api-details.md** - Updated: 2026-12-08

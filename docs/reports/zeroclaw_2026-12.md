@@ -1,90 +1,90 @@
 # ZeroClaw - Zero-dependency Agent - Update Report
 
-**Generated:** 2026-12-01 23:34:00
-**Tracking Period:** 2026-11-20 to 2026-12-01
+**Generated:** 2026-12-12 23:19:06
+**Tracking Period:** 2026-12-01 to 2026-12-12
 
 ## Recent Commits
 
-### refactor(parser): share incremental response parsing outside runtime (#12445)
-- **Date:** 2026-12-01
-- **Author:** Cherilyn Buren
-- **Commit:** 631ca8f853b03e88644bc76eb66ebbed16347c3d
-### docs(runtime): propose bounded Qwen video policy exception (#12671)
-- **Date:** 2026-12-01
-- **Author:** wenhaozhao
-- **Commit:** 83a9415b7e16f07dde25e0615999dcead7c86f87
-### fix(sop): seed cross-agent step channel handles (#12060)
-- **Date:** 2026-12-01
-- **Author:** lighthouse
-- **Commit:** 1cc2db3352f21461f0a3524981d4648eab3e997b
-### feat(providers): add bf16.ai model provider (#12696)
-- **Date:** 2026-12-01
-- **Author:** Fiend Saws
-- **Commit:** a544b22bfd13d982610ff482bf2ed72d7f79e214
-### docs(providers): document KiloCLI credential migration (#12829)
-- **Date:** 2026-12-01
-- **Author:** JordanTheJet
-- **Commit:** b5070413afd358827c847dba26bb45c28955b568
-### docs(release): list all three release approval gates (#12826)
-- **Date:** 2026-12-01
-- **Author:** JordanTheJet
-- **Commit:** 4078b6f61e01b351345dab031bd21cb1447cee1b
-### fix(channels): keep a route's API key with its route selection (#12701)
-- **Date:** 2026-12-01
-- **Author:** JordanTheJet
-- **Commit:** 3cd3c6864dbb8e7ec27fe5211af2fcde379b3546
-### refactor(core): delete source files no crate compiles (#12615)
-- **Date:** 2026-12-01
-- **Author:** JordanTheJet
-- **Commit:** 8e8620efcd73c792d921870eacc145fe47076b6d
-### fix(providers): carry the paired tool name on recovered tool results (#12704)
-- **Date:** 2026-12-01
-- **Author:** SwenChan
-- **Commit:** 814f008fdc4727db5dbd59304a6d2c483b1fd95c
-### feat(api): distinguish literal text and opaque conversation file references (#12821)
-- **Date:** 2026-12-01
-- **Author:** JordanTheJet
-- **Commit:** b9ae2dd92b584627a38bb6712ace15987b4eaef1
-### feat(api): validate stream-scoped cursors for session replay (#12820)
-- **Date:** 2026-12-01
-- **Author:** JordanTheJet
-- **Commit:** 7a7d233844b70b1d135e79ac03735c44749d95e3
-### fix(tools): refuse undeclared delegate arguments (#12679)
-- **Date:** 2026-12-01
-- **Author:** JordanTheJet
-- **Commit:** 7935c75520abd3c93028138d61739d2630af08a6
-### docs(runtime): record the MCP OAuth entry-posture exception (#12564)
-- **Date:** 2026-12-01
-- **Author:** Bohdan Chubuk
-- **Commit:** 23ec112ad0472dafaa19f151f4c7d8ee93b7070f
-### refactor(providers): centralize capability contracts and implementations (#12444)
-- **Date:** 2026-12-01
-- **Author:** Cherilyn Buren
-- **Commit:** 9483196e078244ad911f11812e67431b521cf03d
-### feat(tools): add Parallel as an opt-in web search provider (#12406)
-- **Date:** 2026-12-01
-- **Author:** George Pickett
-- **Commit:** 89f1a9b69dcb96b47c107bf4fe40f504c5ee388f
-### fix(parser): keep quoted close tags inert on closed and unclosed tool_call wrappers (#12787)
-- **Date:** 2026-11-30
+### fix(install): anchor SHA256SUMS lookup to exact asset filename (#12953)
+- **Date:** 2026-12-12
 - **Author:** Tidux
-- **Commit:** 4b3e1d8466afe707c4ada9e8b594cdb78cb09056
-### fix(security): enforce DNS-pinned direct transport on multimodal/LinkedIn, validate browser goto, ha
-- **Date:** 2026-11-30
+- **Commit:** df0243849a40ebf479281244927eee74549d4c1e
+### docs(runtime): propose ADR-016 placement for the OIDC refresh initializer (#13278)
+- **Date:** 2026-12-11
 - **Author:** Tidux
-- **Commit:** a494b7057c22b377e228f5eeab7fbd7cc16f8086
-### fix(plugins): require distinct native-builder provenance before deserializing .cwasm (#12789)
-- **Date:** 2026-11-30
+- **Commit:** 096ad0d384429db330bf25bfd801cade6e97eabb
+### docs(runtime): record approved OpenAI thinking exception (#12057)
+- **Date:** 2026-12-11
+- **Author:** Vadim Belman
+- **Commit:** 1c22f8152b98e4c753976e74c24cb17d9f70805d
+### fix(tools): apply the glob_search allowed-root gate to ~/ and drive-letter patterns (#13120)
+- **Date:** 2026-12-11
+- **Author:** joalvaradon
+- **Commit:** fa6ca7c93210806b54e765a61f778d0d02719fa7
+### feat(zerocode): reopen open sessions when zerocode restarts (#11727)
+- **Date:** 2026-12-11
+- **Author:** Dan Gilles
+- **Commit:** 2c9421edc54ab7c0fa22e6d2dcb4096772973f61
+### fix(install): make dry-run feature validation honest (#13257)
+- **Date:** 2026-12-11
+- **Author:** Sanket Patel
+- **Commit:** 728828c41c2046c5caf65c5a8e2383d9a2370edd
+### feat(zerocode): show readable Config labels and full field details (#11501)
+- **Date:** 2026-12-11
+- **Author:** Dan Gilles
+- **Commit:** 8042bcf32b543257ad9c94b3ca9a48196c5d491a
+### feat(tools): add Sofya as an opt-in web search provider (#13256)
+- **Date:** 2026-12-11
+- **Author:** Yusuf Gürdoğan
+- **Commit:** 1ba3d6b855e30a2e23d86fdc1b11f43d7d34794e
+### feat(runtime): show a foreground delegate's tool calls in the parent turn (#11730)
+- **Date:** 2026-12-11
+- **Author:** Dan Gilles
+- **Commit:** 4fe0cced0f92d7d130fbca06142229fb83ca739f
+### feat(zerocode): confirm config deletion and reset (#11510)
+- **Date:** 2026-12-11
+- **Author:** Dan Gilles
+- **Commit:** 0ae5995e72c1ad80e437039feff213a7b99fa5d4
+### feat(gateway): hand off OIDC refresh grants during device enrollment (#13265)
+- **Date:** 2026-12-11
 - **Author:** Tidux
-- **Commit:** 2bc8bccb90e0c32e1b3f0ad894ec8e4f3d98c0fa
-### feat(plugins): add host-mediated agent wake dispatch (dispatch.wake) (#12440)
-- **Date:** 2026-11-30
-- **Author:** Tidux
-- **Commit:** b1ba4786f9e833feeedce4db2b06001681662f91
-### fix(memory): forward ScannedMemory::store_with_options_and_agent and verify SQLite/Postgres deletion
-- **Date:** 2026-11-30
-- **Author:** Tidux
-- **Commit:** 5389e8d28ddcc1fb3a518fcd089de54e1945fb96
+- **Commit:** 1f3f3cca4689c686c11c6410d6b4b826c2dd632f
+### feat(skills): leave the built-in skills out unless a runtime profile turns them on (#13203)
+- **Date:** 2026-12-11
+- **Author:** JordanTheJet
+- **Commit:** 23d4bbf035bf807259ebe32d1d7b5a0463b665c7
+### docs(runtime): record the repeated-call closeout exception for #11868 (#12265)
+- **Date:** 2026-12-10
+- **Author:** CastelloBrancoTecnologia
+- **Commit:** ced7fdb91557148ae5471e453d7caece72c0a101
+### ci(landlock): pin tests to Ubuntu 24.04 (#13245)
+- **Date:** 2026-12-10
+- **Author:** CastelloBrancoTecnologia
+- **Commit:** 8071131118ff79592ec1434090d9750eac600e62
+### fix(tools): bound every web_search provider's response body (#13236)
+- **Date:** 2026-12-10
+- **Author:** mov-xound-glitch
+- **Commit:** 3c0f2b5c49e81c38b97885f89e1f0da536c72093
+### fix(providers): honor configured Gemini timeout_secs (#13229)
+- **Date:** 2026-12-10
+- **Author:** Leon-SK668
+- **Commit:** d817e2964a3b25cd417a9d19d17f3c3a5dd6a9f2
+### feat(gateway): give dashboard conversations generated topic titles (#13174)
+- **Date:** 2026-12-10
+- **Author:** JordanTheJet
+- **Commit:** 61d8a1addc57f03ad4eff53037850b85e6624550
+### fix(providers): honor Telnyx runtime proxy, timeout_secs, and positive max_tokens (#13227)
+- **Date:** 2026-12-10
+- **Author:** Leon-SK668
+- **Commit:** f9a5b28b720b10a448a3fa5cd618ae68c203df5e
+### fix(channels): handle WebSocket pings and silent stalls in DingTalk Stream listener (#13226)
+- **Date:** 2026-12-10
+- **Author:** Alix-007
+- **Commit:** b57e1d9f752fd294576ec7070d963f112434e021
+### fix(providers): honor OVH custom endpoint, timeout, and max_tokens (#13222)
+- **Date:** 2026-12-10
+- **Author:** Leon-SK668
+- **Commit:** b9e5259b50efc6b69792cbb411faeb901d8f1088
 ... and more (showing recent 20 commits)
 
 ## Recent Releases
@@ -107,82 +107,66 @@
 
 ## Documentation Updates
 
-- **docs/book/src/SUMMARY.md** - Updated: 2026-12-01
-- **docs/book/src/architecture/response-parsing.md** - Updated: 2026-12-01
-- **crates/zeroclaw-runtime/AGENTS.md** - Updated: 2026-12-01
-- **docs/book/src/providers/catalog.md** - Updated: 2026-12-01
-- **docs/book/src/maintainers/ci-and-actions.md** - Updated: 2026-12-01
-- **docs/book/src/maintainers/release-runbook.md** - Updated: 2026-12-01
-- **docs/book/src/maintainers/labels.md** - Updated: 2026-12-01
-- **docs/book/src/agents/delegation.md** - Updated: 2026-12-01
-- **docs/book/src/architecture/provider-capabilities.md** - Updated: 2026-12-01
-- **docs/book/src/tools/overview.md** - Updated: 2026-12-01
-- **docs/book/src/_snippets/plugin-build-component.md** - Updated: 2026-11-30
-- **CHANGELOG-next.md** - Updated: 2026-11-30
-- **docs/book/src/_snippets/plugin-manifest-fields.md** - Updated: 2026-11-30
-- **docs/book/src/developing/plugin-protocol.md** - Updated: 2026-11-30
-- **docs/book/src/plugins/writing-a-tool-plugin.md** - Updated: 2026-11-30
-- **.gemini/style-guide.md** - Updated: 2026-11-30
-- **.github/workflows/README.md** - Updated: 2026-11-30
-- **.github/workflows/master-branch-flow.md** - Updated: 2026-11-30
-- **CONTRIBUTING.md** - Updated: 2026-11-30
-- **docs/book/src/contributing/testing.md** - Updated: 2026-11-30
-- **docs/book/src/getting-started/index.md** - Updated: 2026-11-30
-- **docs/book/src/getting-started/quickstart.md** - Updated: 2026-11-30
-- **docs/book/src/getting-started/zerocode.md** - Updated: 2026-11-30
-- **docs/book/src/maintainers/skills.md** - Updated: 2026-11-30
-- **docs/book/src/reference/feature-matrix.md** - Updated: 2026-11-30
-- **docs/dashboard-mcp-per-field-todo.md** - Updated: 2026-11-30
-- **docs/maintainers/excision-v0.8.0-incidents.md** - Updated: 2026-11-30
-- **docs/maintainers/excision-v0.8.0-line-count-report.md** - Updated: 2026-11-30
-- **docs/maintainers/utf8-truncation-audit-7828.md** - Updated: 2026-11-30
-- **docs/superpowers/plans/2026-09-21-zerocode-session-root-selection.md** - Updated: 2026-11-30
-- **docs/superpowers/specs/2026-09-21-zerocode-session-root-selection-design.md** - Updated: 2026-11-30
-- **memory/merge-notes-first_model_provider.md** - Updated: 2026-11-30
-- **tests/manual/telegram/testing-telegram.md** - Updated: 2026-11-30
-- **docs/book/src/channels/matrix.md** - Updated: 2026-11-30
-- **docs/book/src/security/authentication.md** - Updated: 2026-11-30
-- **docs/book/src/agents/filesystem.md** - Updated: 2026-11-30
-- **docs/book/src/agents/multi-agent-setup.md** - Updated: 2026-11-30
-- **docs/book/src/providers/openai-codex-subscription.md** - Updated: 2026-11-30
-- **docs/book/src/channels/overview.md** - Updated: 2026-11-30
-- **docs/book/src/channels/telegram.md** - Updated: 2026-11-30
-- **docs/book/src/architecture/config-lifecycle.md** - Updated: 2026-11-30
-- **docs/book/src/reference/env-vars.md** - Updated: 2026-11-30
-- **docs/book/src/channels/email.md** - Updated: 2026-11-30
-- **docs/book/src/providers/configuration.md** - Updated: 2026-11-30
-- **docs/book/src/zerocode/secure-transport.md** - Updated: 2026-11-29
-- **docs/book/src/setup/container.md** - Updated: 2026-11-29
-- **docs/book/src/channels/chat-others.md** - Updated: 2026-11-29
-- **docs/book/src/channels/social.md** - Updated: 2026-11-29
-- **.claude/skills/github-pr-review-session/SKILL.md** - Updated: 2026-11-26
-- **.claude/skills/pr-architecture-check/SKILL.md** - Updated: 2026-11-26
-- **.claude/skills/pr-architecture-check/references/arch-checklist.md** - Updated: 2026-11-26
-- **docs/book/src/architecture/logging.md** - Updated: 2026-11-26
-- **docs/book/src/developing/tool-inventory.md** - Updated: 2026-11-26
-- **docs/book/src/gateway/api.md** - Updated: 2026-11-26
-- **docs/book/src/zerocode/overview.md** - Updated: 2026-11-24
-- **docs/book/src/security/identity-providers.md** - Updated: 2026-11-24
-- **docs/book/src/architecture/runtime-composition.md** - Updated: 2026-11-24
-- **docs/book/src/architecture/runtime-state-and-persistence.md** - Updated: 2026-11-23
-- **docs/book/src/sop/syntax.md** - Updated: 2026-11-23
-- **docs/maintainers/audit-policy.md** - Updated: 2026-11-23
-- **docs/book/src/channels/mattermost.md** - Updated: 2026-11-23
-- **docs/book/src/zerocode/running.md** - Updated: 2026-11-23
-- **docs/book/src/ops/service.md** - Updated: 2026-11-23
-- **docs/book/src/hardware/raspberry-pi-setup.md** - Updated: 2026-11-23
-- **scripts/README.md** - Updated: 2026-11-23
-- **docs/book/src/sop/decision-models.md** - Updated: 2026-11-23
-- **docs/book/src/zerocode/remote.md** - Updated: 2026-11-23
-- **docs/book/src/providers/streaming.md** - Updated: 2026-11-23
-- **docs/book/src/tools/mcp.md** - Updated: 2026-11-23
-- **docs/book/src/developing/web.md** - Updated: 2026-11-23
-- **docs/book/src/contributing/rfcs.md** - Updated: 2026-11-21
-- **docs/book/src/channels/whatsapp.md** - Updated: 2026-11-21
-- **docs/book/src/architecture/decisions/ADR-017-inbound-authentication-and-principals.md** - Updated: 2026-11-21
-- **docs/book/src/architecture/decisions/index.md** - Updated: 2026-11-21
-- **.claude/skills/zeroclaw/SKILL.md** - Updated: 2026-11-21
-- **.claude/skills/zeroclaw/references/cli-reference.md** - Updated: 2026-11-21
-- **docs/book/src/getting-started/yolo.md** - Updated: 2026-11-21
-- **docs/book/src/philosophy/security-first.md** - Updated: 2026-11-21
-- **docs/book/src/security/model.md** - Updated: 2026-11-21
+- **crates/zeroclaw-runtime/AGENTS.md** - Updated: 2026-12-11
+- **docs/book/src/zerocode/config.md** - Updated: 2026-12-11
+- **docs/book/src/tools/overview.md** - Updated: 2026-12-11
+- **docs/book/src/architecture/rpc-socket.md** - Updated: 2026-12-11
+- **docs/book/src/architecture/decisions/ADR-017-inbound-authentication-and-principals.md** - Updated: 2026-12-11
+- **docs/book/src/tools/choosing-a-tool-set.md** - Updated: 2026-12-11
+- **docs/book/src/tools/skills.md** - Updated: 2026-12-11
+- **docs/book/src/maintainers/ci-and-actions.md** - Updated: 2026-12-10
+- **CHANGELOG-next.md** - Updated: 2026-12-10
+- **docs/book/src/developing/web.md** - Updated: 2026-12-10
+- **docs/book/src/gateway/web-dashboard.md** - Updated: 2026-12-10
+- **docs/book/src/SUMMARY.md** - Updated: 2026-12-10
+- **docs/book/src/providers/transcription.md** - Updated: 2026-12-10
+- **docs/book/src/gateway/api.md** - Updated: 2026-12-10
+- **docs/book/src/providers/catalog.md** - Updated: 2026-12-10
+- **docs/book/src/architecture/logging.md** - Updated: 2026-12-10
+- **docs/book/src/ops/observability.md** - Updated: 2026-12-10
+- **.github/workflows/README.md** - Updated: 2026-12-10
+- **docs/book/src/maintainers/labels.md** - Updated: 2026-12-10
+- **docs/book/src/sop/fan-in/amqp.md** - Updated: 2026-12-10
+- **docs/book/src/sop/fan-in/channel.md** - Updated: 2026-12-10
+- **docs/book/src/sop/fan-in/filesystem.md** - Updated: 2026-12-10
+- **docs/book/src/sop/fan-in/git.md** - Updated: 2026-12-10
+- **docs/book/src/sop/fan-in/manual.md** - Updated: 2026-12-10
+- **docs/book/src/sop/fan-in/mqtt.md** - Updated: 2026-12-10
+- **docs/book/src/sop/fan-in/overview.md** - Updated: 2026-12-10
+- **docs/book/src/setup/service.md** - Updated: 2026-12-10
+- **.claude/skills/squash-merge/SKILL.md** - Updated: 2026-12-10
+- **docs/book/src/channels/overview.md** - Updated: 2026-12-10
+- **docs/book/src/channels/telegram.md** - Updated: 2026-12-10
+- **docs/book/src/providers/custom.md** - Updated: 2026-12-10
+- **docs/book/src/agents/multi-agent-setup.md** - Updated: 2026-12-10
+- **docs/book/src/getting-started/index.md** - Updated: 2026-12-09
+- **docs/book/src/getting-started/switch-from-hermes.md** - Updated: 2026-12-09
+- **README.md** - Updated: 2026-12-09
+- **docs/book/src/reference/feature-matrix.md** - Updated: 2026-12-09
+- **docs/book/src/architecture/decisions/ADR-018-runtime-security-and-provenance.md** - Updated: 2026-12-09
+- **docs/book/src/architecture/request-lifecycle.md** - Updated: 2026-12-09
+- **docs/book/src/architecture/tool-execution-lifecycle.md** - Updated: 2026-12-09
+- **docs/book/src/channels/acp.md** - Updated: 2026-12-09
+- **docs/book/src/security/sandboxing.md** - Updated: 2026-12-09
+- **docs/book/src/agents/delegation.md** - Updated: 2026-12-09
+- **docs/book/src/tools/python-skills.md** - Updated: 2026-12-09
+- **docs/book/src/developing/plugin-protocol.md** - Updated: 2026-12-09
+- **docs/book/src/developing/how-plugins-work.md** - Updated: 2026-12-09
+- **docs/book/src/plugins/index.md** - Updated: 2026-12-09
+- **docs/book/src/security/model.md** - Updated: 2026-12-09
+- **docs/book/src/ops/eval-harness.md** - Updated: 2026-12-08
+- **.claude/skills/skill-creator/references/schemas.md** - Updated: 2026-12-08
+- **docs/book/src/setup/freebsd.md** - Updated: 2026-12-06
+- **docs/book/src/architecture/provider-routing-lifecycle.md** - Updated: 2026-12-06
+- **docs/book/src/architecture/config-lifecycle.md** - Updated: 2026-12-06
+- **docs/book/src/security/autonomy.md** - Updated: 2026-12-05
+- **docs/book/src/providers/configuration.md** - Updated: 2026-12-05
+- **docs/book/src/channels/matrix.md** - Updated: 2026-12-05
+- **AGENTS.md** - Updated: 2026-12-05
+- **docs/book/src/architecture/localization-catalog-lifecycle.md** - Updated: 2026-12-05
+- **docs/book/src/maintainers/docs-and-translations.md** - Updated: 2026-12-05
+- **docs/book/src/channels/email.md** - Updated: 2026-12-03
+- **wit/v0/README.md** - Updated: 2026-12-02
+- **docs/book/src/architecture/chat-call-inputs.md** - Updated: 2026-12-01
+- **docs/book/src/hardware/subsystem.md** - Updated: 2026-12-01
+- **docs/book/src/ops/cost-tracking.md** - Updated: 2026-12-01

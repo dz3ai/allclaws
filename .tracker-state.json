@@ -1,25 +1,25 @@
 {
-  "last_check": "2026-12-01",
+  "last_check": "2026-12-12",
   "projects": {
     "nanoclaw": {
-      "last_check": "2026-12-01",
-      "last_commit": "2867883a4b4b09f72614a620318d213542c50c50"
+      "last_check": "2026-12-12",
+      "last_commit": "eab515915d922f7d9ae3d9d70af8bb6cdfa45e18"
     },
     "nanobot": {
-      "last_check": "2026-12-01",
-      "last_commit": "149d2b8514f52066b38706ba83f2be16f90c1830"
+      "last_check": "2026-12-12",
+      "last_commit": "584e9909721f1c5e1f0054f05c7d3b6dbfb6ca13"
     },
     "zeroclaw": {
-      "last_check": "2026-12-01",
-      "last_commit": "631ca8f853b03e88644bc76eb66ebbed16347c3d"
+      "last_check": "2026-12-12",
+      "last_commit": "df0243849a40ebf479281244927eee74549d4c1e"
     },
     "goclaw": {
-      "last_check": "2026-11-20",
-      "last_commit": "5849a984275de546fd24c09d597a72d99325905c"
+      "last_check": "2026-12-12",
+      "last_commit": "44db942b7c769ac84efdd64ea0a6c10459e511d2"
     },
     "openclaw": {
-      "last_check": "2026-12-01",
-      "last_commit": "c2a8481d5ff400af9960590015e149cd76dea084"
+      "last_check": "2026-12-12",
+      "last_commit": "d9fce209dab0aefcf8b2a91345248967d3734e01"
     },
     "clawteam": {
       "last_check": "2026-12-01",
