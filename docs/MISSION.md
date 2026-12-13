@@ -34,7 +34,7 @@ A world where AI agent platforms are understood by their actual capabilities, no
 - **Claw Ecosystem (10):** OpenClaw, ClawTeam, GoClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
 - **External Frameworks (16):** SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, OpenFang, Kimi Code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, Qwen-Agent, browser-use
 - **CLI Coding Agents (3):** aider, copilot-cli, codex
-- **Human Digital Twin (1):** openhuman
+- **Personal AI Harness (1):** openhuman (tinyhumansai; local-first desktop harness — reclassified from the earlier "Human Digital Twin" label in the December 2026 audit)
 - **Agent Harnesses & Toolchains (7):** UltraWorkers (claw-code, oh-my-codex, clawhip, oh-my-openagent), HarnessX (Darwin Agent), OmniCoreAgent, Harmonist (GammaLab), SIA (hexo-ai), DeepSeek Harness (dsh), Pi
 
 **What We Cover:**
@@ -57,7 +57,7 @@ A world where AI agent platforms are understood by their actual capabilities, no
 
 ### On Platform Coverage
 
-We track both claw-ecosystem platforms (11) and significant external frameworks (13), plus CLI coding agents (5), a human digital twin platform (1), and 5 agent harness & toolchain ecosystems (UltraWorkers, HarnessX, OmniCoreAgent, Harmonist, SIA), to provide comprehensive ecosystem coverage. Our focus is on understanding architectural patterns, not promoting any specific implementation.
+We track both claw-ecosystem platforms (10) and significant external frameworks (16), plus CLI coding agents (3), a personal AI harness platform (1), and 7 agent harness & toolchain ecosystems (UltraWorkers, HarnessX, OmniCoreAgent, Harmonist, SIA, DeepSeek Harness, Pi), to provide comprehensive ecosystem coverage. Our focus is on understanding architectural patterns, not promoting any specific implementation.
 
 **Rationale:** The distinction between "claw" and "external" is historical, not qualitative. External frameworks like LangGraph and CrewAI represent industry standards that must be understood for complete ecosystem analysis.
 
@@ -158,7 +158,7 @@ Our architecture analysis comes from reading actual source code, not README file
 
 ### 4. Comprehensive Coverage
 
-30 platforms across both specialized claw ecosystem and major external frameworks, plus CLI coding agents and a human digital twin platform, provides unparalleled ecosystem visibility.
+30 platforms across both specialized claw ecosystem and major external frameworks, plus CLI coding agents and a personal AI harness platform, provides unparalleled ecosystem visibility.
 
 ---
 

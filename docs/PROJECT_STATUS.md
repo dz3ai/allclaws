@@ -2,7 +2,7 @@
 
 ## 总览
 - 仓库: dz3ai/allclaws (GitHub)
-- 平台数: **30** (10 Claw + 16 External + 3 CLI + 1 Digital Twin)——Q4 治理评审执行后；另有 Tier 2 的 MetaGPT 和 7 个 harness 生态
+- 平台数: **30** (10 Claw + 16 External + 3 CLI + 1 Personal AI Harness)——Q4 治理评审执行后；另有 Tier 2 的 MetaGPT 和 7 个 harness 生态
 - 最近提交: `774e2da` — post: fold in Oct 18 evening retry — ZeroClaw/OpenHuman/Reasonix highlights, 3 holdouts roll to next week
 - 分支: main
 - 本周动作: **三轮重试后 23/29 子模块完成同步** (15 个指针前进, 共吸收 ~4,400 个上游提交); 6 个受阻仓库的周报已全部补齐 (3 个远端历史 + 3 个 GitHub API 元数据), 但指针未前进
@@ -39,7 +39,7 @@
 - Tier 1 拆分为 1-S（28 个，submodule 支撑）/ 1-D（7 个，文档支撑）；平台数更正为 35
 
 ### 名额
-执行后 **30/35**（10 Claw + 16 External + 3 CLI + 1 Digital Twin）；Pi 准入后 31/35。腾出的名额是预算，不是义务。
+执行后 **30/35**（10 Claw + 16 External + 3 CLI + 1 Personal AI Harness）；Pi 准入后 31/35。腾出的名额是预算，不是义务。
 
 ### 下一步
 1. ~~执行移除~~ **已完成（2026-12-03）**：kimi-cli、AutoGen、Reasonix（driver 冻结）、MaxClaw、MetaGPT 降级各一个提交；`platform_comparison.md`（EN+ZH）新增历史附录
@@ -98,7 +98,7 @@
 4. 🟢 CI 未在本轮查询 (上次 08-01 全绿)
 
 ## 关键文件
-- test_framework/config.json — 34 platforms 配置
+- test_framework/config.json — 30 platforms 配置（supported_platforms=30）
 - .github/workflows/benchmark-suite.yml — CI workflow (Mon-Fri daily, Sat weekly, Sun submodule updates)
 - architecture/platform_comparison.md — 平台对比矩阵
 - docs/ROADMAP.md — 路线图 (10/12 完成)

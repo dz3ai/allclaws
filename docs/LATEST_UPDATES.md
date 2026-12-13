@@ -2,7 +2,7 @@
 
 English | **[中文](LATEST_UPDATES.zh-CN.md)**
 
-> Tracking major changes across 10 claw ecosystem platforms, 16 external frameworks, 3 CLI coding agents, and 1 human digital twin platform — 30 Tier-1 platforms after the Q4 2026 governance review (archived and demoted platforms are listed in the historical appendix of [platform_comparison.md](../architecture/platform_comparison.md)). December mid-month and November 2026 platform movement and benchmark findings come first, followed by the standing per-platform reference, which is unchanged since the previous revision of this page (August 20, 2026).
+> Tracking major changes across 10 claw ecosystem platforms, 16 external frameworks, 3 CLI coding agents, and 1 personal AI harness platform — 30 Tier-1 platforms after the Q4 2026 governance review (archived and demoted platforms are listed in the historical appendix of [platform_comparison.md](../architecture/platform_comparison.md)). December mid-month and November 2026 platform movement and benchmark findings come first, followed by the standing per-platform reference — corrected in the December 13, 2026 audit (openhuman reclassification, copilot-cli/codex claims, MCP table) and previously unchanged since the August 20, 2026 revision.
 
 ---
 ## 2026-12
@@ -201,15 +201,23 @@ _Source note: the Nov 18 post's headline gives the local tier as 40/40, but its 
 
 ---
 
+## Non-Tracked Submodules
+
+**18 of the 25 unique submodule-backed platforms sit outside the weekly tracker** (no tracker entry / no local remote refs): agent-zero, agentscope, browser-use, claw-ai-lab, eliza, hermes-agent, hiclaw, openhuman, praisonai, rocketride-server, plus the coding-agents checkouts (aider, codex, copilot-cli, reasonix [FROZEN pin], kimi-code, dify, openworker, qwen-agent). They get **no monthly entries** in this document, so their reference sections below can silently fossilize — the December 2026 audit found exactly that (openhuman miscategorized, copilot-cli/codex claims stale).
+
+**Policy (since the December 2026 audit):** at each monthly run, verify pins and versions for these via the GitHub API (`git ls-remote --tags`, releases) and refresh any reference section whose version or structure changed. `scripts/validate_platform_comparison.py` guards the entry-path and version claims made in `architecture/platform_comparison.md` (EN + ZH) — run it after every submodule pin bump.
+
+---
+
 ## OpenClaw
 
-**TypeScript | ~340K stars | v2026.4.x — May 2026**
+**TypeScript | ~340K stars | v2026.9.5 — December 2026 audit**
 
-**Status:** Foundation governance transition continues following creator's OpenAI joining
+**Status:** Active — governed by the OpenClaw Foundation (501(c)(3); "OpenAI is a donor, not an owner")
 
 ### Architecture Evolution
 - Channel plugin ecosystem expansion (WhatsApp, Discord, Teams, Matrix)
-- MCP integration via adapter pattern (not native)
+- MCP integration promoted to a core module (`src/mcp/`: channel-bridge, tools-serve, plugin-tools client)
 - Native app platform growth (iOS/Android/macOS)
 
 ### New Features (April-May Highlights)
@@ -417,25 +425,25 @@ aider is an AI pair programming tool that works in your terminal, enabling devel
 
 ### copilot-cli
 
-**TypeScript | GitHub-native | v1.0.49 — May 2026**
+**Binary distribution (source not in-repo) | GitHub-native | v1.0.98 — December 2026 audit**
 
 **Status:** Active — GitHub's official CLI agent
 
 ### Overview
-copilot-cli is GitHub's Copilot-powered terminal agent that brings AI assistance directly to the command line. Built with ACP (Agent Communication Protocol) for structured interactions.
+copilot-cli is GitHub's Copilot-powered terminal agent that brings AI assistance directly to the command line. The tracked repo publishes documentation and an install.sh bootstrap only (no application source). Extensibility is MCP-first (GitHub's MCP server ships by default, plus LSP); the CLI can also expose itself as an Agent Client Protocol (ACP) server via `--acp`. (An earlier note expanded ACP as "Agent Communication Protocol" — incorrect; ACP is the Agent Client Protocol.)
 
 ### Key Features
 - **GitHub-native** — Deep integration with GitHub workflows
-- **ACP protocol** — Agent Communication Protocol for structured terminal interactions
+- **MCP-powered extensibility** — GitHub's MCP server ships by default; LSP support
+- **ACP server mode** — Optional `copilot --acp` (Agent Client Protocol)
 - **Terminal integration** — Works natively in shell environments
-- **GitHub ecosystem** — Leverages GitHub Copilot infrastructure
 
 ### Architecture
-- **Language:** TypeScript
+- **Language:** Binary distribution via install.sh (source not published in-repo)
 - **Entry Point:** CLI
-- **Architecture Pattern:** Terminal agent with ACP protocol
-- **MCP Status:** GitHub-native (ACP protocol)
-- **Deployment:** npm install
+- **Architecture Pattern:** Terminal agent with MCP extensibility (+ optional ACP server mode)
+- **MCP Status:** Adapter (MCP-first; ACP is an optional server mode)
+- **Deployment:** Shell bootstrap (`curl … | bash`), not npm
 
 ---
 
@@ -463,25 +471,26 @@ reasonix (DeepSeek-Reasonix) is a DeepSeek-native AI coding agent for the termin
 
 ## openhuman
 
-**Rust | Academic/Research | v0.53.49-staging — May 2026**
+**Rust | GPL-3.0 | v0.63.31 — December 2026 audit**
 
-**Status:** Active — Research platform
+**Status:** Active — early beta
 
 ### Overview
-openhuman is a Rust-based Human Digital Twin platform (人类数字孪生) designed for creating digital representations of humans for research and simulation purposes.
+openhuman (tinyhumansai) is a local-first personal AI harness: a persistent "brain" (Memory Tree + Obsidian auto-fetch), an orchestrator, and a deep researcher, shipped as a Tauri desktop app over a Rust Cargo workspace. (An earlier note described it as an academic "Human Digital Twin" simulation platform — that characterization did not match the repository and was corrected in the December 2026 audit.)
 
 ### Key Features
-- **Human Digital Twin** — Digital representation paradigm
-- **Rust-native** — High performance and memory safety
-- **Academic/research focus** — Scientific simulation and modeling
-- **Staging branch active** — Active development on staging
+- **Memory-first brain** — Memory Tree + Obsidian integration, 20-minute auto-fetch
+- **MCP-first integrations** — 5,000+ MCP servers, 100+ OAuth connectors, 90,000+ skills
+- **tinyflows + tinyagents** — workflow automation and graph execution engines
+- **Tauri desktop shell** — Linux GTK/WebKit build; CLI and TUI companions
 
 ### Architecture
-- **Language:** Rust
-- **Entry Point:** Application binary
-- **Architecture Pattern:** Digital twin simulation platform
-- **MCP Status:** N/A
-- **Deployment:** Local
+- **Language:** Rust (7-crate workspace: core/app/cli/tui/embed/rpc/tinyhumans)
+- **Entry Point:** openhuman-app (desktop), openhuman-cli, openhuman-tui
+- **Architecture Pattern:** Desktop-native personal agent harness (MCP-first)
+- **MCP Status:** Native
+- **Deployment:** Desktop (Tauri) + optional Docker
+- **Database:** SQLite (rusqlite; tinyflows-sqlite backend)
 
 ---
 
@@ -497,17 +506,17 @@ codex is OpenAI's lightweight coding agent that runs in your terminal. Built in 
 
 ### Key Features
 - **Rust-native** — High-performance implementation in Rust
-- **Sandboxed execution** — Safe code operations with isolation
+- **Sandboxed execution** — Layered OS sandboxing (Landlock/Seatbelt/Windows sandbox + exec policy)
 - **Lightweight** — Minimal footprint terminal agent
-- **OpenAI integration** — Optimized for OpenAI models (GPT-4, o-series)
+- **OpenAI integration** — GPT-5 family defaults in code (supersedes GPT-4o/o3/o4-mini); MCP support via codex-mcp/rmcp-client
 
 ### Architecture
-- **Language:** Rust
+- **Language:** Rust (`codex-rs` workspace)
 - **Entry Point:** CLI
 - **Architecture Pattern:** Terminal coding agent with sandboxed execution
-- **MCP Status:** None
+- **MCP Status:** Adapter (codex-mcp server + rmcp-client)
 - **Deployment:** Binary install
-- **LLM Support:** OpenAI (GPT-4, o-series)
+- **LLM Support:** OpenAI (GPT-5 family; earlier GPT-4o/o-series retained for compat)
 - **License:** Apache-2.0
 
 ---
@@ -751,8 +760,8 @@ Rocketride is a TypeScript-based agent server developed by nearai for the near.a
 | GoClaw | ~1.3K | Go | Adapter | Enterprise |
 | Nanobot | ~37K | Python | None | Personal |
 | NanoClaw | N/A | TypeScript | Resistant | Personal |
-| ClawTeam | ~884 | Python | None | Personal |
-| HiClaw | N/A | Go+Shell | Adapter | Enterprise |
+| ClawTeam | ~884 | Python | Adapter (server pkg) | Personal |
+| HiClaw | N/A | Py+Go+Shell | Adapter | Enterprise |
 | Hermes-Agent | N/A | Python | Native | Personal |
 | Claw-AI-Lab | N/A | Python | N/A | Academic |
 | SmolAgents | ~26.7K | Python | N/A | Personal |
@@ -762,16 +771,15 @@ Rocketride is a TypeScript-based agent server developed by nearai for the near.a
 | OpenAgents | N/A | TypeScript | N/A | Enterprise |
 | OpenFang | ~17.6K | Rust | Adapter | Personal |
 | aider | ~68K | Python | None | Personal |
-| copilot-cli | N/A | TypeScript | ACP | Personal |
-| openhuman | N/A | Rust | N/A | Academic |
-| Kimi CLI | ~8.8K | Python | ACP | Personal |
+| copilot-cli | N/A | Binary (install.sh) | MCP + ACP server | Personal |
+| openhuman | N/A | Rust | Native | Personal |
 | Kimi Code | ~1.4K | TypeScript | Native | Personal/Enterprise |
-| Codex CLI | ~86.9K | Rust | None | Personal |
-| AgentScope | ~25.8K | Python | N/A | Enterprise |
-| Eliza | N/A | TypeScript | N/A | Personal/Enterprise |
+| Codex CLI | ~86.9K | Rust | Adapter | Personal |
+| AgentScope | ~25.8K | Python | Native | Enterprise |
+| Eliza | N/A | TypeScript | Adapter | Personal/Enterprise |
 | Agent Zero | N/A | Python | N/A | Personal |
-| PraisonAI | N/A | Python | N/A | Personal/Enterprise |
-| Rocketride | N/A | TypeScript | N/A | Enterprise |
+| PraisonAI | N/A | Python | Adapter | Personal/Enterprise |
+| Rocketride | N/A | Python/C++ | Adapter | Enterprise |
 | OpenWorker | ~9.8K | Python/Rust | Native | Personal/Enterprise |
 | Dify | ~150K | TypeScript/Python | Native | Enterprise |
 | Qwen-Agent | ~16K | Python | Native | Personal/Enterprise |
@@ -779,7 +787,7 @@ Rocketride is a TypeScript-based agent server developed by nearai for the near.a
 
 ---
 
-*Last updated: November 26, 2026 (November section; the reference sections below are unchanged since the August 20, 2026 revision)*
+*Last updated: December 13, 2026 (December section + December audit corrections to the reference sections)*
 *Part of: AllClaws Personal AI Agent Ecosystem Research*
-*Platforms tracked: 35 (11 claw ecosystem + 18 external frameworks + 5 CLI coding agents + 1 human digital twin)*
-*Next update: December 2026*
+*Platforms tracked: 30 (10 claw ecosystem + 16 external frameworks + 3 CLI coding agents + 1 personal AI harness)*
+*Next update: January 2027*

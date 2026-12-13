@@ -1,8 +1,8 @@
 # 最新进展：个人 AI 代理生态系统（截至 2026 年 12 月）
 
-**[English](LATEST_UPDATES.md)** | 中文
+English | **[中文](LATEST_UPDATES.zh-CN.md)**
 
-> 追踪 10 个 claw 生态平台、16 个外部框架、3 个 CLI 编程代理和 1 个人类数字孪生平台的重大更新——Q4 2026 治理评审后共 30 个 Tier-1 平台（已归档与已降级的平台列于 [platform_comparison.zh-CN.md](../architecture/platform_comparison.zh-CN.md) 的历史附录）。2026 年 12 月与 11 月的平台动态与基准发现排在最前，其后是各平台的常设参考，这部分自本页上一版（2026 年 8 月 20 日）以来未变动。
+> 追踪 10 个 claw 生态平台、16 个外部框架、3 个 CLI 编程代理和 1 个个人 AI harness 平台的重大更新——Q4 2026 治理评审后共 30 个 Tier-1 平台（已归档与已降级的平台列于 [platform_comparison.md](../architecture/platform_comparison.md) 的历史附录）。2026 年 12 月与 11 月的平台动态与基准发现排在最前，其后是各平台的常设参考——已于 2026 年 12 月 13 日审计中更正（openhuman 重新分类、copilot-cli/codex 声明、MCP 对照表），此前自本页上一版（2026 年 8 月 20 日）以来未变动。
 
 ---
 
@@ -202,15 +202,23 @@ _数据说明：11 月 18 日文章的标题给出本地层 40/40，但把 `refa
 
 ---
 
+## 非跟踪子模块
+
+**25 个唯一 submodule 支撑平台中的 18 个不在每周 tracker 内**（无 tracker 条目/无本地 remote refs）：agent-zero、agentscope、browser-use、claw-ai-lab、eliza、hermes-agent、hiclaw、openhuman、praisonai、rocketride-server，以及 coding-agents 下的检出（aider、codex、copilot-cli、reasonix [FROZEN 钉选]、kimi-code、dify、openworker、qwen-agent）。它们在本文档中**没有月度条目**，因此下方的常设参考节可能悄然固化——2026 年 12 月审计发现的正是这种情况（openhuman 分类错误、copilot-cli/codex 声明过时）。
+
+**政策（自 2026 年 12 月审计起）：** 每次月度运行时，经 GitHub API（`git ls-remote --tags`、releases）核验这些平台的 pin 与版本，并刷新任何版本或结构发生变化的常设节。`scripts/validate_platform_comparison.py` 守护 `architecture/platform_comparison.md`（EN + ZH）中的入口路径与版本断言——每次 submodule pin 更新后运行。
+
+---
+
 ## OpenClaw
 
-**TypeScript | ~34 万星 | v2026.4.x — 2026 年 5 月**
+**TypeScript | ~34 万星 | v2026.9.5 — 2026 年 12 月审计**
 
-**状态：** 基金会治理过渡继续（创始人加入 OpenAI 后）
+**状态：** 活跃 — 由 OpenClaw 基金会治理（501(c)(3)；"OpenAI 是捐助者而非所有者"）
 
 ### 架构演进
 - 渠道插件生态系统扩展（WhatsApp、Discord、Teams、Matrix）
-- 通过适配器模式集成 MCP（非原生）
+- MCP 集成升级为核心模块（`src/mcp/`：channel-bridge、tools-serve、plugin-tools 客户端）
 - 原生应用平台增长（iOS/Android/macOS）
 
 ### 新功能（4-5 月亮点）
@@ -417,25 +425,25 @@ aider 是一个在终端中工作的 AI 结对编程工具，使开发者能够�
 
 ### copilot-cli
 
-**TypeScript | GitHub 原生 | v1.0.49 — 2026 年 5 月**
+**二进制分发（仓库内无源码） | GitHub 原生 | v1.0.98 — 2026 年 12 月审计**
 
 **状态：** 活跃 — GitHub 官方 CLI 代理
 
 ### 概述
-copilot-cli 是 GitHub 的 Copilot 驱动终端代理，将 AI 辅助直接带入命令行。使用 ACP（代理通信协议）实现结构化交互。
+copilot-cli 是 GitHub 的 Copilot 驱动终端代理，将 AI 辅助直接带入命令行。被跟踪仓库只发布文档与 install.sh 引导脚本（无应用源码）。扩展性以 MCP 优先（默认内置 GitHub 的 MCP server，另支持 LSP）；CLI 也可经 `copilot --acp` 以 Agent Client Protocol（ACP）服务器模式暴露自身。（早期条目把 ACP 展开为"代理通信协议"——不正确；ACP 是 Agent Client Protocol。）
 
 ### 关键特性
 - **GitHub 原生** — 深度集成 GitHub 工作流
-- **ACP 协议** — 代理通信协议实现结构化终端交互
+- **MCP 驱动的扩展性** — 默认内置 GitHub MCP server；支持 LSP
+- **ACP 服务器模式** — 可选 `copilot --acp`（Agent Client Protocol）
 - **终端集成** — 在 shell 环境中原生工作
-- **GitHub 生态** — 利用 GitHub Copilot 基础设施
 
 ### 架构
-- **语言：** TypeScript
+- **语言：** 经 install.sh 的二进制分发（仓库内无源码）
 - **入口：** CLI
-- **架构模式：** 终端代理 + ACP 协议
-- **MCP 状态：** GitHub 原生（ACP 协议）
-- **部署：** npm install
+- **架构模式：** 终端代理 + MCP 扩展性（+ 可选 ACP 服务器模式）
+- **MCP 状态：** 适配器（MCP 优先；ACP 为可选服务器模式）
+- **部署：** shell 引导脚本（`curl … | bash`），非 npm
 
 ---
 
@@ -463,25 +471,26 @@ reasonix（DeepSeek-Reasonix）是一个面向终端的 DeepSeek 原生 AI 编�
 
 ## openhuman
 
-**Rust | 学术/研究 | v0.53.49-staging — 2026 年 5 月**
+**Rust | GPL-3.0 | v0.63.31 — 2026 年 12 月审计**
 
-**状态：** 活跃 — 研究平台
+**状态：** 活跃 — 早期 beta
 
 ### 概述
-openhuman 是一个基于 Rust 的人类数字孪生平台（人类数字孪生），旨在创建人类的数字表示，用于研究和模拟。
+openhuman（tinyhumansai）是一个本地优先的个人 AI harness：持久"大脑"（Memory Tree + Obsidian 自动抓取）、编排器与深度研究者，以 Rust Cargo 工作区为底、Tauri 桌面应用为壳交付。（早期条目称其为学术性的"人类数字孪生"模拟平台——该定性与此仓库不符，已在 2026 年 12 月审计中更正。）
 
 ### 关键特性
-- **人类数字孪生** — 数字表示范式
-- **Rust 原生** — 高性能和内存安全
-- **学术/研究重点** — 科学模拟和建模
-- **Staging 分支活跃** — 在 staging 上积极开发
+- **记忆优先的大脑** — Memory Tree + Obsidian 集成，20 分钟自动抓取
+- **MCP 优先集成** — 5,000+ MCP 服务器、100+ OAuth 连接器、90,000+ 技能
+- **tinyflows + tinyagents** — 工作流自动化与图执行引擎
+- **Tauri 桌面壳** — Linux GTK/WebKit 构建；另有 CLI 与 TUI
 
 ### 架构
-- **语言：** Rust
-- **入口：** 应用程序二进制
-- **架构模式：** 数字孪生模拟平台
-- **MCP 状态：** N/A
-- **部署：** 本地
+- **语言：** Rust（7-crate 工作区：core/app/cli/tui/embed/rpc/tinyhumans）
+- **入口：** openhuman-app（桌面）、openhuman-cli、openhuman-tui
+- **架构模式：** 桌面原生个人代理 harness（MCP 优先）
+- **MCP 状态：** 原生
+- **部署：** 桌面（Tauri）+ 可选 Docker
+- **数据库：** SQLite（rusqlite；tinyflows-sqlite 后端）
 
 ---
 
@@ -497,17 +506,17 @@ codex 是 OpenAI 的轻量级编程代理，在终端中运行。使用 Rust 构
 
 ### 关键特性
 - **Rust 原生** — 高性能 Rust 实现
-- **沙箱执行** — 隔离环境中的安全代码操作
+- **沙箱执行** — 分层 OS 沙箱（Landlock/Seatbelt/Windows 沙箱 + 执行策略）
 - **轻量级** — 最小化终端代理足迹
-- **OpenAI 集成** — 为 OpenAI 模型（GPT-4、o 系列）优化
+- **OpenAI 集成** — 代码默认 GPT-5 家族（取代 GPT-4o/o3/o4-mini）；经 codex-mcp/rmcp-client 支持 MCP
 
 ### 架构
-- **语言：** Rust
+- **语言：** Rust（`codex-rs` 工作区）
 - **入口：** CLI
 - **架构模式：** 终端编程代理 + 沙箱执行
-- **MCP 状态：** 无
+- **MCP 状态：** 适配器（codex-mcp 服务器 + rmcp-client）
 - **部署：** 二进制安装
-- **LLM 支持：** OpenAI（GPT-4、o 系列）
+- **LLM 支持：** OpenAI（GPT-5 家族；早期 GPT-4o/o 系列保留兼容）
 - **许可：** Apache-2.0
 
 ---
@@ -751,8 +760,8 @@ Rocketride 是由 nearai 为 near.ai 平台开发的基于 TypeScript 的代理�
 | GoClaw | ~1300 | Go | 适配器 | 企业 |
 | Nanobot | ~3.7 万 | Python | 无 | 个人 |
 | NanoClaw | N/A | TypeScript | 抵制 | 个人 |
-| ClawTeam | ~884 | Python | 无 | 个人 |
-| HiClaw | N/A | Go+Shell | 适配器 | 企业 |
+| ClawTeam | ~884 | Python | 适配器（服务器包） | 个人 |
+| HiClaw (AgentTeams) | N/A | Py+Go+Shell | 适配器 | 企业 |
 | Hermes-Agent | N/A | Python | 原生 | 个人 |
 | Claw-AI-Lab | N/A | Python | N/A | 学术 |
 | SmolAgents | ~26.7 万 | Python | N/A | 个人 |
@@ -762,24 +771,23 @@ Rocketride 是由 nearai 为 near.ai 平台开发的基于 TypeScript 的代理�
 | OpenAgents | N/A | TypeScript | N/A | 企业 |
 | OpenFang | 约 17.6K | Rust | 适配器 | 个人 |
 | aider | 约 68K | Python | 无 | 个人 |
-| copilot-cli | N/A | TypeScript | ACP | 个人 |
-| openhuman | N/A | Rust | N/A | 学术 |
-| Kimi CLI | 约 8.8K | Python | ACP | 个人 |
+| copilot-cli | N/A | Binary（install.sh） | MCP + ACP 服务器 | 个人 |
+| openhuman | N/A | Rust | 原生 | 个人 |
 | Kimi Code | 约 1.4K | TypeScript | 原生 | 个人/企业 |
-| Codex CLI | 约 86.9K | Rust | 无 | 个人 |
-| AgentScope | 约 25.8K | Python | N/A | 企业 |
-| Eliza | N/A | TypeScript | N/A | 个人/企业 |
+| Codex CLI | 约 86.9K | Rust | 适配器 | 个人 |
+| AgentScope | 约 25.8K | Python | 原生 | 企业 |
+| Eliza | N/A | TypeScript | 适配器 | 个人/企业 |
 | Agent Zero | N/A | Python | N/A | 个人 |
-| PraisonAI | N/A | Python | N/A | 个人/企业 |
-| Rocketride | N/A | TypeScript | N/A | 企业 |
+| PraisonAI | N/A | Python | 适配器 | 个人/企业 |
+| Rocketride | N/A | Python/C++ | 适配器 | 企业 |
 | OpenWorker | 约 9.8K | Python/Rust | 原生 | 个人/企业 |
 | Dify | 约 15 万 | TypeScript/Python | 原生 | 企业 |
 | Qwen-Agent | 约 1.6 万 | Python | 原生 | 个人/企业 |
 | browser-use | 约 11 万 | Python | 原生（server）| 个人 |
 
 ---
-
-*最后更新：2026 年 8 月 20 日*
+ 
+*最后更新：2026 年 12 月 13 日（12 月动态 + 12 月审计对常设参考节的更正）*
 *所属：AllClaws 个人 AI 代理生态系统研究*
-*跟踪平台：35 个（11 个 claw 生态 + 18 个外部框架 + 5 个 CLI 编程代理 + 1 个人类数字孪生）*
-*下次更新：2026 年 9 月*
+*跟踪平台：30 个（10 个 claw 生态 + 16 个外部框架 + 3 个 CLI 编程代理 + 1 个个人 AI harness）*
+*下次更新：2027 年 1 月*

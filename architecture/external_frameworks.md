@@ -2,7 +2,7 @@
 
 **[中文](external_frameworks.zh-CN.md)** | English
 
-> **Note:** This document has been superseded by **[platform_comparison.md](platform_comparison.md)** — the unified architecture comparison covering all 20 platforms (13 claw ecosystem + 7 external frameworks) in a standardized format with cross-platform matrices. This file is retained for historical reference.
+> **Note:** This document has been superseded by **[platform_comparison.md](platform_comparison.md)** — the unified architecture comparison covering all 30 platforms (10 claw ecosystem + 16 external frameworks + 3 CLI coding agents + 1 personal AI harness) in a standardized format with cross-platform matrices. This file is retained for historical reference.
 
 > Analysis of major external AI agent frameworks tracked by AllClaws for ecosystem comparison. These frameworks represent industry standards and reference implementations that complement the claw ecosystem platforms.
 

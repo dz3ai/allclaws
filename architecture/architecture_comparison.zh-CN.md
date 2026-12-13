@@ -2,7 +2,7 @@
 
 **[English](architecture_comparison.md)** | 中文
 
-> **注意：** 本文档已被 **[platform_comparison.zh-CN.md](platform_comparison.zh-CN.md)** 取代 — 统一架构比较文档，以标准化格式涵盖全部 20 个平台（13 个 claw 生态 + 7 个外部框架），并包含跨平台比较矩阵。本文档保留作为历史参考。
+> **注意：** 本文档已被 **[platform_comparison.zh-CN.md](platform_comparison.zh-CN.md)** 取代 — 统一架构比较文档，以标准化格式涵盖全部 30 个平台（10 个 claw 生态 + 16 个外部框架 + 3 个 CLI 编程代理 + 1 个个人 AI harness），并包含跨平台比较矩阵。本文档保留作为历史参考。
 
 ---
 

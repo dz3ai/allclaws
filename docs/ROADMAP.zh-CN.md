@@ -16,7 +16,7 @@ AllClaws 的初期阶段对 34 个平台进行了编目并分析了其架构。2
 1. 代理在真实生产场景中如何失败？我们能否建立系统性的分类法？
 2. 协议战争如何塑造代理互操作性（MCP vs A2A vs 专有协议）？
 3. 运行代理系统的真实经济成本是什么——不仅是 API 成本，还有维护、审查和技术债务？
-4. 超越当前跟踪的 34 个平台，中国 AI 代理生态系统的全貌是什么？
+4. 超越当前跟踪的 30 个平台，中国 AI 代理生态系统的全貌是什么？
 
 ---
 
@@ -25,10 +25,10 @@ AllClaws 的初期阶段对 34 个平台进行了编目并分析了其架构。2
 ### 1. 完成统一平台比较
 
 **状态：** 已完成 ✅
-**目标：** 完成所有 34 个平台的架构文档
+**目标：** 完成所有 30 个平台的架构文档（以 Q4 2026 治理评审对账后的口径为准；本阶段启动时目录为 34–35 个平台）
 
 **交付成果：**
-- [x] `architecture/platform_comparison.md` — 所有 34 个平台的统一比较
+- [x] `architecture/platform_comparison.md` — 所有 30 个平台的统一比较
 - [x] 每个平台的标准格式（分类、架构、图表）
 - [x] 跨平台比较矩阵
 - [x] 中文翻译（`platform_comparison.zh-CN.md`）
@@ -36,8 +36,8 @@ AllClaws 的初期阶段对 34 个平台进行了编目并分析了其架构。2
 **范围：**
 - **Claw 生态（10 个）：** OpenClaw、ClawTeam、GoClaw、IronClaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、Hermes-Agent、Claw-AI-Lab
 - **CLI 编程代理（3 个）：** aider、copilot-cli、codex
-- **人类数字孪生（1 个）：** openhuman
-- **外部框架（15 个）：** SmolAgents、LangGraph、CrewAI、Swarms、OpenAgents、OpenFang、kimi-code、AgentScope、Eliza、Agent Zero、PraisonAI、Rocketride、OpenWorker、Dify、Qwen-Agent
+- **个人 AI Harness（1 个）：** openhuman
+- **外部框架（16 个）：** SmolAgents、LangGraph、CrewAI、Swarms、OpenAgents、OpenFang、kimi-code、AgentScope、Eliza、Agent Zero、PraisonAI、Rocketride、OpenWorker、Dify、Qwen-Agent、browser-use
 
 ### 2. MCP 生态系统深度分析
 
