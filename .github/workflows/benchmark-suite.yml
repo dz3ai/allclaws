@@ -196,7 +196,41 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Update all submodules
-        run: git submodule update --remote --recursive
+        run: |
+          set -e
+          # actions/checkout@v4 clones submodules with a fetch refspec limited
+          # to the pinned SHA, so `submodule update --remote` cannot resolve
+          # refs/remotes/origin/<branch> ("Unable to find refs/remotes/
+          # origin/main-v2 revision" — the job failed weekly on reasonix from
+          # 2026-09-22 to 2026-12-06). Widen the refspec and fetch branch
+          # heads explicitly before --remote.
+          git submodule foreach --recursive \
+            'git remote set-branches --add origin "*" && git fetch --depth=1 origin "+refs/heads/*:refs/remotes/origin/*"' || true
+
+          # Governance pins: submodules marked "frozen" in the branch map
+          # (e.g. reasonix — archived upstream 2026-11-12, pinned at 4d4700a
+          # for longrun-driver reproducibility) must never be bumped.
+          SKIP_RE='^/('$(jq -r '[.submodules | to_entries[] | select(.value.status == "frozen") | .key] | join("|")' docs/reports/submodule-branch-map.json)')/$'
+
+          FAILED=""
+          # NB: a `for` over command substitution, not a piped `while` — the
+          # piped form runs the loop in a subshell and FAILED would be lost.
+          for sm in $(git config -f .gitmodules --get-regexp '\.path$' | cut -d' ' -f2-); do
+            if echo "/$sm/" | grep -qE "$SKIP_RE"; then
+              echo "skip (frozen by governance): $sm"
+              continue
+            fi
+            echo "updating: $sm"
+            if git submodule update --remote --recursive -- "$sm"; then
+              continue
+            fi
+            echo "::warning::submodule update failed: $sm (branch renamed or remote unreachable — pin left as is)"
+            FAILED="$FAILED $sm"
+          done
+          if [ -n "$FAILED" ]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "> ⚠️ Submodule updates failed for:$FAILED — pins left unchanged." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Check for changes
         id: check
