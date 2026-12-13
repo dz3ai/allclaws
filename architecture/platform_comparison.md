@@ -1,21 +1,21 @@
-# Unified Platform Comparison: All 34 AI Agent Platforms
+# Unified Platform Comparison: All 30 AI Agent Platforms
 
 **[中文](platform_comparison.zh-CN.md)** | English
 
-> Standardized architecture comparison across all 35 platforms tracked by AllClaws — 11 claw ecosystem platforms, 18 external frameworks, 5 CLI coding agents, and 1 human digital twin platform. Updated August 2026.
+> Standardized architecture comparison across all 30 Tier-1 platforms tracked by AllClaws — 10 claw ecosystem platforms, 16 external frameworks, 3 CLI coding agents, and 1 personal AI harness platform. Updated December 2026 (counts reconciled to the Q4 2026 governance review).
 
 ---
 
 ## Overview
 
-This document provides a standardized, side-by-side architecture comparison of all 35 AI agent platforms tracked by the AllClaws research project. Each platform entry follows a uniform format covering classification, design principles, core architecture, and an architecture diagram (where available).
+This document provides a standardized, side-by-side architecture comparison of all 30 AI agent platforms tracked by the AllClaws research project. Each platform entry follows a uniform format covering classification, design principles, core architecture, and an architecture diagram (where available).
 
-The 35 platforms divide into four groups:
+The 30 platforms divide into four groups:
 
-- **Claw Ecosystem (11):** Platforms originating within or closely associated with the Claw/OpenClaw ecosystem.
-- **External Frameworks (18):** Industry-reference frameworks tracked for ecosystem comparison.
-- **CLI Coding Agents (4):** AI-powered terminal-based coding assistants (aider, copilot-cli, codex).
-- **Human Digital Twin (1):** Academic/research platform (openhuman).
+- **Claw Ecosystem (10):** Platforms originating within or closely associated with the Claw/OpenClaw ecosystem.
+- **External Frameworks (16):** Industry-reference frameworks tracked for ecosystem comparison.
+- **CLI Coding Agents (3):** AI-powered terminal-based coding assistants (aider, copilot-cli, codex).
+- **Personal AI Harness (1):** Desktop-native personal agent harness (openhuman).
 
 ### Key Cross-Cutting Patterns (August 2026)
 
@@ -41,19 +41,19 @@ The 35 platforms divide into four groups:
 
 | Field | Description | Examples |
 |-------|-------------|----------|
-| **Personal-Force-Multiplier** | Single user or small team; CLI-first; local deployment | OpenClaw, Nanobot, SmolAgents, ZeroClaw, NanoClaw, aider, copilot-cli, codex |
+| **Personal-Force-Multiplier** | Single user or small team; CLI-first; local deployment | OpenClaw, Nanobot, SmolAgents, ZeroClaw, NanoClaw, aider, copilot-cli, codex, openhuman |
 | **Enterprise-Automation** | Multi-user; cloud-deployed; governance focus | GoClaw, LangGraph, Swarms, HiClaw, CrewAI |
 | **Personal/Enterprise (Hybrid)** | Spans both paradigms | IronClaw |
-| **Academic** | Research and education focused | Claw-AI-Lab, openhuman |
+| **Academic** | Research and education focused | Claw-AI-Lab |
 
 ### By MCP Relationship
 
 | Status | Meaning | Examples |
 |--------|---------|----------|
-| **Native** | Framework built around MCP protocol | Hermes-Agent |
-| **Adapter** | MCP supported as integration layer | IronClaw, GoClaw, ZeroClaw, OpenClaw, HiClaw |
+| **Native** | Framework built around MCP protocol | Hermes-Agent, AgentScope, OpenWorker, openhuman |
+| **Adapter** | MCP supported as integration layer | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw, ClawTeam |
 | **Resistant** | Explicitly avoids MCP overhead | NanoClaw |
-| **None** | No MCP integration | ClawTeam, Nanobot |
+| **None** | No MCP integration | Nanobot |
 | **N/A** | Domain-specific; MCP not relevant | Claw-AI-Lab |
 
 ---
@@ -70,7 +70,7 @@ The 35 platforms divide into four groups:
 
 ### Overview
 
-OpenClaw is the foundational TypeScript CLI application for autonomous AI agents. It supports 37+ messaging channels, an extensive plugin ecosystem, and cross-platform deployment including mobile (iOS/Android). Foundation governance transition is ongoing following the creator's move to OpenAI.
+OpenClaw is the foundational TypeScript CLI application for autonomous AI agents. It supports 37+ messaging channels, an extensive plugin ecosystem, and cross-platform deployment including mobile (iOS/Android). Governance is settled under the OpenClaw Foundation (501(c)(3)); upstream describes OpenAI as "a donor, not an owner".
 
 ### Key Principles
 
@@ -83,10 +83,10 @@ OpenClaw is the foundational TypeScript CLI application for autonomous AI agents
 ### Core Architecture
 
 - **Language:** TypeScript (ESM)
-- **Entry Point:** CLI via `src/cli`
+- **Entry Point:** CLI via `src/cli` (+ `openclaw.mjs` bin)
 - **Architecture Pattern:** Single-agent with channel/plugin extensions
-- **Key Modules:** `src/provider-web.ts`, `src/infra`, `src/media`, channel modules (Telegram, Discord, Slack, Signal, iMessage, Web), extensions (MSTeams, Matrix, Zalo)
-- **MCP Status:** Adapter — via plugin extension, not native
+- **Key Modules:** `src/plugin-sdk` (provider-web-search/fetch and the plugin SDK), `src/infra`, `src/media`, `src/channels` (generic channel pipeline machinery), `src/mcp/` (core MCP module: channel-bridge, tools-serve, plugin-tools MCP client), channel products as extensions (`extensions/telegram`, `extensions/discord`, `extensions/slack`, `extensions/signal`, `extensions/imessage`, `extensions/msteams`, `extensions/matrix`, `extensions/zalo`, …)
+- **MCP Status:** Adapter — core `src/mcp/` module (no longer plugin-only)
 - **Deployment:** Cross-platform (Mac, Windows, Linux, iOS, Android)
 - **LLM Support:** Web provider
 - **Memory:** Not specified
@@ -99,19 +99,19 @@ OpenClaw is the foundational TypeScript CLI application for autonomous AI agents
 ```mermaid
 graph TD
     A[CLI Entry: src/cli] --> B[Commands: src/commands]
-    B --> C[Provider Web: src/provider-web.ts]
+    B --> C[Plugin SDK: src/plugin-sdk]
     B --> D[Infra: src/infra]
     B --> E[Media Pipeline: src/media]
-    B --> F[Channels: src/channels]
-    F --> G[Telegram]
-    F --> H[Discord]
-    F --> I[Slack]
-    F --> J[Signal]
-    F --> K[iMessage]
-    F --> L[Web]
+    B --> F[Channel Pipeline: src/channels]
     B --> M[Routing: src/routing]
+    B --> P[Core MCP: src/mcp]
     B --> N[Extensions: extensions/*]
-    N --> O[Plugins e.g. MSTeams, Matrix]
+    N --> G[Telegram]
+    N --> H[Discord]
+    N --> I[Slack]
+    N --> J[Signal]
+    N --> K[iMessage]
+    N --> O[MSTeams, Matrix, Zalo, ...]
 ```
 
 ---
@@ -139,14 +139,14 @@ ClawTeam is a multi-agent swarm coordination layer that transforms single AI age
 - **Language:** Python 3.10+
 - **Entry Point:** `clawteam` CLI
 - **Architecture Pattern:** Multi-agent (Leader-Worker)
-- **Key Modules:** Team lifecycle, agent spawning (tmux), task management, inter-agent messaging (inbox), monitoring dashboards, workspace management
-- **MCP Status:** None
+- **Key Modules:** Team lifecycle, agent spawning (tmux), task management, inter-agent messaging (inbox), monitoring dashboards, workspace management, MCP server package (`clawteam/mcp/`: server + tools)
+- **MCP Status:** Adapter — `clawteam/mcp/` exposes ClawTeam as an MCP server
 - **Deployment:** Local; optional ZeroMQ P2P for cross-machine
 - **LLM Support:** Agent-dependent (OpenClaw, Claude Code, Codex, Nanobot, Cursor)
 - **Memory:** JSON files under `~/.clawteam/`
 - **Database:** JSON files (file-based)
 - **Security:** Agent isolation via git worktrees
-- **Testing:** 453 tests pass
+- **Testing:** 705 test functions (December 2026 count; up from 453 in the August note)
 
 ### Architecture Diagram
 
@@ -182,7 +182,7 @@ graph TB
 
 ### Overview
 
-GoClaw is a multi-agent AI gateway deployed as a single Go binary (~25 MB) with zero runtime dependencies. It orchestrates agent teams, inter-agent delegation, and quality-gated workflows across 13+ LLM providers with full multi-tenant PostgreSQL isolation.
+GoClaw is a multi-agent AI gateway deployed as a single Go binary (~25 MB) with zero runtime dependencies. It orchestrates agent teams, inter-agent delegation, and quality-gated workflows across 20+ LLM providers with full multi-tenant PostgreSQL isolation (an SQLite-only build mode, `-tags sqliteonly`, compiles out the PostgreSQL dependency for lightweight deployments).
 
 ### Key Principles
 
@@ -190,19 +190,19 @@ GoClaw is a multi-agent AI gateway deployed as a single Go binary (~25 MB) with 
 - Multi-tenant PostgreSQL with per-user workspaces
 - Single binary deployment (~25 MB)
 - 5-layer production security defense
-- 13+ LLM providers with native Anthropic support
+- 20+ LLM providers with native Anthropic support
 
 ### Core Architecture
 
 - **Language:** Go 1.26
-- **Entry Point:** `cmd/goclaw/main.go`
+- **Entry Point:** root `main.go` (`cmd/` holds the ~110-file cobra command package)
 - **Architecture Pattern:** Multi-agent gateway with lane-based scheduler
-- **Key Modules:** gateway (WS + HTTP), agent loop (think-act-observe), providers (Anthropic native, OpenAI-compat), tool registry (fs, exec, web, memory, MCP), store (PostgreSQL), channels (Telegram, Feishu, Zalo, Discord, WhatsApp), scheduler (lane-based), skills (SKILL.md + BM25), memory (pgvector)
+- **Key Modules:** gateway (WS + HTTP), agent loop (think-act-observe), providers (Anthropic native, OpenAI-compat, 20+ total), tool registry (fs, exec, web, memory, MCP), store (PostgreSQL; SQLite-only build via `-tags sqliteonly`), channels (Telegram, Discord, Slack, WhatsApp, Feishu, Zalo, Facebook, Bitrix24, Pancake), scheduler (lane-based), skills (SKILL.md + BM25), memory (pgvector)
 - **MCP Status:** Adapter — stdio/SSE/streamable-http
 - **Deployment:** Binary + Docker (~50 MB Alpine)
-- **LLM Support:** 13+ providers
+- **LLM Support:** 20+ providers
 - **Memory:** PostgreSQL + pgvector (hybrid search)
-- **Database:** PostgreSQL 15+ (required)
+- **Database:** PostgreSQL 15+ (default; optional SQLite-only build mode)
 - **Security:** 5-layer defense — rate limiting, prompt injection, SSRF protection, shell deny, AES-256-GCM
 - **Testing:** `go test`, integration tests with race detector
 
@@ -249,58 +249,54 @@ graph TB
 
 **Classification:** Rust | Rapid growth | Personal/Enterprise (Hybrid)
 **Repository:** [github.com/nearai/ironclaw](https://github.com/nearai/ironclaw)
-**Status:** Active
+**Status:** Active (Reborn architecture; the December 2026 pin is the upstream main tip of 2026-09-10)
 
 ### Overview
 
-IronClaw is a Rust-based secure personal AI assistant with WASM sandboxing for tool execution and PostgreSQL for persistence. It is the most active claw platform with 8 releases in a single month, prioritizing data protection and self-expanding capabilities.
+IronClaw is a Rust-based secure personal AI assistant that prioritizes data protection and self-expanding capabilities. During 2026 the codebase completed a full engine migration: the v1 monolith and the later engine v2 were both removed in favor of the **Reborn Agent Architecture** — a 60+-crate Cargo workspace organized into 10 crate families (kernel, lanes, loop, substrates, domains, extensions, events, app, product, contracts), with a seven-layer dependency matrix enforced by `ironclaw_architecture_tests`. The `old_engine_v2` tag anchored at the tracked pin marks the retired engine line, not the current design.
 
 ### Key Principles
 
 - Security first with defense in depth
 - Your data stays yours (local, encrypted, no telemetry)
 - Self-expanding capabilities through dynamic tool building
-- Transparency by design (open source, auditable)
-- Capability-based permissions for WASM tools
+- Reborn crate architecture — layered dependency matrix enforced by architecture tests
+- Event-sourced state via the `ironclaw_event_*` crate family
 
 ### Core Architecture
 
-- **Language:** Rust
-- **Entry Point:** `src/main.rs`
-- **Architecture Pattern:** Single-agent with WASM sandboxing
-- **Key Modules:** agent orchestration, channels (REPL, HTTP, WASM), sandbox (WASM), orchestrator (Docker), safety (prompt injection defense), secrets (AES-256-GCM), database (PostgreSQL + pgvector)
-- **MCP Status:** Adapter — MCP servers alongside WASM tools
+- **Language:** Rust (Cargo workspace, 60+ crates in 10 families)
+- **Entry Point:** `crates/app/ironclaw_cli/src/main.rs` (workspace default member; the former root `src/` tree no longer exists)
+- **Architecture Pattern:** Single-agent on the Reborn architecture (kernel → lanes → loop), event-sourced
+- **Key Modules:** kernel/loop crates (agent orchestration), lanes (`ironclaw_wasm` WASM sandbox via wasmtime, `ironclaw_mcp`), substrates (PostgreSQL via deadpool/tokio-postgres; first-class libsql via `ironclaw_libsql_runtime`), extensions (registry/host/manager + Telegram, Slack, web-app packages), events (event sourcing), product crates (webui, OpenAI-compatible endpoint)
+- **MCP Status:** Adapter — dedicated MCP lane alongside WASM tools
 - **Deployment:** Cross-platform (Mac, Win, Linux)
 - **LLM Support:** Multi-provider (NEAR AI, OpenAI-compatible)
-- **Memory:** PostgreSQL with pgvector (full-text + vector)
-- **Database:** PostgreSQL 15+ (required)
-- **Security:** WASM sandbox with endpoint allowlisting, credential injection at host boundary, prompt injection defense, no telemetry
-- **Testing:** `cargo test`, integration tests with testcontainers
+- **Memory:** PostgreSQL or libsql with vector + full-text search
+- **Database:** PostgreSQL 15+ or libsql (SQLite-compatible)
+- **Security:** WASM sandbox with capability-based permissions, credential injection at the host boundary, prompt injection defense, no telemetry
+- **Testing:** `cargo test`, integration tests with testcontainers, architecture tests enforcing the crate dependency matrix
 
 ### Architecture Diagram
 
 ```mermaid
 graph TD
-    A[CLI Entry: main.rs] --> B[Bootstrap: bootstrap.rs]
-    B --> C[App: app.rs]
-    C --> D[Channels]
-    D --> D1[REPL]
-    D --> D2[HTTP Webhooks]
-    D --> D3[WASM Channels]
-    D --> D4[Web Gateway SSE/WS]
-    C --> E[Agent Loop]
-    E --> F[Router Intent Classification]
-    E --> G[Scheduler Parallel Jobs]
-    G --> I[Workers]
-    I --> J[Orchestrator]
-    J --> K[Docker Sandbox]
-    J --> L[Tool Registry]
-    L --> L1[Built-in Tools]
-    L --> L2[MCP Servers]
-    L --> L3[WASM Tools]
-    C --> M[Workspace Memory]
-    C --> N[Safety Layer]
-    C --> O[DB PostgreSQL pgvector]
+    A[CLI Entry: ironclaw_cli] --> B[App Crate]
+    B --> C[Kernel]
+    C --> D[Agent Loop]
+    D --> E[Lanes]
+    E --> F[WASM Sandbox: ironclaw_wasm]
+    E --> G[MCP Lane: ironclaw_mcp]
+    E --> H[Built-in Tools]
+    D --> I[Extensions: registry/host/manager]
+    I --> I1[Telegram]
+    I --> I2[Slack]
+    I --> I3[Web App]
+    D --> J[Substrates]
+    J --> J1[PostgreSQL]
+    J --> J2[libsql Runtime]
+    C --> K[Event Sourcing: ironclaw_event_*]
+    B --> L[Product: WebUI + OpenAI-compat]
 ```
 
 ---
@@ -308,49 +304,49 @@ graph TD
 ## NanoClaw
 
 **Classification:** TypeScript (Node.js) | Docker Partnership | Personal-Force-Multiplier
-**Status:** Active
+**Status:** Active — v2 architecture (v2026.10.0-17, October 2026 pin)
 
 ### Overview
 
-NanoClaw is a personal Claude assistant as a single Node.js process connecting WhatsApp to Claude Agent SDK running in isolated containers. It provides per-group isolated filesystem and memory — the most prominent MCP resister in the ecosystem.
+NanoClaw is a personal Claude assistant. Since the v2 rewrite (documented in `docs/v1-to-v2-changes.md`), it is no longer "one Node process with one SQLite file and native channel adapters": v2 is a **host that spawns per-session Docker containers**, splits state across a central database plus per-session database pairs, routes messages through an explicit entity model (many-to-many agent↔group mapping with `user_roles` owner/admin), and installs channels as skills. WhatsApp remains the flagship channel (via Baileys), with Discord and Telegram adapters pluggable through the channel registry.
 
 ### Key Principles
 
-- Single process architecture for simplicity
-- Containerization for agent isolation
-- Per-group memory and filesystem isolation
-- WhatsApp as primary channel
-- Explicitly avoiding MCP overhead
+- Host + per-session container isolation (v2)
+- Explicit entity model with role-based access (owner/admin)
+- Channels installed as skills via a pluggable registry
+- Central + per-session state split
+- Claude Agent SDK executing inside containers
 
 ### Core Architecture
 
 - **Language:** TypeScript (Node.js)
 - **Entry Point:** `src/index.ts`
-- **Architecture Pattern:** Single-agent with container isolation
-- **Key Modules:** WhatsApp channel, IPC watcher, message router, container runner, task scheduler, SQLite database
+- **Architecture Pattern:** Host orchestrator spawning per-session containers (v2)
+- **Key Modules:** host orchestrator, entity-model router, channel registry (`src/channels/channel-registry.ts`; WhatsApp via Baileys, Discord, Telegram adapters), container runner (`src/container-runner.ts`, Docker driver), Claude Agent SDK runner (`container/agent-runner/`, @anthropic-ai/claude-agent-sdk), central + per-session SQLite (better-sqlite3), task scheduler
 - **MCP Status:** Resistant — CLI-first, container-based, direct tool execution preferred
-- **Deployment:** macOS (launchctl) + containerized agents
+- **Deployment:** macOS (launchctl) + per-session Docker containers
 - **LLM Support:** Claude Agent SDK
-- **Memory:** Per-group CLAUDE.md files
-- **Database:** SQLite
-- **Security:** Container isolation per group
+- **Memory:** Per-session and per-group CLAUDE.md files
+- **Database:** SQLite (central + per-session pair)
+- **Security:** Per-session container isolation; owner/admin user roles
 - **Testing:** Not specified
 
 ### Architecture Diagram
 
 ```mermaid
 graph TD
-    A[Orchestrator: src/index.ts] --> B[WhatsApp Channel]
-    A --> C[IPC Watcher: src/ipc.ts]
-    A --> D[Message Router: src/router.ts]
-    A --> E[Config: src/config.ts]
-    A --> F[Container Runner]
-    A --> G[Task Scheduler]
-    A --> H[Database: src/db.ts]
-    F --> I[Claude Agent SDK in Containers]
-    I --> J[Isolated Filesystem per Group]
-    I --> K[Per-Group Memory: CLAUDE.md]
-    I --> L[Browser Automation]
+    A[Host: src/index.ts] --> B[Entity-Model Router]
+    A --> C[Channel Registry]
+    C --> C1[WhatsApp: Baileys]
+    C --> C2[Discord Adapter]
+    C --> C3[Telegram Adapter]
+    B --> D[Container Runner: per-session Docker]
+    D --> E[Claude Agent SDK in Container]
+    E --> F[Per-Session Filesystem + SQLite]
+    E --> G[Per-Group Memory: CLAUDE.md]
+    A --> H[Central DB: SQLite]
+    A --> I[Task Scheduler]
 ```
 
 ---
@@ -362,11 +358,11 @@ graph TD
 
 ### Overview
 
-Nanobot is an ultra-lightweight personal AI assistant with ~4,000 lines of core agent code — 99% smaller than OpenClaw. Delivers core agent functionality with minimal footprint. Installed via `pip install nanobot-ai`.
+Nanobot began as an ultra-lightweight personal AI assistant ("~4,000 LOC core, 99% smaller than OpenClaw") but has grown far beyond that framing: as of the December 2026 pin the `nanobot/agent/` package alone is ~25,000 lines (whole package ~177k), with new `gateway/`, `sdk/`, `bus/`, `audio/`, `apps/`, `tui/` and `webui/` subsystems. Installed via `pip install nanobot-ai`.
 
 ### Key Principles
 
-- Ultra-lightweight (~4,000 LOC core)
+- Started ultra-lightweight (~4,000 LOC core in 2026-05; ~25k LOC in the agent package by December 2026)
 - Research-ready with clean, readable code
 - Easy one-click deployment
 - MCP protocol support
@@ -377,7 +373,7 @@ Nanobot is an ultra-lightweight personal AI assistant with ~4,000 lines of core 
 - **Language:** Python 3.11+
 - **Entry Point:** `nanobot/__main__.py` (CLI via Typer)
 - **Architecture Pattern:** Single-agent with subagent support
-- **Key Modules:** agent orchestrator, channels (8+: Telegram, Discord, Slack, WhatsApp, Feishu, QQ, Email, Matrix), providers (LiteLLM), skills (ClawHub), session manager, MCP bridge
+- **Key Modules:** agent orchestrator, channels (18: Telegram, Discord, Slack, WhatsApp, Feishu, QQ, Email, Matrix, DingTalk, Linear, Mattermost, MoChat, MS Teams, NapCat, Signal, WebSocket, WeCom, Weixin), providers (LiteLLM), skills (ClawHub), session manager, MCP bridge, plus gateway/, sdk/, bus/, audio/, apps/, tui/, webui/ subsystems
 - **MCP Status:** None — MCP bridge available but not core
 - **Deployment:** Cross-platform (Python + Docker)
 - **LLM Support:** Multiple via LiteLLM (Anthropic, OpenAI, DeepSeek, Qwen, Moonshot, etc.)
@@ -416,7 +412,7 @@ graph TB
 ## ZeroClaw
 
 **Classification:** Rust | ~29K stars | Personal-Force-Multiplier
-**Status:** Active
+**Status:** Active — microkernel transition in progress (v0.8.5-273 at the December 2026 pin; upstream shipping v0.9.x with OIDC/ADR-016 and the zerocode app)
 
 ### Overview
 
@@ -436,10 +432,10 @@ ZeroClaw is a Rust-first autonomous agent runtime designed for high performance 
 - **Language:** Rust
 - **Entry Point:** `src/main.rs`
 - **Architecture Pattern:** Single-agent with trait-based extensions
-- **Key Modules:** config, agent orchestration, gateway (webhook server), security (policy, pairing, secrets), memory (markdown/sqlite + embeddings), providers, channels (15+), tools (shell, file, memory, browser), peripherals (STM32, RPi GPIO)
+- **Key Modules:** workspace crates in a **microkernel transition** (implementation migrating from `src/` monolith into publish-capped crates; `src/providers` is now a thin shell), config, agent orchestration, gateway (webhook server), security (policy, pairing, secrets), memory (markdown/sqlite + embeddings), providers (20+ native provider crates + a compatible-models catalog), channels (50+ channel implementations: telegram/matrix/discord/slack/signal/imessage/irc/line/lark/dingtalk/qq/nostr/bluesky/reddit/notion/gmail/amqp, …), tools (shell, file, memory, browser), peripherals (STM32, RPi GPIO), and the newer `apps/`: zerocode (coding agent), zerorelay, tauri (desktop)
 - **MCP Status:** Adapter — stdio/SSE
 - **Deployment:** Native (Linux, etc.); cross-platform
-- **LLM Support:** 8 native + 29 compatible providers
+- **LLM Support:** 20+ native provider crates + compatible-models catalog
 - **Memory:** Markdown/SQLite with embeddings and vector merge
 - **Database:** SQLite
 - **Security:** First-class, internet-adjacent; policy-based
@@ -451,34 +447,34 @@ ZeroClaw is a Rust-first autonomous agent runtime designed for high performance 
 
 ---
 
-## HiClaw
+## HiClaw (AgentTeams)
 
-**Classification:** Go + Shell | Active development | Enterprise-Automation
-**Status:** Active
+**Classification:** Python (Manager) + Go (K8s Controller) + Shell | Active development | Enterprise-Automation
+**Status:** Active — renamed upstream to **AgentTeams** (helm registry `agentteams/`); v1.2.5 + Dashboard v1.3.1 at the December 2026 pin
 
 ### Overview
 
-HiClaw is an enterprise-grade multi-agent runtime bringing Kubernetes-style declarative resources to AI agent orchestration. Manager-Workers architecture with team templates, worker marketplace, and Nacos-based skill registry.
+HiClaw is an enterprise-grade multi-agent runtime bringing Kubernetes-style declarative resources to AI agent orchestration, developed upstream under the name **AgentTeams**. Manager-Workers architecture with team templates, a worker template marketplace, and a Nacos-based skill registry. The tracked pin adds an `agentteams-controller` (Kubernetes controller + Helm chart) and a Dashboard; the manager's default runtime is `openclaw`, with QwenPaw (`qwenpaw`) as the recommended local runtime since v1.2.3, alongside hermes/deepseek-harness/openhuman worker harnesses.
 
 ### Key Principles
 
-- Kubernetes-style declarative resources (YAML)
+- Kubernetes-style declarative resources (YAML Worker/Team/Human)
 - Manager-Workers orchestration pattern
 - Enterprise-grade multi-tenant support
-- Worker template marketplace
+- Worker template marketplace + multi-harness workers
 - Nacos-based skill discovery
 
 ### Core Architecture
 
-- **Language:** Go + Shell scripts
-- **Entry Point:** `hiclaw` CLI with Docker Compose
+- **Language:** Python (manager: `manager/src/agentteams_manager/`) + Go (Kubernetes controller: `agentteams-controller/`) + Shell
+- **Entry Point:** `hiclaw` CLI with Docker Compose / Helm
 - **Architecture Pattern:** Manager-Workers
-- **Key Modules:** Worker resources (YAML), Team resources, Human resources (HITL), Manager CoPaw runtime, Nacos skills registry, Worker template marketplace
+- **Key Modules:** Worker/Team/Human YAML resources, Manager runtime (default `openclaw`; optional CoPaw/QwenPaw), Nacos skills registry, worker template marketplace, `agentteams-controller` (K8s controller + Helm chart), Dashboard
 - **MCP Status:** Adapter
-- **Deployment:** Docker Compose (dev), Kubernetes (production)
+- **Deployment:** Docker Compose (dev), Helm / Kubernetes (production)
 - **LLM Support:** Gateway-managed
 - **Memory:** MinIO shared filesystem
-- **Database:** PostgreSQL + MinIO
+- **Database:** Tuwunel (Matrix) state store + MinIO object storage — the bundled stack is Tuwunel + MinIO + Higress gateway + controller; no PostgreSQL in the bundled stack
 - **Security:** Gateway credential isolation; multi-tenant workspace isolation
 - **Testing:** Not specified
 
@@ -487,17 +483,19 @@ HiClaw is an enterprise-grade multi-agent runtime bringing Kubernetes-style decl
 ```mermaid
 graph TB
     A[CLI Entry: hiclaw] --> B[Resource Manager]
-    B --> C[Worker Resources]
-    B --> D[Team Resources]
-    B --> E[Human Resources]
+    B --> C[Worker Resources: YAML]
+    B --> D[Team Resources: YAML]
+    B --> E[Human Resources: HITL]
     C --> F[Worker Templates]
+    C --> F1[Worker Harnesses: hermes / deepseek / openhuman / qwenpaw]
     D --> G[Team Definitions]
     E --> H[Human Agents]
-    B --> I[Manager CoPaw Runtime]
+    B --> I[Manager Runtime: openclaw / QwenPaw]
     I --> J[Nacos Skills Registry]
-    I --> K[PostgreSQL State]
+    I --> K[Tuwunel State Store]
     I --> L[MinIO File Storage]
-    B --> M[Docker/Kubernetes Deploy]
+    B --> M[agentteams-controller: K8s + Helm]
+    B --> N[Dashboard]
 ```
 
 ---
@@ -948,14 +946,14 @@ Alibaba's production-ready multi-agent framework with event-driven streaming, na
 - **Language:** Python 3.11+
 - **Entry Point:** Library import (`from agentscope.agent import Agent`) or FastAPI service
 - **Architecture Pattern:** Multi-agent (event-driven, streaming)
-- **Key Modules:** Agent (ReAct loop), Model (8+ providers), Tool/Toolkit (built-in + MCP), Workspace (local/Docker/E2B), Permission engine, Event bus, Middleware (tracing, memory, budget, TTS), App (FastAPI service with storage/sessions/teams)
+- **Key Modules:** Agent (ReAct loop), Model (11 provider packages: DashScope, OpenAI chat/response, Anthropic, DeepSeek, Gemini, MiniMax, Moonshot, Ollama, Volcengine, xAI), Tool/Toolkit (built-in + MCP), Workspace (6 sandbox backends: local, Docker, E2B, Kubernetes, Bubblewrap, Apple Containers; plus Daytona), Permission engine, Event bus, Middleware (tracing, long-term memory mem0, model router, RAG, budget, TTS), App (FastAPI service with storage/sessions/teams); newer top-level modules: classifier, console, credential, asr, realtime, tui, sop, skill, rag, pipeline, embedding
 - **MCP Status:** Native — built-in MCP client (stdio + HTTP/SSE/streamable)
 - **Deployment:** Hybrid — local library + FastAPI production service
-- **LLM Support:** DashScope (Qwen), OpenAI, Anthropic, DeepSeek, Gemini, Moonshot, Ollama, xAI
+- **LLM Support:** DashScope (Qwen), OpenAI, Anthropic, DeepSeek, Gemini, MiniMax, Moonshot, Ollama, Volcengine, xAI
 - **Memory:** In-conversation state + long-term memory via mem0 middleware
 - **Database:** Redis (optional, for service storage); in-memory otherwise
-- **Security:** Permission engine (bypass/ask modes, rule-based), workspace sandboxes (local/Docker/E2B)
-- **Testing:** ~42,800+ lines of tests
+- **Security:** Permission engine (bypass/ask modes, rule-based), workspace sandboxes (local/Docker/E2B/K8s/Bubblewrap/Apple Containers)
+- **Testing:** ~122,500 lines of tests across 200+ files (December 2026 count; up from ~42,800 in the August note)
 
 ### Architecture Diagram
 
@@ -990,7 +988,7 @@ graph TB
 | **MCP** | Native | N/A | N/A |
 | **Sandbox** | Local/Docker/E2B | Not specified | Docker |
 | **Multi-tenancy** | Built-in (FastAPI + Redis) | Not specified | Not specified |
-| **LLM Providers** | 8+ | Via LangChain | Various |
+| **LLM Providers** | 11 | Via LangChain | Various |
 
 *AutoGen was archived upstream in October 2026 and removed from the catalog (historical appendix); this comparison is retained as written.*
 
@@ -1005,13 +1003,13 @@ graph TB
 
 ### Overview
 
-eliza is a monorepo "agentic operating system" built in TypeScript. It packages 25+ sub-packages (agent, core, os, lifeops, plugins) into a plugin-first agent OS. Ships connectors for social, crypto, and messaging channels (Discord, Telegram, Slack) and supports multi-platform deployment. Everything in eliza is a plugin — from channels to model providers to character definitions.
+eliza is a monorepo "agentic operating system" built in TypeScript. It packages 27 sub-packages (agent, core, app, cli, plugins, …) into a plugin-first agent OS. Ships connectors for social, crypto, and messaging channels (Discord, Telegram, Slack) and supports multi-platform deployment. Everything in eliza is a plugin — from channels to model providers to character definitions. (An earlier version of this entry listed `os` and `lifeops` as packages; the December 2026 audit found they are runtime modules inside `core`/`app` — e.g. `core/src/lifeops-passive-connectors.ts` — not standalone packages.)
 
 ### Key Principles
 
 - Plugin-first architecture — channels, providers, and characters are all plugins
-- Monorepo "agentic OS" with 25+ cohesive packages
-- TypeScript throughout (agent, core, os, lifeops, plugins)
+- Monorepo "agentic OS" with 27 cohesive packages
+- TypeScript throughout (agent, core, app, cli, plugins)
 - Multi-platform deployment with social/crypto/messaging connectors
 - Character-driven agent definitions
 
@@ -1020,7 +1018,7 @@ eliza is a monorepo "agentic operating system" built in TypeScript. It packages 
 - **Language:** TypeScript
 - **Entry Point:** Monorepo package (agent/core/os entry points)
 - **Architecture Pattern:** Plugin-based agent operating system (monorepo)
-- **Key Modules:** agent, core, os, lifeops, plugins (25+ packages); channel plugins (Discord, Telegram, Slack); model provider plugins; character definition plugins
+- **Key Modules:** agent, core (incl. lifeops passive connectors), app, cli, plugins (27 packages); channel plugins (Discord, Telegram, Slack); model provider plugins; character definition plugins
 - **MCP Status:** Adapter — via plugin integration
 - **Deployment:** Multi-platform (cross-platform)
 - **LLM Support:** Multi-provider via plugins
@@ -1035,8 +1033,8 @@ eliza is a monorepo "agentic operating system" built in TypeScript. It packages 
 graph TB
     A[Monorepo Entry] --> B[core]
     A --> C[agent]
-    A --> D[os]
-    A --> E[lifeops]
+    A --> D[app]
+    A --> E[cli]
     A --> F[plugins]
     F --> F1[Channel Plugins]
     F1 --> F1a[Discord]
@@ -1055,8 +1053,8 @@ graph TB
 
 **Classification:** Python | ~18.3K stars | Custom non-standard license | Personal
 **Repository:** [github.com/agent0ai/agent-zero](https://github.com/agent0ai/agent-zero)
-**Version:** v2.2
-**Status:** Active (last commit 4 days ago)
+**Version:** v2.14 (tag-exact at the December 2026 pin)
+**Status:** Active (upstream main at v2.16)
 
 ### Overview
 
@@ -1075,7 +1073,7 @@ agent-zero is a single-agent autonomous framework with a deliberately flat archi
 - **Language:** Python
 - **Entry Point:** `agent.py` (or `run_ui.py` for web UI)
 - **Architecture Pattern:** Single-agent autonomous loop
-- **Key Modules:** agent.py, models.py, prompts/, plugins/, extensions/, knowledge/, run_ui.py
+- **Key Modules:** agent.py, models.py, prompts/, plugins/, extensions/, knowledge/, run_ui.py; newer top-level dirs: `agents/` (persona agents: agent0/default/developer/hacker/researcher/tiny-local), `skills/`, `tools/`, `api/`, `helpers/`, `lib/`, `security-review/`, `webui/`
 - **MCP Status:** N/A
 - **Deployment:** Local + Docker (for tool execution isolation)
 - **LLM Support:** Multi-provider
@@ -1106,16 +1104,17 @@ graph TD
 
 **Classification:** Python | ~8.4K stars | MIT | Enterprise/Personal
 **Repository:** [github.com/MervinPraison/PraisonAI](https://github.com/MervinPraison/PraisonAI)
-**Version:** v4.6.126
+**Version:** v4.7.15 (December 2026 pin; upstream v4.9.0)
 **Status:** Extremely active (daily releases)
 
 ### Overview
 
-PraisonAI is a multi-agent "AI Workforce" framework with a 4-tier package model. It ships built-in memory and RAG, supports 100+ LLMs, and provides Python, TypeScript, and Rust SDKs. It positions itself as "self-improving" (this claim warrants independent verification). A direct competitor to CrewAI, AutoGen, and LangGraph for enterprise multi-agent orchestration.
+PraisonAI is a multi-agent "AI Workforce" framework built as **nine packages in three tiers** (per `ARCHITECTURE.md`): the `praisonaiagents` core, seven tier-2 capability packages (`praisonai-mcp` MCP server host with auth and capability adapters, `praisonai-sandbox` Docker/E2B/Modal/Sandlock sandboxes, `praisonai-deploy`, `praisonai-bot`, `praisonai-train`, `praisonai-browser`, `praisonai-desktop`), and the `praisonai` wrapper. `src/` additionally ships desktop, mobile, TypeScript and Rust packages (13 packages total). It ships built-in memory and RAG, supports 100+ LLMs, and positions itself as "self-improving" (this claim warrants independent verification). A direct competitor to CrewAI, AutoGen, and LangGraph for enterprise multi-agent orchestration.
 
 ### Key Principles
 
 - Multi-agent "AI Workforce" orchestration
+- Nine packages in three tiers (core → capability packages → wrapper)
 - Built-in memory + RAG across agents
 - 100+ LLM provider support
 - Cross-language SDKs (Python, TypeScript, Rust)
@@ -1125,14 +1124,14 @@ PraisonAI is a multi-agent "AI Workforce" framework with a 4-tier package model.
 
 - **Language:** Python (+ TypeScript and Rust SDKs)
 - **Entry Point:** Library import / CLI
-- **Architecture Pattern:** Multi-agent orchestration (4-tier package model)
-- **Key Modules:** Multi-agent orchestration, memory subsystem, RAG pipeline, LLM provider abstraction (100+), cross-language SDKs
-- **MCP Status:** N/A
+- **Architecture Pattern:** Multi-agent orchestration (three-tier, nine-package model)
+- **Key Modules:** `praisonaiagents` core (orchestration, memory subsystem, RAG pipeline, LLM provider abstraction), tier-2: `praisonai-mcp` (MCP server host, auth, capability adapters), `praisonai-sandbox` (Docker/E2B/Modal/Sandlock), `praisonai-deploy`, `praisonai-bot`, `praisonai-train`, `praisonai-browser`, `praisonai-desktop`; wrapper `praisonai`; plus desktop/mobile/Rust/TS packages
+- **MCP Status:** Adapter — `praisonai-mcp` provides MCP server hosting
 - **Deployment:** Hybrid (local + cloud)
 - **LLM Support:** 100+ providers
 - **Memory:** Built-in (cross-agent)
 - **Database:** RAG-backed vector store
-- **Security:** Not specified
+- **Security:** Sandbox tiers via praisonai-sandbox
 - **Testing:** Not specified
 
 ### Architecture Diagram
@@ -1158,28 +1157,28 @@ graph TB
 
 **Classification:** Python/C++ | ~5.0K stars | MIT | Enterprise
 **Repository:** [github.com/rocketride-org/rocketride-server](https://github.com/rocketride-org/rocketride-server)
-**Version:** client-mcp-v1.2.0-prerelease
+**Version:** client-mcp v1.5.0 (monorepo 3.5.0; December 2026 pin)
 **Status:** Active (updated today)
 
 ### Overview
 
-rocketride-server is a high-performance AI pipeline engine with a C++ core and 50+ Python-extensible nodes. It is the only tracked platform with a native C++ execution engine. Pipelines are composed as node graphs rather than conversations. Ships with 13+ model providers, 8+ vector databases, a VS Code extension, TypeScript/Python SDKs, and Docker deployment.
+rocketride-server is a high-performance AI pipeline engine with a C++ core and 150+ Python-extensible node packages. It is the only tracked platform with a native C++ execution engine. Pipelines are composed as node graphs rather than conversations. Ships with 20+ model-provider nodes, 10 storage nodes (vector/graph databases), a VS Code extension, TypeScript/Python SDKs, and Docker deployment.
 
 ### Key Principles
 
 - C++ performance core with Python extensibility
 - Node-based pipeline composition (node graph, not conversation)
-- 50+ Python-extensible nodes
-- Broad provider/storage support (13+ model providers, 8+ vector DBs)
+- 150+ Python-extensible node packages
+- Broad provider/storage support (20+ model-provider nodes, 10 storage nodes)
 - First-class tooling — VS Code extension + multi-language SDKs
 
 ### Core Architecture
 
-- **Language:** C++ core + Python extensibility layer
+- **Language:** C++ core (CMake + vcpkg) + Python extensibility layer
 - **Entry Point:** Server / SDK (TypeScript/Python)
 - **Architecture Pattern:** Node-graph pipeline engine
-- **Key Modules:** C++ execution core, 50+ Python-extensible nodes, model providers (13+), vector databases (8+), VS Code extension, TypeScript/Python SDKs
-- **MCP Status:** Adapter — MCP client support (client-mcp prerelease)
+- **Key Modules:** C++ execution core (`packages/server`, CMakeLists), 150+ Python node packages (`nodes/src/nodes/`: 21 `llm_*` provider nodes, 10 `db_*`/`graph_*` storage nodes), VS Code extension (`apps/vscode`), TypeScript SDK (`packages/client-typescript`), Python SDK (`packages/client-python`), MCP client (`packages/client-mcp` v1.5.0)
+- **MCP Status:** Adapter — MCP client support (client-mcp v1.5.0)
 - **Deployment:** Docker + server
 - **LLM Support:** 13+ providers
 - **Memory:** Vector-store backed (8+ supported)
@@ -1193,7 +1192,7 @@ rocketride-server is a high-performance AI pipeline engine with a C++ core and 5
 graph TB
     A[Server Entry / SDK] --> B[C++ Execution Core]
     B --> C[Node Graph Engine]
-    C --> D[50+ Python-extensible Nodes]
+    C --> D[150+ Python-extensible Nodes]
     B --> E[Model Providers]
     E --> E1[13+ Providers]
     B --> F[Vector Databases]
@@ -1213,11 +1212,11 @@ graph TB
 
 **Classification:** Python / Rust / TypeScript | ~12K stars | Desktop-Native-Agent
 **Repository:** [github.com/andrewyng/openworker](https://github.com/andrewyng/openworker)
-**Status:** Active (v0.1.6)
+**Status:** Active (v0.3.4 at the December 2026 pin)
 
 ### Overview
 
-Andrew Ng's desktop-native agent coworker built on aisuite. Combines a Python agent engine with a React/Tauri desktop UI and a Rust speech-to-text sidecar. Features approval-gated actions for all consequential operations (writes, sends, shell commands) and native MCP tool integration with per-tool control.
+Andrew Ng's desktop-native agent coworker built on aisuite. Combines a Python agent engine with a React/Tauri desktop UI and a Rust speech-to-text sidecar, and since v0.3.x also runs as a **headless runtime and CLI** (`openworker up` / `openworker run`). Features approval-gated actions for all consequential operations (writes, sends, shell commands) and native MCP tool integration with per-tool control.
 
 ### Key Principles
 
@@ -1226,19 +1225,20 @@ Andrew Ng's desktop-native agent coworker built on aisuite. Combines a Python ag
 - MCP native (any MCP-compatible tool plugs in)
 - BYO model (OpenAI, Anthropic, GLM, DeepSeek, Kimi, Qwen, Ollama)
 - Context compaction (OPE-27: pure module + engine hook + failure policy + persistence)
+- Desktop UI **and** headless runtime/CLI deployment modes
 
 ### Core Architecture
 
 - **Language:** Python (engine), Rust (STT), TypeScript (GUI)
-- **Entry Point:** Desktop application
+- **Entry Point:** Desktop application, or headless runtime + CLI
 - **Architecture Pattern:** Single-agent, human-in-the-loop
-- **Key Modules:** `coworker/` (agent engine, model providers, connectors, MCP client, memory, automations), `surfaces/gui/` (React + Tauri desktop app), `stt/` (Rust speech-to-text sidecar)
+- **Key Modules:** `coworker/` (agent engine, model providers, connectors, MCP client, memory, automations; newer subsystems: `headless/`, `automation/`, `teams/`, `server/` local agent server, `remote/`, `tui/`, `subscriptions/`, plus reviewer/risk/audit modules), `surfaces/gui/` (React + Tauri desktop app), `stt/` (Rust speech-to-text sidecar)
 - **MCP Status:** Native — per-tool control with approval gates
-- **Deployment:** Desktop application
+- **Deployment:** Desktop application or headless runtime + CLI
 - **LLM Support:** OpenAI, Anthropic, GLM, DeepSeek, Kimi, Qwen, Ollama
 - **Memory:** Conversation context with compaction
 - **Database:** Not specified
-- **Security:** Approval gates for all consequential actions
+- **Security:** Approval gates for all consequential actions; Slack integration gated by approval/attendance switches
 
 ---
 
@@ -1246,25 +1246,26 @@ Andrew Ng's desktop-native agent coworker built on aisuite. Combines a Python ag
 
 **Classification:** Python + TypeScript | ~150K stars | Visual-Workflow-Platform
 **Repository:** [github.com/langgenius/dify](https://github.com/langgenius/dify)
-**Status:** Active (v1.16.1)
+**Status:** Active (v1.17.1 at the December 2026 pin; upstream v1.21.0)
 
 ### Overview
 
-Visual workflow platform for LLM applications. Drag-and-drop workflow nodes define agent behavior without code. Open-core licensing (modified Apache 2.0). The most commercially oriented platform tracked by AllClaws. Infrastructure: PostgreSQL, Redis, Weaviate (vector DB).
+Visual workflow platform for LLM applications. Drag-and-drop workflow nodes define agent behavior without code. Open-core licensing (modified Apache 2.0). The most commercially oriented platform tracked by AllClaws. Infrastructure: PostgreSQL, Redis, Weaviate (vector DB). Since late 2026 the repo also carries an agentic layer beyond the visual workflow: `dify-agent/` (a standalone Pydantic AI service with native capabilities and toolsets) and `dify-agent-runtime/` (a Go runtime with shellctl server, PTY sanitizer and SQLite exit recorder).
 
 ### Key Principles
 
 - Visual pipeline (drag-and-drop workflow nodes, not code)
 - Open-core licensing (modified Apache 2.0 with multi-tenant and LOGO restrictions)
-- Skill packages (v1.16.0: configurable upload limits, skills as deployable artifacts)
+- Skill packages (configurable upload limits, skills as deployable artifacts)
+- Agentic layer: dify-agent (Pydantic AI) + dify-agent-runtime (Go)
 - Multi-tenant platform-as-a-service
 
 ### Core Architecture
 
-- **Language:** Python (backend, uv since v1.3.0), TypeScript (React, pnpm)
+- **Language:** Python (backend, uv since v1.3.0; requires Python ~=3.13), TypeScript (React, pnpm), Go (`dify-agent-runtime/`)
 - **Entry Point:** Docker Compose deployment
-- **Architecture Pattern:** Visual workflow, platform-as-a-service
-- **Key Modules:** `api/` (backend API, workflow engine, RAG), `web/` (visual workflow builder UI), `docker/` (middleware orchestration)
+- **Architecture Pattern:** Visual workflow, platform-as-a-service (+ standalone agent service)
+- **Key Modules:** `api/` (backend API, workflow engine, RAG), `web/` (visual workflow builder UI), `docker/` (middleware orchestration), `dify-agent/` (Pydantic AI agent service), `dify-agent-runtime/` (Go runtime: shellctl server, PTY sanitizer, SQLite exit recorder), `sdks/` (nodejs/php clients), `cli/` (Node CLI), `skills/` (difyctl)
 - **MCP Status:** N/A
 - **Deployment:** Docker Compose (self-hosted) or cloud
 - **LLM Support:** OpenAI, Anthropic, GLM, DeepSeek, Qwen, Ollama, and 100+ providers
@@ -1322,7 +1323,7 @@ The leading browser-automation agent framework: an AI agent that autonomously in
 - Browser-native agent loop (task → navigate → observe DOM → act → repeat)
 - Pydantic v2 typed action schemas (robust validation + LLM-call integrity)
 - Cloud/production duality — `@sandbox()` decorator promotes local code to managed production agents
-- Model-agnostic via LiteLLM (ChatBrowserUse, OpenAI, Anthropic, Google, local)
+- Model-agnostic via the first-party `browser_use/llm/` provider module (ChatBrowserUse, OpenAI, Anthropic, Google, Groq, Mistral, DeepSeek, Cerebras, AWS, Azure, plus LiteLLM as one option)
 
 ### Core Architecture
 
@@ -1364,7 +1365,7 @@ graph TD
 
 **Classification:** Python | ~68K stars | Personal-Force-Multiplier
 **Repository:** [github.com/paul-gauthier/aider](https://github.com/paul-gauthier/aider)
-**Status:** Active (v0.86.3.dev)
+**Status:** Active (v0.86.3.dev-53 at the December 2026 pin)
 
 ### Overview
 
@@ -1413,30 +1414,31 @@ graph TD
 
 ## copilot-cli
 
-**Classification:** TypeScript | GitHub-native | Personal-Force-Multiplier
+**Classification:** Binary distribution (source not published in-repo) | GitHub-native | Personal-Force-Multiplier
 **Repository:** [github.com/githubnext/copilot-cli](https://github.com/githubnext/copilot-cli)
-**Status:** Active (v1.0.49)
+**Status:** Active (v1.0.98 at the December 2026 pin)
 
 ### Overview
 
-copilot-cli is GitHub's Copilot-powered terminal agent that brings AI assistance directly to the command line. Built with ACP (Agent Communication Protocol) for structured interactions within the GitHub ecosystem.
+copilot-cli is GitHub's Copilot-powered terminal agent that brings AI assistance directly to the command line. The tracked repository publishes documentation only — `README.md`, `changelog.md` and an `install.sh` bootstrap script (`curl … | bash`); no application source or package manifest is checked in, so module-level claims below describe the documented product rather than auditable code. Extensibility is MCP-first (ships with GitHub's MCP server by default, plus LSP support), and the CLI can expose itself as an **Agent Client Protocol (ACP)** server via `copilot --acp`.
 
 ### Key Principles
 
 - GitHub-native — deep integration with GitHub workflows
-- ACP protocol — Agent Communication Protocol for structured terminal interactions
+- MCP-powered extensibility — GitHub's MCP server ships by default; LSP support
+- ACP (Agent Client Protocol) server mode (`--acp`) for structured client interactions
 - Terminal-first — works natively in shell environments
 - GitHub Copilot infrastructure — leverages existing Copilot AI models
 
 ### Core Architecture
 
-- **Language:** TypeScript
+- **Language:** Binary distribution via `install.sh` (in-repo: README/changelog/install script only)
 - **Entry Point:** CLI
-- **Architecture Pattern:** Terminal agent with ACP protocol
-- **Key Modules:** ACP client, GitHub integration, terminal UI, command parser
-- **MCP Status:** GitHub-native (ACP protocol)
-- **Deployment:** npm install
-- **LLM Support:** GitHub Copilot (OpenAI-based)
+- **Architecture Pattern:** Terminal agent with MCP extensibility (+ optional ACP server mode)
+- **Key Modules:** Not auditable from the tracked repository (no source); documented surfaces: CLI, MCP server integration, ACP server mode, LSP
+- **MCP Status:** Adapter — MCP-powered extensibility is the documented core; ACP is an optional server mode
+- **Deployment:** Shell bootstrap script (`curl … | bash`); not npm
+- **LLM Support:** GitHub Copilot
 - **Memory:** Session-based
 - **Database:** None
 - **Security:** GitHub auth
@@ -1446,10 +1448,10 @@ copilot-cli is GitHub's Copilot-powered terminal agent that brings AI assistance
 
 ```mermaid
 graph TD
-    A[CLI Entry] --> B[ACP Client]
+    A[CLI Entry] --> B[MCP Client: GitHub MCP Server]
     B --> C[GitHub Copilot API]
     B --> D[Terminal UI]
-    A --> E[Command Parser]
+    A --> E[ACP Server Mode: --acp]
     A --> F[GitHub Integration]
     F --> G[Repo Context]
     F --> H[PR/Issue Context]
@@ -1465,76 +1467,81 @@ graph TD
 
 ### Overview
 
-OpenAI's lightweight coding agent built in Rust. A terminal-based tool with sandboxed execution that supports GPT-4o, o3, and o4-mini models. Designed for fast iteration with minimal dependencies. Licensed under Apache-2.0.
+OpenAI's lightweight coding agent built in Rust (the `codex-rs` Cargo workspace). A terminal-based tool with layered OS sandboxed execution. The README no longer lists specific models; code and config default to the GPT-5 family (gpt-5.x variants), superseding the earlier GPT-4o/o3/o4-mini generation. Designed for fast iteration with minimal dependencies. Licensed under Apache-2.0.
 
 ### Key Principles
 
-- Sandboxed execution — all code runs in isolated environments
+- Sandboxed execution — Landlock/seccomp on Linux (`linux-sandbox`), Seatbelt on macOS, `windows-sandbox-rs` on Windows, plus `execpolicy` and additional sandbox backends (`mxc-sandbox`, `bwrap`)
 - Minimal dependencies — single binary, zero runtime overhead
 - Fast iteration — optimized for rapid code-edit-test cycles
 - Rust-native — performance and memory safety
 
 ### Core Architecture
 
-- **Language:** Rust
+- **Language:** Rust (`codex-rs` workspace, 100+ crates; Bazel build files alongside)
 - **Entry Point:** `codex` CLI
-- **Architecture Pattern:** Simple CLI → LLM → Shell execution loop
-- **MCP Status:** N/A
+- **Architecture Pattern:** CLI → LLM → sandboxed tool-execution loop
+- **MCP Status:** Adapter — `codex-rs/codex-mcp` (MCP server) and `codex-rs/rmcp-client` (MCP client)
 - **Deployment:** Local (single binary)
-- **LLM Support:** GPT-4o, o3, o4-mini
+- **LLM Support:** GPT-5 family (gpt-5.x variants in code defaults; earlier GPT-4o/o3/o4-mini support retained for compat)
 - **Memory:** Session-based
 - **Database:** None
-- **Security:** Sandboxed execution
+- **Security:** Layered OS sandboxing (Landlock/Seatbelt/Windows sandbox + exec policy)
 - **Testing:** Not specified
 
 ---
 
-## Part 4: Human Digital Twin (1 Platform)
+## Part 4: Personal AI Harness (1 Platform)
 
 ---
 
 ## openhuman
 
-**Classification:** Rust | Academic | Academic
-**Status:** Active (v0.53.49-staging)
+**Classification:** Rust | GPL-3.0 | Personal-Force-Multiplier
+**Status:** Active (early beta; v0.63.31 at the December 2026 pin)
 
 ### Overview
 
-openhuman is a Rust-based Human Digital Twin platform (人类数字孪生) designed for creating digital representations of humans for research and simulation purposes. An academic/research platform exploring the intersection of AI and human modeling.
+openhuman (tinyhumansai) is a local-first personal AI harness — "a brain that remembers everything, a fantastic orchestrator, a deep researcher." It is a Tauri desktop application backed by a Rust Cargo workspace, built around a persistent memory system (Memory Tree with Obsidian integration and 20-minute auto-fetch), tinyflows workflow automation, and a tinyagents graph execution engine. An earlier version of this entry described it as an academic "Human Digital Twin" platform; the December 2026 audit found that characterization did not match the repository, and this section was rewritten from the source tree.
 
 ### Key Principles
 
-- Human Digital Twin paradigm — digital representation of humans
-- Rust-native — high performance and memory safety
-- Academic/research focus — scientific simulation and modeling
-- Interdisciplinary — bridges AI, biology, and social sciences
+- Local-first personal AI, human in the loop by design
+- Memory-first "brain" — Memory Tree + Obsidian auto-fetch
+- MCP-first integrations: 5,000+ MCP servers, 100+ OAuth connectors, 90,000+ skills
+- Tinyflows (workflow automation) + tinyagents (graph execution) engines
+- Rust workspace with a Tauri desktop shell (Linux GTK/WebKit build)
 
 ### Core Architecture
 
-- **Language:** Rust
-- **Entry Point:** Application binary
-- **Architecture Pattern:** Digital twin simulation platform
-- **Key Modules:** Twin model engine, simulation core, data ingestion, visualization
-- **MCP Status:** N/A
-- **Deployment:** Local
-- **LLM Support:** Not specified
-- **Memory:** Twin state persistence
-- **Database:** Not specified
-- **Security:** Not specified
+- **Language:** Rust (Cargo workspace, 7 crates) + Tauri desktop shell
+- **Entry Point:** `openhuman-app` (desktop shell), `openhuman-cli`, `openhuman-tui`
+- **Architecture Pattern:** Desktop-native personal agent harness (memory + orchestration + deep research)
+- **Key Modules:** `crates/openhuman-core` (memory brain; tinyflows-sqlite storage + engine checkpointer), `crates/openhuman-app` (Tauri desktop shell), `crates/openhuman-cli`, `crates/openhuman-tui`, `crates/openhuman-embed` (embeddings), `crates/openhuman-rpc`, `crates/openhuman-tinyhumans`; vendored `tinyagents-harness` (sqlite + multimodal features)
+- **MCP Status:** Native — MCP servers are the primary extensibility mechanism (5,000+)
+- **Deployment:** Desktop (Tauri) + optional Docker (Dockerfile / docker-compose.yml)
+- **LLM Support:** Multi-provider via the harness
+- **Memory:** Memory Tree (Obsidian-integrated) with SQLite persistence
+- **Database:** SQLite (rusqlite bundled; tinyflows-sqlite backend)
+- **Security:** Local-first execution; OAuth-scoped connectors
 - **Testing:** Not specified
 
 ### Architecture Diagram
 
 ```mermaid
 graph TD
-    A[Application Entry] --> B[Twin Model Engine]
-    B --> C[Simulation Core]
-    B --> D[Data Ingestion]
-    B --> E[Visualization]
-    C --> F[Behavioral Models]
-    C --> G[Physiological Models]
-    D --> H[Sensor Data]
-    D --> I[Historical Data]
+    A[Tauri Desktop: openhuman-app] --> B[Core: openhuman-core]
+    A --> C[CLI: openhuman-cli]
+    A --> D[TUI: openhuman-tui]
+    B --> E[Memory Tree + Obsidian]
+    B --> F[tinyflows Workflows]
+    B --> G[tinyagents Graph Engine]
+    B --> H[SQLite: tinyflows-sqlite]
+    B --> I[Embeddings: openhuman-embed]
+    G --> J[MCP Servers: 5,000+]
+    G --> K[OAuth Connectors: 100+]
+    C --> B
+    D --> B
 ```
 
 ---
@@ -1552,7 +1559,7 @@ graph TD
 | NanoClaw | TypeScript (Node.js) | Personal-Force-Multiplier | N/A |
 | Nanobot | Python 3.11+ | Personal-Force-Multiplier | ~37K |
 | ZeroClaw | Rust | Personal-Force-Multiplier | ~29K |
-| HiClaw | Go + Shell | Enterprise-Automation | N/A |
+| HiClaw (AgentTeams) | Python + Go + Shell | Enterprise-Automation | N/A |
 | Hermes-Agent | Python | Personal-Force-Multiplier | N/A |
 | Claw-AI-Lab | Python 3.11+ + Node.js 18+ | Academic | N/A |
 | SmolAgents | Python | Personal-Force-Multiplier | ~26.7K |
@@ -1562,8 +1569,8 @@ graph TD
 | OpenAgents | TypeScript | Enterprise-Automation | N/A |
 | AgentScope | Python 3.11+ | Personal/Enterprise (Hybrid) | ~25.8K |
 | aider | Python | Personal-Force-Multiplier | ~68K |
-| copilot-cli | TypeScript | Personal-Force-Multiplier | N/A |
-| openhuman | Rust | Academic | N/A |
+| copilot-cli | Binary (install.sh) | Personal-Force-Multiplier | N/A |
+| openhuman | Rust | Personal-Force-Multiplier | N/A |
 | OpenFang | Rust | Personal-Force-Multiplier | ~17.6K |
 | kimi-code | TypeScript | Personal-Force-Multiplier | ~1.4K |
 | codex | Rust | Personal-Force-Multiplier | ~86.9K |
@@ -1573,18 +1580,19 @@ graph TD
 | rocketride-server | Python/C++ | Enterprise-Automation | ~5.0K |
 | browser-use | Python | Computer-Use (Browser) | ~109.7K |
 | OpenWorker | Python / Rust / TS | Desktop-Native-Agent | ~12K |
-| Dify | Python + TypeScript | Visual-Workflow-Platform | ~150K |
+| Dify | Python + TypeScript (+ Go) | Visual-Workflow-Platform | ~150K |
 | Qwen-Agent | Python | Model-Coupled-Framework | ~16.9K |
 
 ### MCP Adoption Matrix
 
 | MCP Status | Platforms |
 |------------|-----------|
-| **Native** | Hermes-Agent, AgentScope, OpenWorker |
-| **Adapter** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw, OpenFang, kimi-code, eliza, rocketride-server |
+| **Native** | Hermes-Agent, AgentScope, OpenWorker, openhuman |
+| **Adapter** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), ClawTeam, OpenFang, kimi-code, eliza, rocketride-server, copilot-cli, codex, praisonai |
 | **Resistant** | NanoClaw |
 | **MCP server** | browser-use |
-| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, openhuman, codex, agent-zero, praisonai, Dify, Qwen-Agent |
+| **None (optional bridge)** | Nanobot |
+| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, agent-zero, Dify, Qwen-Agent |
 
 ### Architecture Pattern Matrix
 
@@ -1593,7 +1601,7 @@ graph TD
 | **Single-agent** | OpenClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, Hermes-Agent |
 | **Leader-Worker** | ClawTeam |
 | **Gateway/Teams** | GoClaw |
-| **Manager-Workers** | HiClaw |
+| **Manager-Workers** | HiClaw (AgentTeams) |
 | **Role-based multi-agent** | CrewAI |
 | **Async orchestration** | Swarms |
 | **Distributed network** | OpenAgents |
@@ -1602,12 +1610,13 @@ graph TD
 | **Code generation** | SmolAgents |
 | **Research pipeline** | Claw-AI-Lab |
 | **Pair-programming (REPL)** | aider |
-| **Terminal agent (ACP)** | copilot-cli |
+| **Terminal agent (MCP + ACP server mode)** | copilot-cli |
 | **Agent OS (Hands)** | OpenFang |
 | **Plugin-based framework** | kimi-code |
 | **Terminal agent (sandboxed)** | codex |
 | **Plugin-based agent OS (monorepo)** | eliza |
 | **Desktop-native (human-in-loop)** | OpenWorker |
+| **Desktop AI harness (MCP-first)** | openhuman |
 | **Visual workflow pipeline** | Dify |
 | **Model-coupled framework** | Qwen-Agent |
 | **Single-agent autonomous** | agent-zero |
@@ -1622,11 +1631,11 @@ graph TD
 | OpenClaw | Cross-platform (Mac, Win, Linux, mobile) | Not specified | Not specified |
 | ClawTeam | Local + optional ZeroMQ P2P | JSON files | None (git worktrees) |
 | GoClaw | Binary + Docker | PostgreSQL 15+ | Docker sandbox |
-| IronClaw | Cross-platform | PostgreSQL 15+ | Docker + WASM |
+| IronClaw | Cross-platform | PostgreSQL or libsql | WASM sandbox |
 | NanoClaw | macOS + containers | SQLite | Linux VMs/containers |
 | Nanobot | Cross-platform (Python + Docker) | SQLite | Docker |
 | ZeroClaw | Native (Linux, etc.) | SQLite | None |
-| HiClaw | Docker + Kubernetes | PostgreSQL + MinIO | Docker/K8s |
+| HiClaw (AgentTeams) | Docker + Kubernetes | Tuwunel (Matrix) + MinIO | Docker/K8s |
 | Hermes-Agent | Linux, macOS, cloud | SQLite | None |
 | Claw-AI-Lab | Cross-platform | Project-based | Sandbox executor |
 | SmolAgents | Hybrid | Not specified | E2B sandbox |
@@ -1637,7 +1646,7 @@ graph TD
 | AgentScope | Hybrid (local + FastAPI) | Redis (optional) / in-memory | Docker / E2B |
 | aider | Local CLI | SQLite | None |
 | copilot-cli | Local CLI | GitHub API | None |
-| openhuman | Local / Self-hosted | SQLite | Docker |
+| openhuman | Desktop (Tauri) + optional Docker | SQLite (rusqlite) | Docker (optional) |
 | OpenFang | Cross-platform (single binary) | SQLite | None |
 | kimi-code | Cross-platform | Not specified | Not specified |
 | codex | Local (single binary) | None | Sandboxed execution |
@@ -1645,6 +1654,9 @@ graph TD
 | agent-zero | Local + Docker | Not specified | Docker (tool isolation) |
 | praisonai | Hybrid (local + cloud) | RAG-backed vector store | Not specified |
 | rocketride-server | Docker + server | 8+ vector databases | Docker |
+| OpenWorker | Desktop application + headless CLI | Not specified | Not specified |
+| Dify | Docker Compose (self-hosted) or cloud | PostgreSQL, Redis, Weaviate | Docker |
+| Qwen-Agent | Hybrid (local + cloud) | Not specified | Not specified |
 | browser-use | Local / Cloud sandbox | None (cloud persistence) | Chromium sandbox |
 
 ### Full 30-Platform Comparison Table
@@ -1652,13 +1664,13 @@ graph TD
 | Platform | Language | Stars | MCP | Architecture | Deployment | Field |
 |----------|----------|-------|-----|-------------|------------|-------|
 | OpenClaw | TypeScript | ~340K | Adapter | Single + plugins | Cross-platform | Personal |
-| ClawTeam | Python | ~884 | None | Leader-Worker | Local | Personal |
+| ClawTeam | Python | ~884 | Adapter | Leader-Worker | Local | Personal |
 | GoClaw | Go | ~1.3K | Adapter | Gateway + Teams | Binary + Docker | Enterprise |
 | IronClaw | Rust | Growing | Adapter | Single + WASM | Cross-platform | Hybrid |
 | NanoClaw | TypeScript | N/A | Resistant | Single + containers | macOS + containers | Personal |
 | Nanobot | Python | ~37K | None | Single + subagent | Cross-platform | Personal |
 | ZeroClaw | Rust | ~29K | Adapter | Single + traits | Native | Personal |
-| HiClaw | Go+Shell | N/A | Adapter | Manager-Workers | Docker/K8s | Enterprise |
+| HiClaw (AgentTeams) | Py+Go+Shell | N/A | Adapter | Manager-Workers | Docker/K8s | Enterprise |
 | Hermes-Agent | Python | N/A | Native | Single + context | Linux/macOS/cloud | Personal |
 | Claw-AI-Lab | Py+Node.js | N/A | N/A | Research pipeline | Cross-platform | Academic |
 | SmolAgents | Python | ~26.7K | N/A | Code generation | Hybrid | Personal |
@@ -1669,14 +1681,17 @@ graph TD
 | AgentScope | Python | ~25.8K | Native | Event-driven multi-agent | Hybrid | Personal/Enterprise |
 | OpenFang | Rust | ~17.6K | Adapter | Agent OS | Single binary | Personal |
 | aider | Python | ~68K | N/A | Pair-programming (REPL) | Local CLI | Personal |
-| copilot-cli | TypeScript | N/A | N/A | Terminal agent (ACP) | Local CLI | Personal |
-| openhuman | Rust | N/A | N/A | Digital twin simulation | Local | Academic |
+| copilot-cli | Binary | N/A | Adapter | Terminal agent (MCP + ACP) | Local CLI | Personal |
+| openhuman | Rust | N/A | Native | Desktop AI harness (MCP-first) | Desktop (Tauri) + Docker | Personal |
 | kimi-code | TypeScript | ~1.4K | Adapter | Plugin-based framework | Cross-platform | Personal |
-| codex | Rust | ~86.9K | N/A | Terminal agent (sandboxed) | Local binary | Personal |
+| codex | Rust | ~86.9K | Adapter | Terminal agent (sandboxed) | Local binary | Personal |
 | eliza | TypeScript | ~18.7K | Adapter | Plugin-based agent OS | Multi-platform | Personal/Enterprise |
 | agent-zero | Python | ~18.3K | N/A | Single-agent autonomous | Local + Docker | Personal |
-| praisonai | Python | ~8.4K | N/A | Multi-agent Workforce | Hybrid | Enterprise |
+| praisonai | Python | ~8.4K | Adapter | Multi-agent Workforce | Hybrid | Enterprise |
 | rocketride-server | Python/C++ | ~5.0K | Adapter | Node-graph pipeline engine | Docker + server | Enterprise |
+| OpenWorker | Python / Rust / TS | ~12K | Native | Desktop-native (human-in-loop) | Desktop app + headless CLI | Personal |
+| Dify | Python + TypeScript | ~150K | N/A | Visual workflow pipeline | Docker Compose / cloud | Enterprise |
+| Qwen-Agent | Python | ~16.9K | N/A | Model-coupled framework | Hybrid | Personal |
 | browser-use | Python | ~109.7K | MCP server | Computer-use (browser) loop | Local / Cloud | Personal/Enterprise |
 
 ---
@@ -1704,6 +1719,6 @@ Platforms leave the catalog under `docs/governance.md` §5 and are recorded here
 
 ---
 
-*Last updated: August 2026*
-*Platforms tracked: 35 (11 claw ecosystem + 18 external frameworks + 5 CLI coding agents + 1 human digital twin)*
+*Last updated: December 2026*
+*Platforms tracked: 30 (10 claw ecosystem + 16 external frameworks + 3 CLI coding agents + 1 personal AI harness)*
 *Part of: AllClaws Personal AI Agent Ecosystem Research*

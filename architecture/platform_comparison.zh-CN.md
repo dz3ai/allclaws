@@ -1,21 +1,21 @@
-# 统一平台比较：全部 34 个 AI 代理平台
+# 统一平台比较：全部 30 个 AI 代理平台
 
 **[English](platform_comparison.md)** | 中文
 
-> AllClaws 跟踪的全部 35 个平台的标准化架构比较 — 11 个 claw 生态平台、18 个外部框架、5 个 CLI 编程代理和 1 个人类数字孪生平台。2026 年 8 月更新。
+> AllClaws 跟踪的全部 30 个 Tier-1 平台的标准化架构比较 — 10 个 claw 生态平台、16 个外部框架、3 个 CLI 编程代理和 1 个个人 AI harness 平台。2026 年 12 月更新（计数已与 Q4 2026 治理评审对账）。
 
 ---
 
 ## 概述
 
-本文档以标准化格式并排比较 AllClaws 研究项目跟踪的全部 35 个 AI 代理平台的架构。每个平台条目遵循统一格式，涵盖分类、设计原则、核心架构和架构图（如有）。
+本文档以标准化格式并排比较 AllClaws 研究项目跟踪的全部 30 个 AI 代理平台的架构。每个平台条目遵循统一格式，涵盖分类、设计原则、核心架构和架构图（如有）。
 
-35 个平台分为四组：
+30 个平台分为四组：
 
-- **Claw 生态（11 个）：** 起源于 Claw/OpenClaw 生态或与之紧密关联的平台。
-- **外部框架（18 个）：** 用于生态比较的行业参考框架。
-- **CLI 编程代理（4 个）：** 基于终端的 AI 编程助手（aider、copilot-cli、codex）。
-- **人类数字孪生（1 个）：** 学术/研究平台（openhuman）。
+- **Claw 生态（10 个）：** 起源于 Claw/OpenClaw 生态或与之紧密关联的平台。
+- **外部框架（16 个）：** 用于生态比较的行业参考框架。
+- **CLI 编程代理（3 个）：** 基于终端的 AI 编程助手（aider、copilot-cli、codex）。
+- **个人 AI Harness（1 个）：** 桌面原生个人代理 harness（openhuman）。
 
 ### 关键跨平台模式（2026 年 8 月）
 
@@ -41,20 +41,20 @@
 
 | 领域 | 描述 | 示例 |
 |------|------|------|
-| **个人力量倍增器** | 单用户或小团队；CLI 优先；本地部署 | OpenClaw、Nanobot、SmolAgents、ZeroClaw、NanoClaw、aider、copilot-cli、codex |
+| **个人力量倍增器** | 单用户或小团队；CLI 优先；本地部署 | OpenClaw、Nanobot、SmolAgents、ZeroClaw、NanoClaw、aider、copilot-cli、codex、openhuman |
 | **企业自动化** | 多用户；云端部署；治理和合规；基于协议的工具访问 | GoClaw、LangGraph、Swarms、HiClaw、CrewAI |
 | **个人/企业（混合）** | 跨越两种范式 | IronClaw |
-| **学术** | 研究和教育重点 | Claw-AI-Lab、openhuman |
+| **学术** | 研究和教育重点 | Claw-AI-Lab |
 
 ### 按 MCP 关系
 
 | 状态 | 含义 | 示例 |
 |------|------|------|
-| **原生** | 围绕 MCP 协议构建的框架 | Hermes-Agent |
-| **适配器** | MCP 作为集成层支持 | IronClaw、GoClaw、ZeroClaw、OpenClaw、HiClaw |
+| **原生** | 框架围绕 MCP 协议构建 | Hermes-Agent, AgentScope, OpenWorker, openhuman |
+| **适配器** | MCP 作为集成层支持 | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw, ClawTeam |
 | **抵制** | 明确避免 MCP 开销 | NanoClaw |
-| **无** | 无 MCP 集成 | ClawTeam、Nanobot |
-| **N/A** | 领域特定；MCP 不相关 | Claw-AI-Lab、aider、openhuman、copilot-cli、codex |
+| **无** | 无 MCP 集成 | Nanobot |
+| **N/A** | 领域特定；MCP 不相关 | Claw-AI-Lab |
 
 ---
 
@@ -70,7 +70,7 @@
 
 ### 概述
 
-OpenClaw 是自主 AI 代理的基础 TypeScript CLI 应用程序。支持 37+ 个消息频道、广泛的插件生态和跨平台部署（包括 iOS/Android 移动端）。随着创始人加入 OpenAI，基金会治理转型正在进行中。
+OpenClaw 是自主 AI 代理的基础 TypeScript CLI 应用程序。支持 37+ 消息频道、广泛的插件生态和跨平台部署（包括 iOS/Android 移动端）。治理已由 OpenClaw 基金会（501(c)(3)）确定；上游将 OpenAI 描述为"捐助者而非所有者"。
 
 ### 关键原则
 
@@ -83,10 +83,10 @@ OpenClaw 是自主 AI 代理的基础 TypeScript CLI 应用程序。支持 37+ �
 ### 核心架构
 
 - **语言：** TypeScript (ESM)
-- **入口点：** CLI 通过 `src/cli`
+- **入口点：** CLI 通过 `src/cli` (+ `openclaw.mjs` bin)
 - **架构模式：** 单代理 + 频道/插件扩展
-- **关键模块：** `src/provider-web.ts`、`src/infra`、`src/media`、频道模块（Telegram、Discord、Slack、Signal、iMessage、Web）、扩展（MSTeams、Matrix、Zalo）
-- **MCP 状态：** 适配器 — 通过插件扩展，非原生
+- **关键模块：** `src/plugin-sdk`（provider-web-search/fetch 和插件 SDK）、`src/infra`、`src/media`、`src/channels`（通用频道管道机制）、`src/mcp/`（核心 MCP 模块：channel-bridge、tools-serve、plugin-tools MCP 客户端）、频道产品作为扩展（`extensions/telegram`、`extensions/discord`、`extensions/slack`、`extensions/signal`、`extensions/imessage`、`extensions/msteams`、`extensions/matrix`、`extensions/zalo`、…）
+- **MCP 状态：** 适配器 — 核心 `src/mcp/` 模块（不再是纯插件）
 - **部署：** 跨平台（Mac、Windows、Linux、iOS、Android）
 - **LLM 支持：** Web 提供者
 - **内存：** 未指定
@@ -99,19 +99,19 @@ OpenClaw 是自主 AI 代理的基础 TypeScript CLI 应用程序。支持 37+ �
 ```mermaid
 graph TD
     A[CLI 入口：src/cli] --> B[命令：src/commands]
-    B --> C[Web 提供者：src/provider-web.ts]
+    B --> C[插件 SDK：src/plugin-sdk]
     B --> D[基础设施：src/infra]
     B --> E[媒体管道：src/media]
-    B --> F[频道：src/channels]
-    F --> G[Telegram]
-    F --> H[Discord]
-    F --> I[Slack]
-    F --> J[Signal]
-    F --> K[iMessage]
-    F --> L[Web]
+    B --> F[频道管道：src/channels]
     B --> M[路由：src/routing]
+    B --> P[核心 MCP：src/mcp]
     B --> N[扩展：extensions/*]
-    N --> O[插件如 MSTeams、Matrix]
+    N --> G[Telegram]
+    N --> H[Discord]
+    N --> I[Slack]
+    N --> J[Signal]
+    N --> K[iMessage]
+    N --> O[MSTeams、Matrix、Zalo 等]
 ```
 
 ---
@@ -137,16 +137,16 @@ ClawTeam 是一个多代理群体协调层，将单一 AI 代理转变为自组�
 ### 核心架构
 
 - **语言：** Python 3.10+
-- **入口点：** `clawteam` CLI 命令
-- **架构模式：** 多代理（领导-工作者）— 领导分解任务，工作者在隔离的 git worktree 中执行
-- **关键模块：** 团队生命周期、代理派生（tmux 后端）、任务管理、代理间消息（收件箱）、监控面板、工作空间管理、TOML 团队模板
-- **MCP 状态：** 无
+- **入口点：** `clawteam` CLI
+- **架构模式：** 多代理（领导-工作者）
+- **关键模块：** 团队生命周期、代理派生（tmux）、任务管理、代理间消息（收件箱）、监控面板、工作空间管理、MCP 服务器包（`clawteam/mcp/`：服务器 + 工具）
+- **MCP 状态：** 适配器 — `clawteam/mcp/` 将 ClawTeam 暴露为 MCP 服务器
 - **部署：** 本地；可选 ZeroMQ P2P 跨机器
 - **LLM 支持：** 依赖具体代理（OpenClaw、Claude Code、Codex、Nanobot、Cursor）
 - **内存：** `~/.clawteam/` 下的 JSON 文件
 - **数据库：** JSON 文件（基于文件）
 - **安全性：** 通过 git worktree 隔离代理
-- **测试：** 453 测试通过
+- **测试：** 705 个测试函数（2026 年 12 月计数；高于 8 月的 453）
 
 ### 架构图
 
@@ -182,7 +182,7 @@ graph TB
 
 ### 概述
 
-GoClaw 是一个多代理 AI 网关，作为单个 Go 二进制文件（~25 MB）部署，零运行时依赖。通过完整的多租户 PostgreSQL 隔离，在 13+ 个 LLM 提供商之间编排代理团队、代理间委托和质量门控工作流。
+GoClaw 是一个多代理 AI 网关，作为单个 Go 二进制文件（~25 MB）部署，零运行时依赖。通过完整的多租户 PostgreSQL 隔离，在 20+ 个 LLM 提供商之间编排代理团队、代理间委托和质量门控工作流（一个 SQLite-only 构建模式 `-tags sqliteonly` 编译掉 PostgreSQL 依赖，用于轻量级部署）。
 
 ### 关键原则
 
@@ -195,14 +195,14 @@ GoClaw 是一个多代理 AI 网关，作为单个 Go 二进制文件（~25 MB�
 ### 核心架构
 
 - **语言：** Go 1.26
-- **入口点：** `cmd/goclaw/main.go`
-- **架构模式：** 多代理网关 + 车道调度器 — 代理团队、委托和质量门控
-- **关键模块：** 网关（WS + HTTP）、代理循环（think→act→observe）、提供商（Anthropic 原生、OpenAI 兼容）、工具注册表（fs、exec、web、memory、MCP）、存储（PostgreSQL）、频道（Telegram、Feishu、Zalo、Discord、WhatsApp）、调度器（车道并发）、技能（SKILL.md + BM25）、记忆（pgvector）
+- **入口点：** 根目录 `main.go`（`cmd/` 包含 ~110 个 cobra 命令文件）
+- **架构模式：** 多代理网关 + 车道调度器
+- **关键模块：** 网关（WS + HTTP）、代理循环（think-act-observe）、提供商（Anthropic 原生、OpenAI 兼容、20+ 总计）、工具注册表（fs、exec、web、memory、MCP）、存储（PostgreSQL；通过 `-tags sqliteonly` 的 SQLite-only 构建模式）、频道（Telegram、Discord、Slack、WhatsApp、Feishu、Zalo、Facebook、Bitrix24、Pancake）、调度器（车道并发）、技能（SKILL.md + BM25）、记忆（pgvector）
 - **MCP 状态：** 适配器 — stdio/SSE/streamable-http
 - **部署：** 二进制 + Docker（~50 MB Alpine）
-- **LLM 支持：** 13+ 提供商
+- **LLM 支持：** 20+ 提供商
 - **内存：** PostgreSQL + pgvector（混合搜索）
-- **数据库：** PostgreSQL 15+（必需）
+- **数据库：** PostgreSQL 15+（默认；可选 SQLite-only 构建模式 -tags sqliteonly）
 - **安全性：** 5 层防御 — 速率限制、提示注入检测、SSRF 保护、Shell 拒绝模式、AES-256-GCM
 - **测试：** `go test`，含 race 检测器的集成测试
 
@@ -249,11 +249,11 @@ graph TB
 
 **分类：** Rust | 快速增长 | 个人/企业（混合）
 **仓库：** [github.com/nearai/ironclaw](https://github.com/nearai/ironclaw)
-**状态：** 活跃
+**状态：** 活跃（重启架构；2026 年 12 月的修订点是上游 main tip 的 2026-09-10）
 
 ### 概述
 
-IronClaw 是一个基于 Rust 的安全个人 AI 助手，优先考虑数据保护、多层安全和自我扩展能力。使用 WebAssembly 沙箱进行工具执行，PostgreSQL 进行持久化存储。最活跃的 claw 平台，单月 8 次发布。
+IronClaw 是一个基于 Rust 的安全个人 AI 助手，优先考虑数据保护和自我扩展能力。2026 年代码库完成了全面的引擎迁移：v1 单体和后来的 engine v2 都被移除，取而代之的是**重启代理架构**——一个由 60+ crate 组成的 Cargo 工作区，组织为 10 个 crate 家族（内核、车道、循环、基质、域、扩展、事件、应用、产品、合约），并由 `ironclaw_architecture_tests` 强制执行七层依赖矩阵。`old_engine_v2` 标签锚定在跟踪的修订点，标记了已退役的引擎线，而非当前设计。
 
 ### 关键原则
 
@@ -265,42 +265,38 @@ IronClaw 是一个基于 Rust 的安全个人 AI 助手，优先考虑数据保�
 
 ### 核心架构
 
-- **语言：** Rust
-- **入口点：** `src/main.rs`
-- **架构模式：** 单代理 + WASM 沙箱 — 基于能力的工具执行，在隔离沙箱中
-- **关键模块：** 代理编排、频道（REPL、HTTP、WASM）、沙箱（WASM）、编排器（Docker）、安全（提示注入防御）、密钥（AES-256-GCM）、数据库（PostgreSQL + pgvector）
-- **MCP 状态：** 适配器 — MCP 服务器与 WASM 工具并列
+- **语言：** Rust（Cargo 工作区，60+ crate，10 个家族）
+- **入口点：** `crates/app/ironclaw_cli/src/main.rs`（工作区默认成员；旧的根 `src/` 树不再存在）
+- **架构模式：** 单代理（重启架构，内核 → 车道 → 循环），事件驱动
+- **关键模块：** 内核/循环 crate（代理编排）、车道（`ironclaw_wasm` WASM 沙箱通过 wasmtime、`ironclaw_mcp`）、基质（PostgreSQL 通过 deadpool/tokio-postgres；第一类 libsql 通过 `ironclaw_libsql_runtime`）、扩展（注册表/主机/管理器 + Telegram、Slack、Web 应用包）、事件（事件驱动）、产品 crate（WebUI、OpenAI 兼容端点）
+- **MCP 状态：** 适配器 — 与 WASM 工具并列的专用 MCP 车道
 - **部署：** 跨平台（Mac、Win、Linux）
 - **LLM 支持：** 多提供商（NEAR AI、OpenAI 兼容）
-- **内存：** PostgreSQL + pgvector（全文 + 向量）
-- **数据库：** PostgreSQL 15+（必需）
-- **安全性：** WASM 沙箱端点白名单、主机边界凭证注入、提示注入防御、无遥测
-- **测试：** `cargo test`，含 testcontainers 的集成测试
+- **内存：** PostgreSQL 或 libsql，带向量 + 全文搜索
+- **数据库：** PostgreSQL 15+ 或 libsql（SQLite 兼容）
+- **安全性：** WASM 沙箱能力权限控制、主机边界凭证注入、提示注入防御、无遥测
+- **测试：** `cargo test`，含 testcontainers 的集成测试，架构测试强制执行 crate 依赖矩阵
 
 ### 架构图
 
 ```mermaid
 graph TD
-    A[CLI 入口：main.rs] --> B[引导：bootstrap.rs]
-    B --> C[应用：app.rs]
-    C --> D[频道]
-    D --> D1[REPL]
-    D --> D2[HTTP Webhooks]
-    D --> D3[WASM 频道]
-    D --> D4[Web Gateway SSE/WS]
-    C --> E[代理循环]
-    E --> F[路由器意图分类]
-    E --> G[调度器并行作业]
-    G --> I[Workers]
-    I --> J[编排器]
-    J --> K[Docker 沙箱]
-    J --> L[工具注册表]
-    L --> L1[内置工具]
-    L --> L2[MCP 服务器]
-    L --> L3[WASM 工具]
-    C --> M[工作区内存]
-    C --> N[安全层]
-    C --> O[DB PostgreSQL pgvector]
+    A[CLI 入口：ironclaw_cli] --> B[App Crate]
+    B --> C[内核]
+    C --> D[代理循环]
+    D --> E[车道]
+    E --> F[WASM 沙箱：ironclaw_wasm]
+    E --> G[MCP 车道：ironclaw_mcp]
+    E --> H[内置工具]
+    D --> I[扩展：registry/host/manager]
+    I --> I1[Telegram]
+    I --> I2[Slack]
+    I --> I3[Web 应用]
+    D --> J[基质]
+    J --> J1[PostgreSQL]
+    J --> J2[libsql 运行时]
+    C --> K[事件溯源：ironclaw_event_*]
+    B --> L[产品：WebUI + OpenAI 兼容端点]
 ```
 
 ---
@@ -308,49 +304,49 @@ graph TD
 ## NanoClaw
 
 **分类：** TypeScript（Node.js） | Docker 合作伙伴 | 个人力量倍增器
-**状态：** 活跃
+**状态：** 活跃 — v2 架构（v2026.10.0-17，2026 年 10 月修订点）
 
 ### 概述
 
-NanoClaw 是一个个人 Claude 助手，作为单个 Node.js 进程连接 WhatsApp 并将消息路由到在隔离容器中运行的 Claude Agent SDK。提供每组隔离的文件系统和记忆——生态中最突出的 MCP 抵制者。
+NanoClaw 是一个个人 Claude 助手。自 v2 重写（在 `docs/v1-to-v2-changes.md` 中记录）以来，它不再是"一个 Node 进程，一个 SQLite 文件和原生频道适配器"：v2 是一个**主机，为每个会话生成 Docker 容器**，将状态拆分到中央数据库加上每会话数据库对，通过显式实体模型（多对多代理↔组映射 + `user_roles` 所有者/管理员）路由消息，并通过技能安装频道。WhatsApp 仍是旗舰频道（通过 Baileys），Discord 和 Telegram 适配器通过频道注册表可插拔。
 
 ### 关键原则
 
-- 单进程架构，追求简约
-- 容器化代理隔离
-- 每组记忆和文件系统隔离
-- WhatsApp 作为主要频道
-- 明确避免 MCP 开销
+- 主机 + 每会话容器隔离（v2）
+- 显式实体模型，基于角色的访问（所有者/管理员）
+- 频道以 skill 形式安装，经可插拔注册表
+- 中央 + 每会话状态拆分
+- Claude Agent SDK 在容器内执行
 
 ### 核心架构
 
 - **语言：** TypeScript（Node.js）
 - **入口点：** `src/index.ts`
-- **架构模式：** 单代理 + 容器隔离
-- **关键模块：** WhatsApp 频道、IPC 观察者、消息路由器、容器运行器、任务调度器、SQLite 数据库
+- **架构模式：** 主机编排器生成每会话容器（v2）
+- **关键模块：** 主机编排器、实体模型路由器、频道注册表（`src/channels/channel-registry.ts`；WhatsApp 通过 Baileys、Discord、Telegram 适配器）、容器运行器（`src/container-runner.ts`，Docker 驱动）、Claude Agent SDK 运行器（`container/agent-runner/`，@anthropic-ai/claude-agent-sdk）、中央 + 每会话 SQLite（better-sqlite3）、任务调度器
 - **MCP 状态：** 抵制 — CLI 优先，基于容器，偏好直接工具执行
-- **部署：** macOS（launchctl）+ 容器化代理
+- **部署：** macOS（launchctl）+ 每会话 Docker 容器
 - **LLM 支持：** Claude Agent SDK
-- **内存：** 每组 CLAUDE.md 文件
-- **数据库：** SQLite
-- **安全性：** 每组容器隔离
+- **内存：** 每会话和每组 CLAUDE.md 文件
+- **数据库：** SQLite（中央 + 每会话对）
+- **安全性：** 每会话容器隔离；所有者/管理员用户角色
 - **测试：** 未指定
 
 ### 架构图
 
 ```mermaid
 graph TD
-    A[编排器：src/index.ts] --> B[WhatsApp 频道]
-    A --> C[IPC 观察者：src/ipc.ts]
-    A --> D[消息路由器：src/router.ts]
-    A --> E[配置：src/config.ts]
-    A --> F[容器运行器]
-    A --> G[任务调度器]
-    A --> H[数据库：src/db.ts]
-    F --> I[容器中的 Claude Agent SDK]
-    I --> J[每组隔离文件系统]
-    I --> K[每组记忆：CLAUDE.md]
-    I --> L[浏览器自动化]
+    A[主机：src/index.ts] --> B[实体模型路由器]
+    A --> C[频道注册表]
+    C --> C1[WhatsApp：Baileys]
+    C --> C2[Discord 适配器]
+    C --> C3[Telegram 适配器]
+    B --> D[容器运行器：每会话 Docker]
+    D --> E[容器中的 Claude Agent SDK]
+    E --> F[每会话文件系统 + SQLite]
+    E --> G[每组记忆：CLAUDE.md]
+    A --> H[中央数据库：SQLite]
+    A --> I[任务调度器]
 ```
 
 ---
@@ -362,11 +358,11 @@ graph TD
 
 ### 概述
 
-Nanobot 是一个超轻量级个人 AI 助手，核心代理代码仅约 4,000 行——比 OpenClaw 小 99%。以最小资源占用提供核心代理功能。通过 `pip install nanobot-ai` 安装。
+Nanobot 起步时是超轻量级个人 AI 助手（"核心约 4,000 行，比 OpenClaw 小 99%"），但已远超这一定位：截至 2026 年 12 月的修订点，仅 `nanobot/agent/` 包就有约 25,000 行（整个包约 177k 行），并新增了 `gateway/`、`sdk/`、`bus/`、`audio/`、`apps/`、`tui/` 和 `webui/` 子系统。通过 `pip install nanobot-ai` 安装。
 
 ### 关键原则
 
-- 超轻量级设计（~4,000 LOC 核心）
+- 起步超轻量（2026 年 5 月核心约 4,000 LOC；到 2026 年 12 月 agent 包约 25k LOC）
 - 研究就绪，代码清晰易读
 - 一键部署，简单易用
 - MCP 协议支持
@@ -377,7 +373,7 @@ Nanobot 是一个超轻量级个人 AI 助手，核心代理代码仅约 4,000 �
 - **语言：** Python 3.11+
 - **入口点：** `nanobot/__main__.py`（CLI 通过 Typer）
 - **架构模式：** 单代理 + 子代理支持
-- **关键模块：** 代理编排器、频道（8+：Telegram、Discord、Slack、WhatsApp、Feishu、QQ、Email、Matrix）、提供商（LiteLLM）、技能（ClawHub）、会话管理器、MCP 桥接
+- **关键模块：** 代理编排器、频道（18 个：Telegram、Discord、Slack、WhatsApp、Feishu、QQ、Email、Matrix、DingTalk、Linear、Mattermost、MoChat、MS Teams、NapCat、Signal、WebSocket、WeCom、Weixin）、提供商（LiteLLM）、技能（ClawHub）、会话管理器、MCP 桥接，以及 gateway/、sdk/、bus/、audio/、apps/、tui/、webui/ 子系统
 - **MCP 状态：** 无 — MCP 桥接可用但非核心
 - **部署：** 跨平台（Python + Docker）
 - **LLM 支持：** 通过 LiteLLM 多提供商（Anthropic、OpenAI、DeepSeek、Qwen、Moonshot 等）
@@ -416,7 +412,7 @@ graph TB
 ## ZeroClaw
 
 **分类：** Rust | ~29K stars | 个人力量倍增器
-**状态：** 活跃
+**状态：** 活跃 — microkernel 转型进行中（2026 年 12 月修订点为 v0.8.5-273；上游已发布 v0.9.x，含 OIDC/ADR-016 与 zerocode 应用）
 
 ### 概述
 
@@ -436,10 +432,10 @@ ZeroClaw 是一个 Rust 优先的自主代理运行时，为高性能和效率�
 - **语言：** Rust
 - **入口点：** `src/main.rs`
 - **架构模式：** 单代理 + trait 扩展
-- **关键模块：** 配置、代理编排、网关（webhook 服务器）、安全（策略、配对、密钥）、内存（markdown/sqlite + 嵌入向量）、提供商、频道（15+）、工具（shell、file、memory、browser）、外设（STM32、RPi GPIO）
+- **关键模块：** 处于 **microkernel 转型**中的 workspace crates（实现正从 `src/` 单体迁入 publish 封禁的 crates；`src/providers` 现在只剩薄壳）、配置、代理编排、网关（webhook 服务器）、安全（策略、配对、密钥）、内存（markdown/sqlite + 嵌入向量）、提供商（20+ 原生 provider crate + 兼容模型目录）、频道（50+ 个频道实现：telegram/matrix/discord/slack/signal/imessage/irc/line/lark/dingtalk/qq/nostr/bluesky/reddit/notion/gmail/amqp 等）、工具（shell、file、memory、browser）、外设（STM32、RPi GPIO），以及新增的 `apps/`：zerocode（编码代理）、zerorelay、tauri（桌面）
 - **MCP 状态：** 适配器 — stdio/SSE
 - **部署：** 原生（Linux 等）；跨平台
-- **LLM 支持：** 8 原生 + 29 兼容提供商
+- **LLM 支持：** 20+ 原生 provider crate + 兼容模型目录
 - **内存：** Markdown/SQLite 配合嵌入向量和向量合并
 - **数据库：** SQLite
 - **安全性：** 首要安全，互联网邻接；基于策略
@@ -451,34 +447,34 @@ ZeroClaw 是一个 Rust 优先的自主代理运行时，为高性能和效率�
 
 ---
 
-## HiClaw
+## HiClaw (AgentTeams)
 
-**分类：** Go + Shell | 活跃开发 | 企业自动化
-**状态：** 活跃
+**分类：** Python（Manager）+ Go（K8s Controller）+ Shell | 活跃开发 | 企业自动化
+**状态：** 活跃 — 上游已改名 **AgentTeams**（helm registry `agentteams/`）；2026 年 12 月修订点为 v1.2.5 + Dashboard v1.3.1
 
 ### 概述
 
-HiClaw 是一个企业级多代理运行时，将 Kubernetes 风格的声明式资源引入 AI 代理编排。管理-工作者架构，配备团队模板、工作者市场和基于 Nacos 的技能注册中心。
+HiClaw 是一个企业级多代理运行时，将 Kubernetes 风格的声明式资源引入 AI 代理编排，上游以 **AgentTeams** 之名开发。管理-工作者架构，配备团队模板、工作者模板市场和基于 Nacos 的技能注册中心。当前修订点新增 `agentteams-controller`（Kubernetes controller + Helm chart）与 Dashboard；manager 默认运行时为 `openclaw`，自 v1.2.3 起推荐 QwenPaw（`qwenpaw`）作为本地运行时，另有 hermes/deepseek-harness/openhuman 等工作者 harness。
 
 ### 关键原则
 
-- Kubernetes 风格声明式资源（YAML）
+- Kubernetes 风格声明式资源（YAML Worker/Team/Human）
 - 管理-工作者编排模式
 - 企业级多租户支持
-- 工作者模板市场
+- 工作者模板市场 + 多 harness 工作者
 - 基于 Nacos 的技能发现
 
 ### 核心架构
 
-- **语言：** Go + Shell 脚本
-- **入口点：** `hiclaw` CLI + Docker Compose
+- **语言：** Python（manager：`manager/src/agentteams_manager/`）+ Go（Kubernetes controller：`agentteams-controller/`）+ Shell
+- **入口点：** `hiclaw` CLI + Docker Compose / Helm
 - **架构模式：** 管理-工作者
-- **关键模块：** 工作者资源（YAML）、团队资源、人力资源（HITL）、Manager CoPaw 运行时、Nacos 技能注册中心、工作者模板市场
+- **关键模块：** Worker/Team/Human YAML 资源、Manager 运行时（默认 `openclaw`；可选 CoPaw/QwenPaw）、Nacos 技能注册中心、工作者模板市场、`agentteams-controller`（K8s controller + Helm chart）、Dashboard
 - **MCP 状态：** 适配器
-- **部署：** Docker Compose（开发），Kubernetes（生产）
+- **部署：** Docker Compose（开发），Helm / Kubernetes（生产）
 - **LLM 支持：** 网关管理
 - **内存：** MinIO 共享文件系统
-- **数据库：** PostgreSQL + MinIO
+- **数据库：** Tuwunel（Matrix）状态存储 + MinIO 对象存储——捆绑栈为 Tuwunel + MinIO + Higress 网关 + controller，无 PostgreSQL
 - **安全性：** 网关凭证隔离；多租户工作空间隔离
 - **测试：** 未指定
 
@@ -487,17 +483,19 @@ HiClaw 是一个企业级多代理运行时，将 Kubernetes 风格的声明式�
 ```mermaid
 graph TB
     A[CLI 入口：hiclaw] --> B[资源管理器]
-    B --> C[工作者资源]
-    B --> D[团队资源]
-    B --> E[人力资源]
+    B --> C[工作者资源：YAML]
+    B --> D[团队资源：YAML]
+    B --> E[人力资源：HITL]
     C --> F[工作者模板]
+    C --> F1[工作者 Harness：hermes / deepseek / openhuman / qwenpaw]
     D --> G[团队定义]
     E --> H[人类代理]
-    B --> I[Manager CoPaw 运行时]
+    B --> I[Manager 运行时：openclaw / QwenPaw]
     I --> J[Nacos 技能注册中心]
-    I --> K[PostgreSQL 状态]
+    I --> K[Tuwunel 状态存储]
     I --> L[MinIO 文件存储]
-    B --> M[Docker/Kubernetes 部署]
+    B --> M[agentteams-controller：K8s + Helm]
+    B --> N[Dashboard]
 ```
 
 ---
@@ -887,6 +885,53 @@ graph TD
 
 ---
 
+## kimi-code
+
+**分类：** TypeScript | ~1.4K stars | 个人力量倍增器
+**仓库：** [github.com/MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code)
+**状态：** 活跃
+
+### 概述
+
+MoonshotAI 的下一代代理框架，以 monorepo 形式构建，采用插件架构并支持 MCP。为构建自定义 AI 代理提供可扩展的工具与代理编排能力。
+
+### 关键原则
+
+- Monorepo 架构，内聚开发
+- 插件架构，面向可扩展性
+- MCP（Model Context Protocol）支持
+- MIT 开源许可证
+
+### 核心架构
+
+- **语言：** TypeScript
+- **入口点：** 库 / CLI
+- **架构模式：** 基于插件的代理框架（monorepo）
+- **关键模块：** Agent 核心、插件注册表、MCP 集成、工具系统
+- **MCP 状态：** 适配器 — 经插件架构支持 MCP
+- **部署：** 跨平台
+- **LLM 支持：** MoonshotAI（Kimi）
+- **内存：** 未指定
+- **数据库：** 未指定
+- **安全性：** 未指定
+- **测试：** 未指定
+
+### 架构图
+
+```mermaid
+graph TD
+    A[入口点] --> B[Agent 核心]
+    B --> C[插件注册表]
+    C --> C1[插件 A]
+    C --> C2[插件 B]
+    C --> C3[插件 N]
+    B --> D[MCP 集成]
+    B --> E[工具系统]
+    B --> F[LLM 提供商]
+```
+
+---
+
 ## AgentScope
 
 **分类：** Python 3.11+ | ~25.8K stars | 个人/企业（混合）
@@ -910,14 +955,14 @@ graph TD
 - **语言：** Python 3.11+
 - **入口：** 库导入 (`from agentscope.agent import Agent`) 或 FastAPI 服务
 - **架构模式：** 多代理（事件驱动，流式）
-- **关键模块：** Agent（ReAct 循环）、Model（8+ 提供商）、Tool/Toolkit（内置 + MCP）、Workspace（本地/Docker/E2B）、权限引擎、事件总线、中间件（追踪、记忆、预算、TTS）、App（FastAPI 服务含存储/会话/团队）
+- **关键模块：** Agent（ReAct 循环）、Model（11 个提供商包：DashScope、OpenAI chat/response、Anthropic、DeepSeek、Gemini、MiniMax、Moonshot、Ollama、Volcengine、xAI）、Tool/Toolkit（内置 + MCP）、Workspace（6 种沙箱后端：本地、Docker、E2B、Kubernetes、Bubblewrap、Apple Containers；另有 Daytona）、权限引擎、事件总线、中间件（追踪、mem0 长期记忆、模型路由、RAG、预算、TTS）、App（FastAPI 服务含存储/会话/团队）；新增顶层模块：classifier、console、credential、asr、realtime、tui、sop、skill、rag、pipeline、embedding
 - **MCP 状态：** 原生 — 内置 MCP 客户端（stdio + HTTP/SSE/streamable）
 - **部署：** 混合 — 本地库 + FastAPI 生产服务
-- **LLM 支持：** DashScope (Qwen)、OpenAI、Anthropic、DeepSeek、Gemini、Moonshot、Ollama、xAI
+- **LLM 支持：** DashScope (Qwen)、OpenAI、Anthropic、DeepSeek、Gemini、MiniMax、Moonshot、Ollama、Volcengine、xAI
 - **记忆：** 会话内状态 + mem0 中间件长期记忆
 - **数据库：** Redis（可选，服务存储）；否则内存
-- **安全：** 权限引擎（bypass/ask 模式，规则引擎）、工作区沙箱（本地/Docker/E2B）
-- **测试：** ~42,800+ 行测试代码
+- **安全：** 权限引擎（bypass/ask 模式，规则引擎）、工作区沙箱（本地/Docker/E2B/K8s/Bubblewrap/Apple Containers）
+- **测试：** 约 122,500 行测试代码，200+ 文件（2026 年 12 月计数；高于 8 月的约 42,800）
 
 ### 架构图
 
@@ -952,7 +997,7 @@ graph TB
 | **MCP** | 原生 | 无 | 无 |
 | **沙箱** | 本地/Docker/E2B | 未指定 | Docker |
 | **多租户** | 内置 (FastAPI + Redis) | 未指定 | 未指定 |
-| **LLM 提供商** | 8+ | 通过 LangChain | 多种 |
+| **LLM 提供商** | 11 | 通过 LangChain | 多种 |
 
 *AutoGen 已于 2026 年 10 月被上游归档并退出目录（见历史附录）；此对比表保持原样。*
 
@@ -967,22 +1012,22 @@ graph TB
 
 ### 概述
 
-eliza 是一个用 TypeScript 构建的 monorepo "智能体操作系统"。它将 25+ 个子包（agent、core、os、lifeops、plugins）打包成插件优先的代理 OS。内置社交、加密和消息频道连接器（Discord、Telegram、Slack），支持多平台部署。在 eliza 中一切皆为插件——从频道到模型提供商再到角色定义。
+eliza 是一个用 TypeScript 构建的 monorepo "智能体操作系统"。它将 27 个子包（agent、core、app、cli、plugins 等）打包成插件优先的代理 OS。内置社交、加密和消息频道连接器（Discord、Telegram、Slack），支持多平台部署。在 eliza 中一切皆为插件——从频道到模型提供商再到角色定义。（本条目早期版本列出 `os` 与 `lifeops` 为包；2026 年 12 月审计发现它们是 `core`/`app` 内的运行时模块——如 `core/src/lifeops-passive-connectors.ts`——并非独立包。）
 
 ### 关键原则
 
 - 插件优先架构 — 频道、提供商和角色均为插件
-- Monorepo "智能体 OS"，含 25+ 个内聚包
-- 全 TypeScript 实现（agent、core、os、lifeops、plugins）
+- Monorepo "智能体 OS"，含 27 个内聚包
+- 全 TypeScript 实现（agent、core、app、cli、plugins）
 - 多平台部署，含社交/加密/消息连接器
 - 角色驱动的代理定义
 
 ### 核心架构
 
 - **语言：** TypeScript
-- **入口点：** Monorepo 包（agent/core/os 入口）
+- **入口点：** Monorepo 包（agent/core/app 入口）
 - **架构模式：** 基于插件的代理操作系统（monorepo）
-- **关键模块：** agent、core、os、lifeops、plugins（25+ 包）；频道插件（Discord、Telegram、Slack）；模型提供商插件；角色定义插件
+- **关键模块：** agent、core（含 lifeops 被动连接器）、app、cli、plugins（27 包）；频道插件（Discord、Telegram、Slack）；模型提供商插件；角色定义插件
 - **MCP 状态：** 适配器 — 通过插件集成
 - **部署：** 多平台（跨平台）
 - **LLM 支持：** 通过插件多提供商
@@ -997,8 +1042,8 @@ eliza 是一个用 TypeScript 构建的 monorepo "智能体操作系统"。它�
 graph TB
     A[Monorepo 入口] --> B[core]
     A --> C[agent]
-    A --> D[os]
-    A --> E[lifeops]
+    A --> D[app]
+    A --> E[cli]
     A --> F[plugins]
     F --> F1[频道插件]
     F1 --> F1a[Discord]
@@ -1017,8 +1062,8 @@ graph TB
 
 **分类：** Python | ~18.3K stars | 自定义非标准许可证 | 个人
 **仓库：** [github.com/agent0ai/agent-zero](https://github.com/agent0ai/agent-zero)
-**版本：** v2.2
-**状态：** 活跃（上次提交 4 天前）
+**版本：** v2.14（2026 年 12 月修订点，tag 精确匹配）
+**状态：** 活跃（上游 main 位于 v2.16）
 
 ### 概述
 
@@ -1037,7 +1082,7 @@ agent-zero 是一个单代理自主框架，采用刻意扁平的架构。单个
 - **语言：** Python
 - **入口点：** `agent.py`（或 `run_ui.py` 用于 Web UI）
 - **架构模式：** 单代理自主循环
-- **关键模块：** agent.py、models.py、prompts/、plugins/、extensions/、knowledge/、run_ui.py
+- **关键模块：** agent.py、models.py、prompts/、plugins/、extensions/、knowledge/、run_ui.py；较新的顶层目录：`agents/`（角色代理：agent0/default/developer/hacker/researcher/tiny-local）、`skills/`、`tools/`、`api/`、`helpers/`、`lib/`、`security-review/`、`webui/`
 - **MCP 状态：** N/A
 - **部署：** 本地 + Docker（工具执行隔离）
 - **LLM 支持：** 多提供商
@@ -1068,16 +1113,17 @@ graph TD
 
 **分类：** Python | ~8.4K stars | MIT | 企业/个人
 **仓库：** [github.com/MervinPraison/PraisonAI](https://github.com/MervinPraison/PraisonAI)
-**版本：** v4.6.126
+**版本：** v4.7.15（2026 年 12 月修订点；上游 v4.9.0）
 **状态：** 极度活跃（每日发布）
 
 ### 概述
 
-PraisonAI 是一个多代理 "AI 劳动力" 框架，采用 4 层包模型。内置记忆与 RAG，支持 100+ 个 LLM，并提供 Python、TypeScript 和 Rust SDK。自称 "自我改进"（该声明需独立验证）。是企业多代理编排领域 CrewAI、AutoGen 和 LangGraph 的直接竞争者。
+PraisonAI 是一个多代理 "AI 劳动力" 框架，按**三个 tier 九个包**组织（见 `ARCHITECTURE.md`）：`praisonaiagents` 核心、七个 tier-2 能力包（`praisonai-mcp` MCP 服务器宿主，含鉴权与能力适配器；`praisonai-sandbox` Docker/E2B/Modal/Sandlock 沙箱；`praisonai-deploy`、`praisonai-bot`、`praisonai-train`、`praisonai-browser`、`praisonai-desktop`），以及 `praisonai` 包装器。`src/` 另有 desktop、mobile、TypeScript 与 Rust 包（共 13 个包）。内置记忆与 RAG，支持 100+ 个 LLM，并自称 "自我改进"（该声明需独立验证）。是企业多代理编排领域 CrewAI、AutoGen 和 LangGraph 的直接竞争者。
 
 ### 关键原则
 
 - 多代理 "AI 劳动力" 编排
+- 三个 tier 九个包（核心 → 能力包 → 包装器）
 - 内置记忆 + 跨代理 RAG
 - 100+ 个 LLM 提供商支持
 - 跨语言 SDK（Python、TypeScript、Rust）
@@ -1087,14 +1133,14 @@ PraisonAI 是一个多代理 "AI 劳动力" 框架，采用 4 层包模型。内
 
 - **语言：** Python（+ TypeScript 和 Rust SDK）
 - **入口点：** 库导入 / CLI
-- **架构模式：** 多代理编排（4 层包模型）
-- **关键模块：** 多代理编排、记忆子系统、RAG 管道、LLM 提供商抽象（100+）、跨语言 SDK
-- **MCP 状态：** N/A
+- **架构模式：** 多代理编排（三 tier 九包模型）
+- **关键模块：** `praisonaiagents` 核心（编排、记忆子系统、RAG 管道、LLM 提供商抽象）；tier-2：`praisonai-mcp`（MCP 服务器宿主、鉴权、能力适配器）、`praisonai-sandbox`（Docker/E2B/Modal/Sandlock）、`praisonai-deploy`、`praisonai-bot`、`praisonai-train`、`praisonai-browser`、`praisonai-desktop`；包装器 `praisonai`；另有 desktop/mobile/Rust/TS 包
+- **MCP 状态：** 适配器 — `praisonai-mcp` 提供 MCP 服务器宿主
 - **部署：** 混合（本地 + 云端）
 - **LLM 支持：** 100+ 提供商
 - **记忆：** 内置（跨代理）
 - **数据库：** RAG 支持的向量存储
-- **安全性：** 未指定
+- **安全性：** 经 praisonai-sandbox 的分层沙箱
 - **测试：** 未指定
 
 ### 架构图
@@ -1120,28 +1166,28 @@ graph TB
 
 **分类：** Python/C++ | ~5.0K stars | MIT | 企业
 **仓库：** [github.com/rocketride-org/rocketride-server](https://github.com/rocketride-org/rocketride-server)
-**版本：** client-mcp-v1.2.0-prerelease
+**版本：** client-mcp v1.5.0（monorepo 3.5.0；2026 年 12 月修订点）
 **状态：** 活跃（今日更新）
 
 ### 概述
 
-rocketride-server 是一个高性能 AI 管道引擎，含 C++ 核心和 50+ 个 Python 可扩展节点。它是唯一被跟踪的具备原生 C++ 执行引擎的平台。管道以节点图而非对话方式组合。内置 13+ 个模型提供商、8+ 个向量数据库、VS Code 扩展、TypeScript/Python SDK 和 Docker 部署。
+rocketride-server 是一个高性能 AI 管道引擎，含 C++ 核心和 150+ 个 Python 可扩展节点包。它是唯一被跟踪的具备原生 C++ 执行引擎的平台。管道以节点图而非对话方式组合。内置 20+ 个模型提供商节点、10 个存储节点（向量/图数据库）、VS Code 扩展、TypeScript/Python SDK 和 Docker 部署。
 
 ### 关键原则
 
 - C++ 性能核心 + Python 可扩展性
 - 基于节点的管道组合（节点图，非对话）
-- 50+ 个 Python 可扩展节点
-- 广泛的提供商/存储支持（13+ 模型提供商，8+ 向量数据库）
+- 150+ 个 Python 可扩展节点包
+- 广泛的提供商/存储支持（20+ 模型提供商节点，10 个存储节点）
 - 一流工具链 — VS Code 扩展 + 多语言 SDK
 
 ### 核心架构
 
-- **语言：** C++ 核心 + Python 可扩展层
+- **语言：** C++ 核心（CMake + vcpkg）+ Python 可扩展层
 - **入口点：** 服务器 / SDK（TypeScript/Python）
 - **架构模式：** 节点图管道引擎
-- **关键模块：** C++ 执行核心、50+ Python 可扩展节点、模型提供商（13+）、向量数据库（8+）、VS Code 扩展、TypeScript/Python SDK
-- **MCP 状态：** 适配器 — MCP 客户端支持（client-mcp 预发布）
+- **关键模块：** C++ 执行核心（`packages/server`，CMakeLists）、150+ Python 节点包（`nodes/src/nodes/`：21 个 `llm_*` 提供商节点、10 个 `db_*`/`graph_*` 存储节点）、VS Code 扩展（`apps/vscode`）、TypeScript SDK（`packages/client-typescript`）、Python SDK（`packages/client-python`）、MCP 客户端（`packages/client-mcp` v1.5.0）
+- **MCP 状态：** 适配器 — MCP 客户端支持（client-mcp v1.5.0）
 - **部署：** Docker + 服务器
 - **LLM 支持：** 13+ 提供商
 - **记忆：** 向量存储支持（8+）
@@ -1155,11 +1201,11 @@ rocketride-server 是一个高性能 AI 管道引擎，含 C++ 核心和 50+ 个
 graph TB
     A[服务器入口 / SDK] --> B[C++ 执行核心]
     B --> C[节点图引擎]
-    C --> D[50+ Python 可扩展节点]
+    C --> D[150+ Python 可扩展节点]
     B --> E[模型提供商]
-    E --> E1[13+ 提供商]
-    B --> F[向量数据库]
-    F --> F1[8+ 向量数据库]
+    E --> E1[20+ 提供商]
+    B --> F[存储节点]
+    F --> F1[10 个存储节点]
     A --> G[工具链]
     G --> G1[VS Code 扩展]
     G --> G2[TypeScript SDK]
@@ -1175,11 +1221,11 @@ graph TB
 
 **分类：** Python / Rust / TypeScript | ~12K 星 | 桌面原生 Agent
 **仓库：** [github.com/andrewyng/openworker](https://github.com/andrewyng/openworker)
-**状态：** 活跃（v0.1.6）
+**状态：** 活跃（2026 年 12 月修订点为 v0.3.4）
 
 ### 概述
 
-吴恩达团队开发的桌面原生 Agent 协作工具，基于 aisuite 构建。结合 Python Agent 引擎、React/Tauri 桌面 UI 和 Rust 语音转文字侧车进程。所有关键操作（写入、发送、shell 命令）均采用审批门控，原生集成 MCP 工具并支持逐工具控制。
+吴恩达团队开发的桌面原生 Agent 协作工具，基于 aisuite 构建。结合 Python Agent 引擎、React/Tauri 桌面 UI 和 Rust 语音转文字侧车进程；自 v0.3.x 起还可作为**无头运行时与 CLI**（`openworker up` / `openworker run`）运行。所有关键操作（写入、发送、shell 命令）均采用审批门控，原生集成 MCP 工具并支持逐工具控制。
 
 ### 关键原则
 
@@ -1188,19 +1234,20 @@ graph TB
 - MCP 原生（任何 MCP 兼容工具均可插入，支持逐工具控制）
 - BYO 模型（OpenAI、Anthropic、GLM、DeepSeek、Kimi、Qwen、Ollama）
 - 上下文压缩（OPE-27：纯模块 + 引擎钩子 + 失败策略 + 持久化）
+- 桌面 UI 与无头运行时/CLI 双部署形态
 
 ### 核心架构
 
 - **语言：** Python（引擎）、Rust（语音转文字）、TypeScript（GUI）
-- **入口点：** 桌面应用
+- **入口点：** 桌面应用，或无头运行时 + CLI
 - **架构模式：** 单 Agent、人在环路
-- **核心模块：** `coworker/`（Agent 引擎、模型提供商、连接器、MCP 客户端、记忆、自动化）、`surfaces/gui/`（React + Tauri 桌面应用）、`stt/`（Rust 语音转文字侧车）
+- **核心模块：** `coworker/`（Agent 引擎、模型提供商、连接器、MCP 客户端、记忆、自动化；新增子系统：`headless/`、`automation/`、`teams/`、`server/` 本地代理服务器、`remote/`、`tui/`、`subscriptions/`，以及 reviewer/risk/audit 模块）、`surfaces/gui/`（React + Tauri 桌面应用）、`stt/`（Rust 语音转文字侧车）
 - **MCP 状态：** 原生 — 逐工具控制 + 审批门控
-- **部署：** 桌面应用
+- **部署：** 桌面应用，或无头运行时 + CLI
 - **LLM 支持：** OpenAI、Anthropic、GLM、DeepSeek、Kimi、Qwen、Ollama
 - **记忆：** 对话上下文 + 压缩
 - **数据库：** 未指定
-- **安全：** 所有关键操作需审批门控
+- **安全：** 所有关键操作需审批门控；Slack 集成受审批/考勤开关门控
 
 ---
 
@@ -1208,25 +1255,26 @@ graph TB
 
 **分类：** Python + TypeScript | ~150K 星 | 可视化工作流平台
 **仓库：** [github.com/langgenius/dify](https://github.com/langgenius/dify)
-**状态：** 活跃（v1.16.1）
+**状态：** 活跃（2026 年 12 月修订点为 v1.17.1；上游 v1.21.0）
 
 ### 概述
 
-面向 LLM 应用的可视化工作流平台。拖拽式工作流节点定义 Agent 行为，无需代码。Open-core 许可（修改版 Apache 2.0）。AllClaws 跟踪的最商业化导向的平台。基础设施：PostgreSQL、Redis、Weaviate（向量数据库）。
+面向 LLM 应用的可视化工作流平台。拖拽式工作流节点定义 Agent 行为，无需代码。Open-core 许可（修改版 Apache 2.0）。AllClaws 跟踪的最商业化导向的平台。基础设施：PostgreSQL、Redis、Weaviate（向量数据库）。2026 年末，仓库在可视化工作流之外还新增了代理层：`dify-agent/`（独立的 Pydantic AI 服务，带原生能力与工具集）与 `dify-agent-runtime/`（Go 运行时：shellctl 服务器、PTY sanitizer、SQLite 退出记录器）。
 
 ### 关键原则
 
 - 可视化管道（拖拽式工作流节点，而非代码）
 - Open-core 许可（修改版 Apache 2.0，带多租户和 LOGO 限制）
-- Skill 包（v1.16.0：可配置上传限制，Skill 作为可部署制品）
+- Skill 包（可配置上传限制，Skill 作为可部署制品）
+- 代理层：dify-agent（Pydantic AI）+ dify-agent-runtime（Go）
 - 多租户平台即服务
 
 ### 核心架构
 
-- **语言：** Python（后端，v1.3.0 起使用 uv）、TypeScript（React、pnpm）
+- **语言：** Python（后端，v1.3.0 起使用 uv；要求 Python ~=3.13）、TypeScript（React、pnpm）、Go（`dify-agent-runtime/`）
 - **入口点：** Docker Compose 部署
-- **架构模式：** 可视化工作流、平台即服务
-- **核心模块：** `api/`（后端 API、工作流引擎、RAG）、`web/`（可视化工作流构建器 UI）、`docker/`（中间件编排）
+- **架构模式：** 可视化工作流、平台即服务（+ 独立代理服务）
+- **核心模块：** `api/`（后端 API、工作流引擎、RAG）、`web/`（可视化工作流构建器 UI）、`docker/`（中间件编排）、`dify-agent/`（Pydantic AI 代理服务）、`dify-agent-runtime/`（Go 运行时：shellctl 服务器、PTY sanitizer、SQLite 退出记录器）、`sdks/`（nodejs/php 客户端）、`cli/`（Node CLI）、`skills/`（difyctl）
 - **MCP 状态：** N/A
 - **部署：** Docker Compose（自托管）或云
 - **LLM 支持：** OpenAI、Anthropic、GLM、DeepSeek、Qwen、Ollama 及 100+ 提供商
@@ -1284,7 +1332,7 @@ graph TB
 - 浏览器原生 agent 循环（任务 → 导航 → 观察 DOM → 动作 → 循环）
 - Pydantic v2 类型化动作 schema（强校验 + LLM 调用完整性）
 - 云/生产双轨——`@sandbox()` 装饰器把本地代码升级为托管生产 agent
-- 经 LiteLLM 模型无关（ChatBrowserUse、OpenAI、Anthropic、Google、本地）
+- 经第一方 `browser_use/llm/` 提供商模块实现模型无关（ChatBrowserUse、OpenAI、Anthropic、Google、Groq、Mistral、DeepSeek、Cerebras、AWS、Azure，LiteLLM 为其中一种选项）
 
 ### 核心架构
 
@@ -1308,7 +1356,7 @@ graph TB
 
 **分类：** Python | ~68K stars | 个人力量倍增器
 **仓库：** [github.com/paul-gauthier/aider](https://github.com/paul-gauthier/aider)
-**状态：** 活跃 (v0.86.3.dev)
+**状态：** 活跃（2026 年 12 月修订点为 v0.86.3.dev-53）
 
 ### 概述
 
@@ -1357,30 +1405,31 @@ graph TD
 
 ## copilot-cli
 
-**分类：** TypeScript | GitHub 原生 | 个人力量倍增器
+**分类：** 二进制分发（仓库内无源码） | GitHub 原生 | 个人力量倍增器
 **仓库：** [github.com/githubnext/copilot-cli](https://github.com/githubnext/copilot-cli)
-**状态：** 活跃 (v1.0.49)
+**状态：** 活跃（2026 年 12 月修订点为 v1.0.98）
 
 ### 概述
 
-copilot-cli 是 GitHub 的 Copilot 驱动的终端代理，将 AI 辅助直接带入命令行。使用 ACP（Agent Communication Protocol）实现 GitHub 生态内结构化交互。
+copilot-cli 是 GitHub 的 Copilot 驱动的终端代理，将 AI 辅助直接带入命令行。被跟踪的仓库只发布文档——`README.md`、`changelog.md` 与一个 `install.sh` 引导脚本（`curl … | bash`）；仓库内没有应用源码或包清单，因此下述模块级描述基于文档化的产品而非可审计代码。扩展性以 MCP 优先（默认内置 GitHub 的 MCP server，另支持 LSP），CLI 也可经 `copilot --acp` 以 **Agent Client Protocol（ACP）** 服务器模式暴露自身。
 
 ### 关键原则
 
 - GitHub 原生 — 与 GitHub 工作流深度集成
-- ACP 协议 — 用于结构化终端交互的 Agent Communication Protocol
+- MCP 驱动的扩展性 — 默认内置 GitHub MCP server；支持 LSP
+- ACP（Agent Client Protocol）服务器模式（`--acp`）
 - 终端优先 — 原生工作于 shell 环境
 - GitHub Copilot 基础设施 — 利用现有 Copilot AI 模型
 
 ### 核心架构
 
-- **语言：** TypeScript
+- **语言：** 经 `install.sh` 的二进制分发（仓库内仅有 README/changelog/安装脚本）
 - **入口点：** CLI
-- **架构模式：** 终端代理 + ACP 协议
-- **关键模块：** ACP 客户端、GitHub 集成、终端 UI、命令解析器
-- **MCP 状态：** GitHub 原生（ACP 协议）
-- **部署：** npm install
-- **LLM 支持：** GitHub Copilot（基于 OpenAI）
+- **架构模式：** 终端代理 + MCP 扩展性（+ 可选 ACP 服务器模式）
+- **关键模块：** 无法从被跟踪仓库审计（无源码）；文档化表面：CLI、MCP server 集成、ACP 服务器模式、LSP
+- **MCP 状态：** 适配器 — MCP 驱动的扩展性是文档化核心；ACP 为可选服务器模式
+- **部署：** shell 引导脚本（`curl … | bash`），非 npm
+- **LLM 支持：** GitHub Copilot
 - **内存：** 基于会话
 - **数据库：** 无
 - **安全性：** GitHub 认证
@@ -1390,10 +1439,10 @@ copilot-cli 是 GitHub 的 Copilot 驱动的终端代理，将 AI 辅助直接�
 
 ```mermaid
 graph TD
-    A[CLI 入口] --> B[ACP 客户端]
+    A[CLI 入口] --> B[MCP 客户端：GitHub MCP Server]
     B --> C[GitHub Copilot API]
     B --> D[终端 UI]
-    A --> E[命令解析器]
+    A --> E[ACP 服务器模式：--acp]
     A --> F[GitHub 集成]
     F --> G[仓库上下文]
     F --> H[PR/Issue 上下文]
@@ -1410,26 +1459,26 @@ graph TD
 
 ### 概述
 
-Codex CLI 是 OpenAI 的轻量级终端编程代理。基于 Rust 的 CLI 工具，支持沙箱执行环境，为开发者提供快速迭代式的 AI 辅助编程体验。支持 GPT-4o、o3、o4-mini 模型。
+Codex CLI 是 OpenAI 的轻量级终端编程代理，构建于 Rust（`codex-rs` Cargo 工作区）。基于 Rust 的 CLI 工具，支持分层操作系统沙箱执行，为开发者提供快速迭代式的 AI 辅助编程体验。README 已不再列出具体模型；代码与配置默认使用 GPT-5 家族（gpt-5.x 变体），取代早期的 GPT-4o/o3/o4-mini 一代。
 
 ### 关键原则
 
-- 沙箱执行 — 代码在隔离环境中运行，保障安全性
+- 沙箱执行 — Linux 上 Landlock/seccomp（`linux-sandbox`）、macOS 上 Seatbelt、Windows 上 `windows-sandbox-rs`，另有 `execpolicy` 与更多沙箱后端（`mxc-sandbox`、`bwrap`）
 - 最小依赖 — Rust 原生编译，零运行时依赖
-- 快速迭代 — 简洁的 CLI → LLM → Shell 执行循环
+- 快速迭代 — 简洁的 CLI → LLM → 沙箱化工具执行循环
+- Rust 原生 — 高性能与内存安全
 
 ### 核心架构
 
-- **语言：** Rust
+- **语言：** Rust（`codex-rs` 工作区，100+ crate；Bazel 构建文件并列）
 - **入口点：** `codex` CLI
-- **架构模式：** CLI → LLM → Shell 执行循环
-- **关键模块：** CLI 界面、LLM 客户端、沙箱执行器、文件系统访问
-- **MCP 状态：** N/A
+- **架构模式：** CLI → LLM → 沙箱化工具执行循环
+- **MCP 状态：** 适配器 — `codex-rs/codex-mcp`（MCP 服务器）与 `codex-rs/rmcp-client`（MCP 客户端）
 - **部署：** 本地（二进制）
-- **LLM 支持：** GPT-4o、o3、o4-mini
+- **LLM 支持：** GPT-5 家族（代码默认 gpt-5.x 变体；早期 GPT-4o/o3/o4-mini 保留兼容）
 - **内存：** 基于会话
 - **数据库：** 无
-- **安全性：** 沙箱执行
+- **安全性：** 分层 OS 沙箱（Landlock/Seatbelt/Windows 沙箱 + 执行策略）
 - **测试：** `cargo test`
 
 ### 架构图
@@ -1437,63 +1486,67 @@ Codex CLI 是 OpenAI 的轻量级终端编程代理。基于 Rust 的 CLI 工具
 ```mermaid
 graph TD
     A[CLI 入口：codex] --> B[LLM 客户端]
-    B --> C[GPT-4o]
-    B --> D[o3]
-    B --> E[o4-mini]
-    A --> F[沙箱执行器]
+    B --> C[GPT-5 家族]
+    A --> F[沙箱执行器：Landlock / Seatbelt / Windows 沙箱]
     F --> G[Shell 命令]
     F --> H[文件系统操作]
-    A --> I[会话管理器]
+    A --> I[MCP：codex-mcp 服务器 + rmcp-client]
+    A --> J[会话管理器]
 ```
 
 ---
 
-## 第四部分：人类数字孪生（1 个平台）
+## 第四部分：个人 AI Harness（1 个平台）
 
 ---
 
 ## openhuman
 
-**分类：** Rust | 学术 | 学术
-**状态：** 活跃 (v0.53.49-staging)
+**分类：** Rust | GPL-3.0 | 个人力量倍增器
+**状态：** 活跃（早期 beta；2026 年 12 月修订点为 v0.63.31）
 
 ### 概述
 
-openhuman 是一个基于 Rust 的人类数字孪生平台（人类数字孪生），旨在创建人类数字表征用于研究和模拟目的。一个探索 AI 与人类建模交叉领域的学术/研究平台。
+openhuman（tinyhumansai）是一个本地优先的个人 AI harness——"一个记住一切的大脑、出色的编排器、深度研究者"。它是以 Rust Cargo 工作区为底、Tauri 桌面应用为壳的产品，围绕持久记忆系统（Memory Tree + Obsidian 集成与 20 分钟自动抓取）、tinyflows 工作流自动化和 tinyagents 图执行引擎构建。本条目早期版本称其为学术性的"人类数字孪生"平台；2026 年 12 月审计发现该定性与此仓库不符，本节已按源码树重写。
 
 ### 关键原则
 
-- 人类数字孪生范式 — 人类数字表征
-- Rust 原生 — 高性能和内存安全
-- 学术/研究聚焦 — 科学模拟和建模
-- 跨学科 — 桥接 AI、生物学和社会科学
+- 本地优先的个人 AI，设计上人在环路
+- 记忆优先的"大脑" — Memory Tree + Obsidian 自动抓取
+- MCP 优先的集成：5,000+ MCP 服务器、100+ OAuth 连接器、90,000+ 技能
+- tinyflows（工作流自动化）+ tinyagents（图执行）引擎
+- Rust 工作区 + Tauri 桌面壳（Linux GTK/WebKit 构建）
 
 ### 核心架构
 
-- **语言：** Rust
-- **入口点：** 应用程序二进制文件
-- **架构模式：** 数字孪生模拟平台
-- **关键模块：** 孪生模型引擎、模拟核心、数据摄取、可视化
-- **MCP 状态：** N/A
-- **部署：** 本地
-- **LLM 支持：** 未指定
-- **内存：** 孪生状态持久化
-- **数据库：** 未指定
-- **安全性：** 未指定
+- **语言：** Rust（Cargo 工作区，7 个 crate）+ Tauri 桌面壳
+- **入口点：** `openhuman-app`（桌面壳）、`openhuman-cli`、`openhuman-tui`
+- **架构模式：** 桌面原生个人代理 harness（记忆 + 编排 + 深度研究）
+- **关键模块：** `crates/openhuman-core`（记忆大脑；tinyflows-sqlite 存储 + 引擎检查点）、`crates/openhuman-app`（Tauri 桌面壳）、`crates/openhuman-cli`、`crates/openhuman-tui`、`crates/openhuman-embed`（嵌入）、`crates/openhuman-rpc`、`crates/openhuman-tinyhumans`；vendor 的 `tinyagents-harness`（sqlite + multimodal 特性）
+- **MCP 状态：** 原生 — MCP 服务器是主要扩展机制（5,000+）
+- **部署：** 桌面（Tauri）+ 可选 Docker（Dockerfile / docker-compose.yml）
+- **LLM 支持：** 经 harness 的多提供商
+- **内存：** Memory Tree（Obsidian 集成）+ SQLite 持久化
+- **数据库：** SQLite（rusqlite bundled；tinyflows-sqlite 后端）
+- **安全性：** 本地优先执行；OAuth 范围的连接器
 - **测试：** 未指定
 
 ### 架构图
 
 ```mermaid
 graph TD
-    A[应用程序入口] --> B[孪生模型引擎]
-    B --> C[模拟核心]
-    B --> D[数据摄取]
-    B --> E[可视化]
-    C --> F[行为模型]
-    C --> G[生理模型]
-    D --> H[传感器数据]
-    D --> I[历史数据]
+    A[Tauri 桌面：openhuman-app] --> B[核心：openhuman-core]
+    A --> C[CLI：openhuman-cli]
+    A --> D[TUI：openhuman-tui]
+    B --> E[Memory Tree + Obsidian]
+    B --> F[tinyflows 工作流]
+    B --> G[tinyagents 图引擎]
+    B --> H[SQLite：tinyflows-sqlite]
+    B --> I[嵌入：openhuman-embed]
+    G --> J[MCP 服务器：5,000+]
+    G --> K[OAuth 连接器：100+]
+    C --> B
+    D --> B
 ```
 
 ---
@@ -1511,7 +1564,7 @@ graph TD
 | NanoClaw | TypeScript（Node.js） | 个人力量倍增器 | N/A |
 | Nanobot | Python 3.11+ | 个人力量倍增器 | ~37K |
 | ZeroClaw | Rust | 个人力量倍增器 | ~29K |
-| HiClaw | Go + Shell | 企业自动化 | N/A |
+| HiClaw (AgentTeams) | Python + Go + Shell | 企业自动化 | N/A |
 | Hermes-Agent | Python | 个人力量倍增器 | N/A |
 | Claw-AI-Lab | Python 3.11+ + Node.js 18+ | 学术 | N/A |
 | SmolAgents | Python | 个人力量倍增器 | ~26.7K |
@@ -1521,9 +1574,10 @@ graph TD
 | OpenAgents | TypeScript | 企业自动化 | N/A |
 | AgentScope | Python 3.11+ | 个人/企业（混合） | ~25.8K |
 | aider | Python | 个人力量倍增器 | ~68K |
-| copilot-cli | TypeScript | 个人力量倍增器 | N/A |
-| openhuman | Rust | 学术 | N/A |
+| copilot-cli | Binary (install.sh) | 个人力量倍增器 | N/A |
+| openhuman | Rust | 个人力量倍增器 | N/A |
 | OpenFang | Rust | 个人力量倍增器 | ~17.6K |
+| kimi-code | TypeScript | 个人力量倍增器 | ~1.4K |
 | codex | Rust | 个人力量倍增器 | ~86.9K |
 | eliza | TypeScript | 个人/企业（混合） | ~18.7K |
 | agent-zero | Python | 个人力量倍增器 | ~18.3K |
@@ -1538,10 +1592,12 @@ graph TD
 
 | MCP 状态 | 平台 |
 |----------|------|
-| **原生** | Hermes-Agent, AgentScope, OpenWorker |
-| **适配器** | OpenClaw、GoClaw、IronClaw、ZeroClaw、HiClaw、OpenFang、kimi-code、eliza、rocketride-server |
+| **原生** | Hermes-Agent, AgentScope, OpenWorker, openhuman |
+| **适配器** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), ClawTeam, OpenFang, kimi-code, eliza, rocketride-server, copilot-cli, codex, praisonai |
 | **抵制** | NanoClaw |
-| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, openhuman, codex, agent-zero, praisonai, Dify, Qwen-Agent |
+| **MCP server** | browser-use |
+| **无（可选桥接）** | Nanobot |
+| **N/A** | Claw-AI-Lab, SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, aider, agent-zero, Dify, Qwen-Agent |
 
 ### 架构模式矩阵
 
@@ -1550,7 +1606,7 @@ graph TD
 | **单代理** | OpenClaw、IronClaw、NanoClaw、Nanobot、ZeroClaw、Hermes-Agent |
 | **领导-工作者** | ClawTeam |
 | **网关/团队** | GoClaw |
-| **管理-工作者** | HiClaw |
+| **管理-工作者** | HiClaw (AgentTeams) |
 | **基于角色多代理** | CrewAI |
 | **异步编排** | Swarms |
 | **分布式网络** | OpenAgents |
@@ -1559,11 +1615,13 @@ graph TD
 | **代码生成** | SmolAgents |
 | **研究管道** | Claw-AI-Lab |
 | **结对编程（REPL）** | aider |
-| **终端代理（ACP）** | copilot-cli |
+| **终端代理（MCP + ACP 服务器模式）** | copilot-cli |
 | **Agent OS（Hands）** | OpenFang |
-| **CLI → LLM → Shell 执行** | codex |
-| **基于插件的 Agent OS（monorepo）** | eliza |
+| **基于插件的框架** | kimi-code |
+| **终端代理（沙箱）** | codex |
+| **基于插件的代理 OS（monorepo）** | eliza |
 | **桌面原生（人在环路）** | OpenWorker |
+| **桌面 AI harness（MCP 优先）** | openhuman |
 | **可视化工作流管道** | Dify |
 | **模型耦合框架** | Qwen-Agent |
 | **单代理自主** | agent-zero |
@@ -1578,11 +1636,11 @@ graph TD
 | OpenClaw | 跨平台（Mac、Win、Linux、移动） | 未指定 | 未指定 |
 | ClawTeam | 本地 + 可选 ZeroMQ P2P | JSON 文件 | 无（git worktrees） |
 | GoClaw | 二进制 + Docker | PostgreSQL 15+ | Docker 沙箱 |
-| IronClaw | 跨平台 | PostgreSQL 15+ | Docker + WASM |
+| IronClaw | 跨平台 | PostgreSQL 或 libsql | WASM 沙箱 |
 | NanoClaw | macOS + 容器 | SQLite | Linux VM/容器 |
 | Nanobot | 跨平台（Python + Docker） | SQLite | Docker |
 | ZeroClaw | 原生（Linux 等） | SQLite | 无 |
-| HiClaw | Docker + Kubernetes | PostgreSQL + MinIO | Docker/K8s |
+| HiClaw (AgentTeams) | Docker + Kubernetes | Tuwunel（Matrix）+ MinIO | Docker/K8s |
 | Hermes-Agent | Linux、macOS、云端 | SQLite | 无 |
 | Claw-AI-Lab | 跨平台 | 基于项目 | 沙箱执行器 |
 | SmolAgents | 混合 | 未指定 | E2B 沙箱 |
@@ -1593,13 +1651,17 @@ graph TD
 | AgentScope | 混合（本地 + FastAPI） | Redis（可选）/ 内存 | Docker / E2B |
 | aider | 本地 CLI | SQLite | 无 |
 | copilot-cli | 本地 CLI | GitHub API | 无 |
-| openhuman | 本地/自托管 | SQLite | Docker |
+| openhuman | 桌面（Tauri）+ 可选 Docker | SQLite（rusqlite） | Docker（可选） |
 | OpenFang | 跨平台（单一二进制） | SQLite | 无 |
+| kimi-code | 跨平台 | 未指定 | 未指定 |
 | codex | 本地 CLI（二进制） | 无 | 沙箱执行 |
 | eliza | 多平台（跨平台） | 未指定 | 未指定 |
 | agent-zero | 本地 + Docker | 未指定 | Docker（工具隔离） |
 | praisonai | 混合（本地 + 云端） | RAG 向量存储 | 未指定 |
 | rocketride-server | Docker + 服务器 | 8+ 向量数据库 | Docker |
+| OpenWorker | 桌面应用 + 无头 CLI | 未指定 | 未指定 |
+| Dify | Docker Compose（自托管）或云 | PostgreSQL、Redis、Weaviate | Docker |
+| Qwen-Agent | 混合（本地 + 云） | 未指定 | 未指定 |
 | browser-use | 本地 / 云沙箱 | 无（云端持久化） | Chromium 沙箱 |
 
 ### 完整 30 平台比较表
@@ -1607,13 +1669,13 @@ graph TD
 | 平台 | 语言 | Stars | MCP | 架构 | 部署 | 领域 |
 |------|------|-------|-----|------|------|------|
 | OpenClaw | TypeScript | ~340K | 适配器 | 单代理 + 插件 | 跨平台 | 个人 |
-| ClawTeam | Python | ~884 | 无 | 领导-工作者 | 本地 | 个人 |
+| ClawTeam | Python | ~884 | 适配器 | 领导-工作者 | 本地 | 个人 |
 | GoClaw | Go | ~1.3K | 适配器 | 网关 + 团队 | 二进制 + Docker | 企业 |
 | IronClaw | Rust | 增长中 | 适配器 | 单代理 + WASM | 跨平台 | 混合 |
 | NanoClaw | TypeScript | N/A | 抵制 | 单代理 + 容器 | macOS + 容器 | 个人 |
 | Nanobot | Python | ~37K | 无 | 单代理 + 子代理 | 跨平台 | 个人 |
 | ZeroClaw | Rust | ~29K | 适配器 | 单代理 + trait | 原生 | 个人 |
-| HiClaw | Go+Shell | N/A | 适配器 | 管理-工作者 | Docker/K8s | 企业 |
+| HiClaw (AgentTeams) | Py+Go+Shell | N/A | 适配器 | 管理-工作者 | Docker/K8s | 企业 |
 | Hermes-Agent | Python | N/A | 原生 | 单代理 + 上下文 | Linux/macOS/云 | 个人 |
 | Claw-AI-Lab | Py+Node.js | N/A | N/A | 研究管道 | 跨平台 | 学术 |
 | SmolAgents | Python | ~26.7K | N/A | 代码生成 | 混合 | 个人 |
@@ -1624,14 +1686,17 @@ graph TD
 | AgentScope | Python | ~25.8K | 原生 | 事件驱动多代理 | 混合 | 个人/企业 |
 | OpenFang | Rust | ~17.6K | 适配器 | Agent OS | 单一二进制 | 个人 |
 | aider | Python | ~68K | N/A | 结对编程 (REPL) | 本地 CLI | 个人 |
-| copilot-cli | TypeScript | N/A | N/A | 终端代理 (ACP) | 本地 CLI | 个人 |
-| openhuman | Rust | N/A | N/A | 数字孪生模拟 | 本地 | 学术 |
-| OpenFang | Rust | ~17.6K | 适配器 | Agent OS | 单一二进制 | 个人 |
-| codex | Rust | ~86.9K | N/A | CLI→LLM→Shell | 本地 CLI | 个人 |
+| copilot-cli | Binary | N/A | 适配器 | 终端代理（MCP + ACP） | 本地 CLI | 个人 |
+| openhuman | Rust | N/A | 原生 | 桌面 AI harness（MCP 优先） | 桌面（Tauri）+ Docker | 个人 |
+| kimi-code | TypeScript | ~1.4K | 适配器 | 基于插件的框架 | 跨平台 | 个人 |
+| codex | Rust | ~86.9K | 适配器 | 终端代理（沙箱） | 本地二进制 | 个人 |
 | eliza | TypeScript | ~18.7K | 适配器 | 插件代理 OS | 多平台 | 个人/企业 |
 | agent-zero | Python | ~18.3K | N/A | 单代理自主 | 本地 + Docker | 个人 |
-| praisonai | Python | ~8.4K | N/A | 多代理劳动力 | 混合 | 企业 |
+| praisonai | Python | ~8.4K | 适配器 | 多代理劳动力 | 混合 | 企业 |
 | rocketride-server | Python/C++ | ~5.0K | 适配器 | 节点图管道引擎 | Docker + 服务器 | 企业 |
+| OpenWorker | Python / Rust / TS | ~12K | 原生 | 桌面原生（人在环路） | 桌面应用 + 无头 CLI | 个人 |
+| Dify | Python + TypeScript | ~150K | N/A | 可视化工作流管道 | Docker Compose / 云 | 企业 |
+| Qwen-Agent | Python | ~16.9K | N/A | 模型耦合框架 | 混合 | 个人 |
 | browser-use | Python | ~109.7K | MCP server | 计算机操作（浏览器）循环 | 本地 / 云 | 个人/企业 |
 
 ---
@@ -1659,6 +1724,6 @@ graph TD
 
 ---
 
-*最后更新：2026 年 5 月*
-*跟踪平台：35 个（11 个 claw 生态 + 18 个外部框架 + 5 个 CLI 编程代理 + 1 个人类数字孪生）*
+*最后更新：2026 年 12 月*
+*跟踪平台：30 个（10 个 claw 生态 + 16 个外部框架 + 3 个 CLI 编程代理 + 1 个个人 AI harness）*
 *所属：AllClaws 个人 AI 代理生态系统研究*
