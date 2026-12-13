@@ -1,10 +1,28 @@
-# 最新进展：个人 AI 代理生态系统（截至 2026 年 11 月）
+# 最新进展：个人 AI 代理生态系统（截至 2026 年 12 月）
 
 **[English](LATEST_UPDATES.md)** | 中文
 
-> 追踪 10 个 claw 生态平台、16 个外部框架、3 个 CLI 编程代理和 1 个人类数字孪生平台的重大更新——Q4 2026 治理评审后共 30 个 Tier-1 平台（已归档与已降级的平台列于 [platform_comparison.zh-CN.md](../architecture/platform_comparison.zh-CN.md) 的历史附录）。2026 年 11 月的平台动态与基准发现排在最前，其后是各平台的常设参考，这部分自本页上一版（2026 年 8 月 20 日）以来未变动。
+> 追踪 10 个 claw 生态平台、16 个外部框架、3 个 CLI 编程代理和 1 个人类数字孪生平台的重大更新——Q4 2026 治理评审后共 30 个 Tier-1 平台（已归档与已降级的平台列于 [platform_comparison.zh-CN.md](../architecture/platform_comparison.zh-CN.md) 的历史附录）。2026 年 12 月与 11 月的平台动态与基准发现排在最前，其后是各平台的常设参考，这部分自本页上一版（2026 年 8 月 20 日）以来未变动。
 
 ---
+
+## 2026-12
+
+_更新于 2026-12-13_（月中运行 12-12 + 12-13 衔接窗口；窗口 12 月 1 日 → 13 日）
+
+**覆盖范围。** 子模块跟踪器的月中运行（[周报](reports/weekly/2026-12-12-submodule-weekly.md)）与衔接窗口运行（[周报](reports/weekly/2026-12-13-submodule-weekly.md)），覆盖 7 个跟踪项目（各项目报告见 `reports/<project>_2026-12.md`）。MaxClaw 在 Q4 治理评审后退出跟踪集。本节中文版与英文版同步更新。
+
+**关键发现：**
+
+- **OpenClaw** — 12 天内 4,895 次提交（约 408 次/日，139 位贡献者）、**12 天 12 个稳定 tag**：`v2026.12.1` → `.10`（含 `.6-1`），到 12 月 12 日约每天一个，另有 10 月线回补 `v2026.10.35` 及 beta `v2026.12.9-beta.1`–`.3`、`v2026.12.12-beta.1`。推荐的 ChatGPT 模型切换为 **GPT-6.3 Astra**，Astra Persistent reasoning 跨运行时落地；安全审计流成熟（对自身配置的抑制项告警、标记危险 HTTP 工具别名、对自定义 loopback 绑定分类）；iOS/侧边栏工作聚焦大会话列表。值得注意的反转：`test` 提交从 761 降至 185，`fix` 从 2,754 升至 3,638。窗口外补充（12-13）：`main` 保持节奏，但被一轮批量清理主导 — `refactor(<channel>)` 去注释微型 PR 抬高了日提交数，并无对应的特性爆发。
+- **NanoBot** — 260 次提交并发布 **`v0.5.0`**（12 月 7 日，`v0.4.2` 以来首个 minor）：WebUI 重设计浪潮（liquid glass、Git-History Trajectory 推理 shell、按项目分组的活跃会话、会话内搜索）、OpenAI 与 Codex provider 的 **GPT-6.3 Astra reasoning**、ACP stdio 客户端、代理可管理会话级 trigger、俄语 i18n。
+- **ZeroClaw** — 260 次提交、无 tag：安装完整性修复（SHA256SUMS 锚定到精确的资产文件名）、`glob_search` allowed-root 门控扩展到 `~/` 与盘符路径、设备注册时移交 OIDC refresh grant、内置技能按运行时 profile 门控、Sofya 选择性联网搜索。
+- **NanoClaw** — 11 次提交，安静：修复 **CVE-2026-137199**（cross-spawn 7.0.6 → 7.1.2），并钉住 **Codex 0.177.1 使 ChatGPT 登录可用 GPT-6.3 Astra**（此前 0.169.0/GPT-6.2）。
+- **GoClaw** — 沉寂 12 天后恢复：`dev` 上 71 次提交、**62 个 beta**（`v3.15.0-beta.251` → `.312`），以一轮安全加固清扫为主（拦截云元数据地址、provider/STT/Slack/TTS 密钥脱敏、Authorization 头脱敏、ACP workspace 边界符号链接解析、租户管理员门控），provider 侧更替频繁（退役 gemini-2.0-flash 默认值、MiniMax M4/H3、DashScope 视频/TTS）。
+- **IronClaw / ClawTeam** — 休眠；本窗口无提交。
+
+---
+
 ## 2026-11
 
 _更新于 2026-12-01_

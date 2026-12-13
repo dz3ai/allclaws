@@ -7,13 +7,13 @@ English | **[中文](LATEST_UPDATES.zh-CN.md)**
 ---
 ## 2026-12
 
-_Updated on 2026-12-12_ (mid-month run; window Dec 1 → Dec 12)
+_Updated on 2026-12-13_ (mid-month run Dec 1 → Dec 12 + the Dec-13 bridge window)
 
-**Coverage.** Mid-month run of the submodule tracker across the 7 tracked projects ([weekly digest](reports/weekly/2026-12-12-submodule-weekly.md), per-project reports `reports/<project>_2026-12.md`). MaxClaw left the tracked set after the Q4 governance review. The Chinese version of this page is not yet synced for this section.
+**Coverage.** Mid-month run of the submodule tracker across the 7 tracked projects ([weekly digest](reports/weekly/2026-12-12-submodule-weekly.md), per-project reports `reports/<project>_2026-12.md`), plus the short bridge-window run ([weekly digest](reports/weekly/2026-12-13-submodule-weekly.md)). MaxClaw left the tracked set after the Q4 governance review. The Chinese version of this page is synced for this section.
 
 **Key Findings:**
 
-- **OpenClaw** — 4,895 commits (~408/day, 139 contributors) and **12 stable tags in 12 days**: `v2026.12.1` → `.10` (+ `.6-1`), about one per day through Dec 12, plus an October-line backport `v2026.10.35` and betas `v2026.12.9-beta.1`–`.3`, `v2026.12.12-beta.1`. The recommended ChatGPT model moved to **GPT-6.3 Astra**, with Astra Persistent reasoning across runtimes; the security-audit stream matured (self-suppression warnings, dangerous HTTP tool aliases flagged, loopback binds classified); iOS/sidebar work targeted large conversation lists. Notable reversal: `test` commits fell 761 → 185 while `fix` rose 2,754 → 3,638.
+- **OpenClaw** — 4,895 commits (~408/day, 139 contributors) and **12 stable tags in 12 days**: `v2026.12.1` → `.10` (+ `.6-1`), about one per day through Dec 12, plus an October-line backport `v2026.10.35` and betas `v2026.12.9-beta.1`–`.3`, `v2026.12.12-beta.1`. The recommended ChatGPT model moved to **GPT-6.3 Astra**, with Astra Persistent reasoning across runtimes; the security-audit stream matured (self-suppression warnings, dangerous HTTP tool aliases flagged, loopback binds classified); iOS/sidebar work targeted large conversation lists. Notable reversal: `test` commits fell 761 → 185 while `fix` rose 2,754 → 3,638. Post-window note (12-13): main's pace continued with a bulk housekeeping campaign — `refactor(<channel>)` comment-stripping micro-PRs — inflating daily counts without a matching feature burst.
 - **NanoBot** — 260 commits and **`v0.5.0`** (Dec 7), the first minor since `v0.4.2`: a WebUI redesign wave (liquid glass, Git-History Trajectory reasoning shell, project-grouped active chats, conversation search), **GPT-6.3 Astra reasoning** in the OpenAI and Codex providers, ACP stdio clients, agent-managed session-local triggers, Russian i18n.
 - **ZeroClaw** — 260 commits, no tag: install-integrity fixes (SHA256SUMS anchored to exact asset filenames), `glob_search` allowed-root gating extended to `~/` and drive letters, OIDC refresh grants handed off at device enrollment, built-in skills gated behind runtime profiles, Sofya opt-in web search.
 - **NanoClaw** — 11 commits, quiet: **CVE-2026-137199** fixed via cross-spawn 7.0.6 → 7.1.2, and **Codex 0.177.1 pinned so ChatGPT logins can use GPT-6.3 Astra** (up from 0.169.0/GPT-6.2).
