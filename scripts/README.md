@@ -2,6 +2,23 @@
 
 This directory contains various test and validation scripts for the allclaws project.
 
+## Report Validation
+
+### `validate_platform_comparison.py`
+
+Asserts that `architecture/platform_comparison.md` (EN + ZH) still matches the
+submodule pins: count consistency (30 = 10 claw + 16 external + 3 CLI + 1
+personal AI harness), 30 platform sections with EN/ZH parity, complete
+matrices, claimed entry paths existing in the checkouts, and version claims
+matching the pins' version files. Run after every submodule pin bump — when it
+fails, update the report (EN + ZH), not the assertions.
+
+**Usage:**
+```bash
+python3 scripts/validate_platform_comparison.py            # EN + ZH
+python3 scripts/validate_platform_comparison.py --lang en  # EN only
+```
+
 ## Link Checkers
 
 ### `check_blog_links.py` (Recommended)

@@ -393,6 +393,37 @@ analyze_changes() {
   echo "$significant"
 }
 
+# Extract architecture-level change CANDIDATES from commit subjects.
+# These are keyword matches only — a human/agent pass must classify which of
+# them are true architecture-level changes (entry point, engine, directory
+# structure, deployment shape) before promoting them into
+# architecture/platform_comparison.md (EN + ZH). Everything else is noise.
+get_arch_changes() {
+  local project=$1
+  local since_date=$2
+  local project_path="$PROJECT_ROOT/$project"
+  local branch ref chosen=""
+
+  branch=$(resolve_tracking_branch "$project")
+
+  for ref in "$branch" origin/main origin/master; do
+    [[ -z "$ref" ]] && continue
+    if git -C "$project_path" rev-parse --verify --quiet "$ref" >/dev/null 2>&1; then
+      chosen="$ref"
+      break
+    fi
+  done
+  chosen="${chosen:-$branch}"
+
+  cd "$project_path"
+
+  if [[ -n "$since_date" ]]; then
+    git log --since="$since_date" --pretty=format:"%H|%ai|%s" "$chosen" 2>/dev/null \
+      | grep -iE "rewrit|rearchitect|migrat|engine|rename|redesign|monolith|microkernel|new (entry|architecture)|v1-to-v2|v1 to v2|structure (change|refactor)" \
+      | head -10
+  fi
+}
+
 # Generate report for a project
 generate_project_report() {
   local project=$1
@@ -405,6 +436,7 @@ generate_project_report() {
   local commits=$(get_commits "$project" "$since_date")
   local releases=$(get_releases "$project")
   local doc_updates=$(get_doc_updates "$project" "$since_date")
+  local arch_changes=$(get_arch_changes "$project" "$since_date")
 
   # Check if there are any changes
   if [[ -z "$commits" && -z "$releases" && -z "$doc_updates" ]]; then
@@ -448,6 +480,26 @@ EOF
         fi
       fi
     done <<< "$commits"
+  fi
+
+  # Add architecture-level change candidates (keyword matches — unverified)
+  if [[ -n "$arch_changes" ]]; then
+    cat >> "$report" << EOF
+
+## Architecture-Level Changes (candidates)
+
+> Keyword-matched commit subjects — NOT verified. Classify each as a true
+> architecture change (entry point / engine / directory structure /
+> deployment shape) before promoting it into
+> architecture/platform_comparison.md (EN + ZH); discard the rest.
+
+EOF
+    while IFS='|' read -r hash date subject; do
+      [[ -n "$hash" ]] || continue
+      cat >> "$report" << EOF
+- **${subject:0:120}** (${hash:0:8}, ${date:0:10})
+EOF
+    done <<< "$arch_changes"
   fi
 
   # Add releases section
