@@ -1,90 +1,90 @@
 # Nanobot - Multi-agent Research - Update Report
 
-**Generated:** 2026-12-12 23:18:46
-**Tracking Period:** 2026-12-01 to 2026-12-12
+**Generated:** 2026-12-13 20:23:19
+**Tracking Period:** 2026-12-12 to 2026-12-13
 
 ## Recent Commits
 
-### fix(webui): keep dialog fields steady when pickers open (#7204)
-- **Date:** 2026-12-12
+### perf(webui): request stream snapshots only on transcript mount and reconnect
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** 584e9909721f1c5e1f0054f05c7d3b6dbfb6ca13
-### fix(tools): read SVG source instead of sending it as image input (#7203)
-- **Date:** 2026-12-12
+- **Commit:** 22100b5316565119d5257312cc49d20d5a8ff122
+### fix(webui): restore in-progress replies when a chat reconnects
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** e2ad0bc87683d8350c051c74bc5feadde69bcdf5
-### fix(mcp): allow known tools to be called without a prior search (#7202)
-- **Date:** 2026-12-12
-- **Author:** chengyongru
-- **Commit:** f89e5705dff2234d9528e7348418582d4f708f9a
-### feat(mcp): use OAuth client metadata for loopback callbacks (#7196)
-- **Date:** 2026-12-12
-- **Author:** chengyongru
-- **Commit:** 1db7f3e925f7597333ed6473514055209605b264
-### fix(webui): soften pointer focus on text fields (#7201)
-- **Date:** 2026-12-12
-- **Author:** chengyongru
-- **Commit:** 5bdc90ab0a2d58cae37d569bd7203defe6dfd086
-### fix(webui): keep narrow single image previews easy to open
-- **Date:** 2026-12-12
+- **Commit:** c558dd6eed9842caad182e904c95f7c45cb8750b
+### fix(mcp): handle invalid output schemas and missing structured results without retrying
+- **Date:** 2026-12-13
 - **Author:** Xubin Ren
-- **Commit:** a81f0f6ff3338bc350860b4f726164d24102425b
-### fix(webui): fit single image previews to their original aspect ratio
-- **Date:** 2026-12-12
+- **Commit:** 19ef1f4eafdaab537c65a5adfedef6a843bb5a51
+### fix(mcp): avoid reconnecting on invalid tool output
+- **Date:** 2026-12-13
 - **Author:** Xubin Ren
-- **Commit:** 2175d5d5f131279146465ce70a9c61029218089f
-### fix(webui): handle repeated Accept-Encoding headers on usage reads (#7199)
-- **Date:** 2026-12-12
+- **Commit:** 361d2d93367dca4511dbe63e175c775ba594147c
+### fix(webui): invalidate ThreadWelcomeMark cached bounds on sibling layout shifts
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** e6eea01084c259f489d73cc2b299c469c876da94
-### fix(brand): align the forehead stripe with the face of the nanobot mark (#7200)
-- **Date:** 2026-12-12
+- **Commit:** a133082ab5a45c2cc8ea26351117a6347e7385a5
+### fix(webui): scroll TokenUsageCard to latest week in RTL locales
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** 1e71adbdfbfd6203d57a5dc2983ff1321d522b15
-### fix(webui): preserve the reading position when the composer gains focus (#7194)
-- **Date:** 2026-12-12
+- **Commit:** a1e15697e633c4d5a6e7b232e61bab978d15579f
+### fix(webui): preserve safe-area-inset-top for local ToastViewport
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** 9501044138c8186b36d2037ab3b0837d84775374
-### fix(webui): match the reasoning effort thumb to the track height (#7192)
-- **Date:** 2026-12-12
+- **Commit:** c4f11e804b8975811eddbdd9513af8f2b5dabc61
+### fix(webui): prevent desktop settings search blur when clicking popover scrollbar or padding
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** a4099985d72691187856c6d556182bbe11b9ec3d
-### fix(cron): record scheduled Dream failures and their causes (#7188)
-- **Date:** 2026-12-12
+- **Commit:** f125d5a31face8e5bca3f62f83b5887254a6840d
+### fix(webui): allow switching optional-key providers to keyless endpoints
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** 61d0d3d501012dd5788361ae70b85c84be39f4fd
-### feat(webui): share the composer’s soft glass finish across surfaces and controls (#7189)
-- **Date:** 2026-12-12
+- **Commit:** d02d098c6c45d8cc94c62a30299c384e86663d53
+### fix(webui): measure live-tail proximity against contentEndTop in ThreadViewport
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** 357813c31ffa0324bab748e4ba0580b6d56eadc2
-### fix(webui): find messages in unopened channel conversations (#7163)
-- **Date:** 2026-12-12
+- **Commit:** 2247c7709c5e2aae167289e4c4bdc1abb2ad0110
+### fix(webui): scroll to contentEndTop on smooth scroll-to-bottom navigation
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** 6aca11f2077245562bff6ba95686737102ae8779
-### fix(webui): remove the strip below pending toasts (#7186)
-- **Date:** 2026-12-12
+- **Commit:** c9f64e6939ec5ed2ba1828ab944ea740621440b5
+### fix(tui): invalidate connection tests when provider inputs change
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** ac045958b3902cddbab2fbdac50172f4b058e49f
-### feat(webui): add minimal settings search icon and jump popover (#7168)
-- **Date:** 2026-12-12
+- **Commit:** d03b0af24e6dc1c7d1a6eec8d9ffd5011a07a9c7
+### fix(tui): update active session title from sidebar state when cached list is stale
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** cc50bfbd1cb899c59ce4924b0846efa96510d6b1
-### fix(webui): confirm autosaved model preset edits (#7182)
-- **Date:** 2026-12-12
+- **Commit:** 4a5fa2c37cdd0ee9cc4865dd980575bcdc52a911
+### fix(tui): guard active session metadata adoption in refreshSessionMenu
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** f31b0b9de5cb87ad18b826c3b14fb42a57748c8a
-### refactor(tools): replace my with read-only runtime inspection (#7166)
-- **Date:** 2026-12-12
+- **Commit:** 80b0efd6ceea5c3a5be985ecf78fa5ee949ef35a
+### fix(tui): include api, headers, and query in provider connection test payload
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** 6c412b75ab2bf9568766854394dcc8c31229c15e
-### feat(providers): support GPT-6.3 Astra reasoning in OpenAI and Codex (#7173)
-- **Date:** 2026-12-12
+- **Commit:** 94ebe995067b12b82a1061551c51c2f54c43b512
+### fix(mcp): preserve oauthClientMetadataUrl during WebUI JSON import
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** 547426ab9ad17f728c629481dbb7b77ed9f794f6
-### test(webui): control pointer timing across active topic submenus (#7183)
-- **Date:** 2026-12-12
+- **Commit:** 2b1687015c5011d7ef8c0fbc3cd208aa192171fe
+### fix(tools): allow Latin-1 fallback when reading SVG files as text
+- **Date:** 2026-12-13
 - **Author:** chengyongru
-- **Commit:** 46160143ff3983e74dedc34fe54859ea6f560274
+- **Commit:** 535c86bb17b2c497407a655f4b1ca7ed72833d57
+### fix(agent): treat SVG attachments as text references instead of image input
+- **Date:** 2026-12-13
+- **Author:** chengyongru
+- **Commit:** 5491f07ae543e2072cf9b99c8a08efa6efc5fe02
+### perf(session): reduce copy overhead for growing recovery checkpoints
+- **Date:** 2026-12-13
+- **Author:** Xubin Ren
+- **Commit:** 4c15ff1f6d345eb898058855106f1abfbe412f49
+### perf(tui): avoid idle redraws and release finished tool events
+- **Date:** 2026-12-13
+- **Author:** Xubin Ren
+- **Commit:** 7008428ed683975441eacb8ff770f4e27a7cecb4
 ... and more (showing recent 20 commits)
 
 ## Recent Releases
@@ -107,58 +107,6 @@
 
 ## Documentation Updates
 
+- **docs/websocket.md** - Updated: 2026-12-13
 - **nanobot/templates/agent/mcp_servers.md** - Updated: 2026-12-12
 - **docs/configuration.md** - Updated: 2026-12-12
-- **docs/README.md** - Updated: 2026-12-12
-- **docs/agent-social-network.md** - Updated: 2026-12-12
-- **docs/architecture.md** - Updated: 2026-12-12
-- **docs/my-tool.md** - Updated: 2026-12-12
-- **docs/runtime-inspection.md** - Updated: 2026-12-12
-- **nanobot/skills/my/SKILL.md** - Updated: 2026-12-12
-- **nanobot/skills/my/references/examples.md** - Updated: 2026-12-12
-- **docs/providers.md** - Updated: 2026-12-12
-- **tui/README.md** - Updated: 2026-12-12
-- **docs/provider-cookbook.md** - Updated: 2026-12-12
-- **docs/webui.md** - Updated: 2026-12-12
-- **docs/channel-package-guide.md** - Updated: 2026-12-11
-- **docs/chat-apps.md** - Updated: 2026-12-11
-- **docs/chat-commands.md** - Updated: 2026-12-11
-- **docs/ci.md** - Updated: 2026-12-11
-- **docs/cli-reference.md** - Updated: 2026-12-11
-- **docs/concepts.md** - Updated: 2026-12-11
-- **docs/development.md** - Updated: 2026-12-11
-- **docs/guides/configure-web-search.md** - Updated: 2026-12-11
-- **docs/python-sdk.md** - Updated: 2026-12-11
-- **docs/start-without-technical-background.md** - Updated: 2026-12-11
-- **docs/troubleshooting.md** - Updated: 2026-12-11
-- **docs/updating.md** - Updated: 2026-12-11
-- **docs/websocket.md** - Updated: 2026-12-11
-- **ICONS.md** - Updated: 2026-12-10
-- **webui/COMPONENTS.md** - Updated: 2026-12-09
-- **nanobot/templates/agent/subagent_announce.md** - Updated: 2026-12-09
-- **docs/automations.md** - Updated: 2026-12-09
-- **nanobot/templates/agent/length_recovery.md** - Updated: 2026-12-09
-- **docs/quick-start.md** - Updated: 2026-12-09
-- **nanobot/templates/agent/consolidator_archive.md** - Updated: 2026-12-08
-- **README.md** - Updated: 2026-12-08
-- **docs/releasing.md** - Updated: 2026-12-08
-- **docs/releases/0.4.0.md** - Updated: 2026-12-07
-- **docs/releases/0.5.0.md** - Updated: 2026-12-07
-- **verification/session-titles.md** - Updated: 2026-12-07
-- **COMMUNICATION.md** - Updated: 2026-12-06
-- **.agent/review-guide.md** - Updated: 2026-12-06
-- **AGENTS.md** - Updated: 2026-12-06
-- **docs/guides/ai-agent-webui.md** - Updated: 2026-12-05
-- **docs/multiple-instances.md** - Updated: 2026-12-05
-- **.agent/navigation.md** - Updated: 2026-12-04
-- **webui/README.md** - Updated: 2026-12-02
-- **.agent/copywriting.md** - Updated: 2026-12-04
-- **.agent/design.md** - Updated: 2026-12-04
-- **.agent/gotchas.md** - Updated: 2026-12-04
-- **.agent/security.md** - Updated: 2026-12-04
-- **CONTRIBUTING.md** - Updated: 2026-12-04
-- **nanobot/skills/README.md** - Updated: 2026-12-04
-- **nanobot/skills/cron/SKILL.md** - Updated: 2026-12-04
-- **nanobot/skills/skill-creator/SKILL.md** - Updated: 2026-12-04
-- **nanobot/templates/AGENTS.md** - Updated: 2026-12-02
-- **SECURITY.md** - Updated: 2026-12-02
