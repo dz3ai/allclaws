@@ -12,7 +12,7 @@ AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注�
 
 ## 🗂️ 跟踪范围
 
-**30 个 Tier-1 平台**，分四个类别（另有 7 个 harness 生态和 Tier 2 的 MetaGPT，见[治理规则](docs/governance.zh-CN.md)）：
+**30 个 Tier-1 平台**，分四个类别（另有 8 个 harness 生态和 Tier 2 的 MetaGPT，见[治理规则](docs/governance.zh-CN.md)）：
 
 **Claw 生态（10 个）：** OpenClaw、ClawTeam、GoClaw、IronClaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、Hermes-Agent、Claw-AI-Lab
 

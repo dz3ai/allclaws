@@ -34,6 +34,7 @@ Agent 框架位于代理平台的**下方**：
 - **SIA** — Python 自改进 AI 框架，harness + 权重双重改进
 - **DeepSeek Harness (dsh)** — DeepSeek 官方 TypeScript 插件树 harness，基于 Cordis 组合框架（2026 年 8 月新增）
 - **Pi** — Earendil Works 的 TypeScript 自扩展编程 agent harness（2026 年 8 月新增）
+- **Omnigent** — Python meta-harness，在统一策略/协作层下编排 Claude Code、Codex、Cursor、Pi、OpenCode、Goose 及自定义 agent（2026 年 12 月新增）
 
 ---
 
@@ -60,6 +61,33 @@ Agent 框架位于代理平台的**下方**：
 > **2026 年 10 月刷新**：Pi 越过 8 月评估观察的两道门槛——**v1.0.0 于 2026-10-01 发布**（本文件既定的晋升触发器，参照 dsh「1.0 时 Tier 3 → Tier 2」规则），随后 5 天内 v1.0.1–1.0.4、每日推送；星标 **93.0K → 112.9K**（约 7 周 +19.9K）、fork 14.3K，下游生态成形（`awesome-pi-agent` 1.1K★、`pi-book` 336★、OpenPipal 可视化客户端、Java 移植、中文源码深读）。据 [governance.zh-CN.md §7](../docs/governance.zh-CN.md)，Pi 现列为 **Q4 评审（约 2026-10-13）Tier-1 晋升候选**，与 LangBot 竞争 Tier-1 席位（kimi-cli 归档已于 2026-12-03 执行）——悬而未决的问题是：TUI + coding-agent CLI 是否已越过完整平台门槛，还是仍属 harness 形态（Tier 2）。八月快照保留于英文版以存档。
 
 详见英文版完整章节：[agent_harnesses.md](agent_harnesses.md)
+
+## Omnigent — 2026 年 12 月新增
+
+**仓库**：[omnigent-ai/omnigent](https://github.com/omnigent-ai/omnigent) · Python · Apache-2.0 · **11,804★**（2026-12-15 经 GitHub API 核实；创建于 2026-06-11，扫描当日仍有推送）
+
+**哲学**：*「harness 是可替换的基础设施——不重写工作流即可编排任何编程 agent。」*
+
+### 概述
+
+Omnigent 是开源 **meta-harness**：公共编排层位于各编程 agent harness *之上*，而非取而代之。同一接口驱动 Claude Code、Codex、Cursor、Pi、OpenCode、Goose 及自定义 agent——工作流、策略集、协作面在 harness 更换后原样保留。2026 年 12 月准入，作为 8 月目录冻结之后「meta-harness 浪潮」（Omnigent、Tierwyn、sMind、PiChamber）的首个代表（见 [12 月候选扫描](../docs/reports/candidate-scan-2026-12.md)）。
+
+### 架构要点（据上游 README；更深的源码阅读留待下次 harness 刷新）
+
+- **跨 harness 编排**——主流编程 agent 经公共编排层统一调度，更换 harness 无需重写工作流
+- **策略与沙箱强制执行**——权限、沙箱、护栏由 Omnigent 执行，而非下放给底层 harness
+- **实时协作**——会话可从任意设备共享与驱动
+- **形态界定**——编排的是跨 harness 的单 agent 工作流，不是 fleet manager，不触发 §8 排除项——这是它落在 Tier 2 而非不跟踪的原因
+
+### 关键数据（2026 年 12 月）
+
+- 创建 6 个月即 11,804★（2026-12-15 GitHub API 核实），扫描当日仍有推送
+- Apache-2.0，Python
+- 新兴 meta-harness 类别中规模最大者
+
+### 对 AllClaws 的意义
+
+Omnigent 是上文各 harness 的编排极补充：dsh 形式化「harness 是什么」，Pi 打磨单个 harness，Omnigent 在所有 harness 之上抽象。它直接佐证协议分层论——harness 调用正在成为独立协议层，正如 MCP 之于工具。其「边界是编排层关切」的立场，与 dsh（沙箱缝隙内置）和 Pi（无权限系统）构成护栏三角。观察点：harness 厂商与适配层的合作或对抗。
 
 ---
 

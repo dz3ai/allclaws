@@ -34,6 +34,7 @@ Agent harnesses sit **below** agent platforms in the stack:
 - **SIA** — Python self-improving AI framework with harness + weight co-improvement
 - **DeepSeek Harness (dsh)** — TypeScript plugin-tree harness from DeepSeek, built on Cordis composition (added August 2026)
 - **Pi** — TypeScript self-extensible coding-agent harness from Earendil Works (added August 2026)
+- **Omnigent** — Python meta-harness orchestrating Claude Code, Codex, Cursor, Pi, OpenCode, Goose and custom agents behind one policy/collaboration layer (added December 2026)
 
 ---
 
@@ -585,6 +586,41 @@ Pi represents the applied pole of the harness discipline: a year of production p
 
 ---
 
+## Omnigent
+
+**Repository:** [omnigent-ai/omnigent](https://github.com/omnigent-ai/omnigent)
+**Language:** Python
+**License:** Apache-2.0
+**Stars:** 11,804
+**Created:** June 2026
+
+**Philosophy:** *"The harness is swappable infrastructure — orchestrate any coding agent without rewriting your workflow."*
+
+### Overview
+
+Omnigent is an open-source **meta-harness**: a common orchestration layer that sits *above* coding-agent harnesses rather than replacing them. One interface drives Claude Code, Codex, Cursor, Pi, OpenCode, Goose, and custom agents, so the same workflow, policy set, and collaboration surface survive a harness swap. Added December 2026 as the first representative of the post-August "meta-harness wave" (Omnigent, Tierwyn, sMind, PiChamber — see [the December candidate scan](../docs/reports/candidate-scan-2026-12.md)).
+
+### Architecture
+
+Per the upstream README (deeper source read deferred to the next harness refresh):
+
+- **Cross-harness orchestration** — supported coding agents are driven through a common orchestration layer; swapping harnesses does not require rewriting workflows
+- **Policy & sandboxing enforcement** — permissions, sandboxing, and guardrails are enforced by Omnigent rather than delegated to each underlying harness
+- **Real-time collaboration** — sessions are shared and drivable from any device
+- **Form-factor note** — orchestrates single-agent workflows across harnesses; it is not a fleet manager and does not hit the §8 exclusion, which is what keeps it Tier 2 rather than untracked
+
+### Key Stats (December 2026)
+
+- 11,804 ⭐ six months after creation (verified via GitHub API 2026-12-15), pushed the same day as the scan
+- Apache-2.0, Python
+- Largest entry of the emerging meta-harness category
+
+### Relevance to AllClaws
+
+Omnigent is the orchestration-pole complement to the harnesses tracked above: dsh formalizes what a harness *is*, Pi perfects *one* harness, Omnigent abstracts across *all* of them. It is direct evidence for the protocol-layering thesis — harness invocation is becoming its own protocol layer, exactly as MCP did for tools. Its "boundaries are an orchestration concern" stance completes the guardrail triangle with dsh (sandbox seam in-bundle) and Pi (no permission system). Watch item: whether harness vendors cooperate with or resist the adapter layer.
+
+---
+
 ## Comparison with Agent Platforms
 
 | Aspect | Agent Platforms | Agent Harnesses |
@@ -817,5 +853,5 @@ New harness ecosystems may be added based on:
 
 ---
 
-*Last updated: August 18, 2026*
+*Last updated: December 15, 2026*
 *Part of: AllClaws Personal AI Agent Ecosystem Research*

@@ -9,7 +9,7 @@
 
 ## 为什么现在需要治理
 
-AllClaws 跟踪 4 大类别的 35 个平台，外加 `architecture/agent_harnesses.md` 中的 7 个 harness 生态。2026 年 8 月覆盖审计排入了 8 个候选（Q4-7），同时 5 个已跟踪平台躺在停滞队列里。没有显式规则，每次准入和归档都是临时判断——20 个平台时还行，35 个时不可持续。
+AllClaws 跟踪 4 大类别的 35 个平台，外加 `architecture/agent_harnesses.md` 中的 8 个 harness 生态。2026 年 8 月覆盖审计排入了 8 个候选（Q4-7），同时 5 个已跟踪平台躺在停滞队列里。没有显式规则，每次准入和归档都是临时判断——20 个平台时还行，35 个时不可持续。
 
 本文档裁决 Q4-6 的四个研究问题：平台上限、准入标准、停滞处理、最小可行分析。
 
@@ -145,6 +145,7 @@ Q4-7 候选池 + 2026 年 8 月两个 harness 评估，按 §3 裁决。各行�
 | **LangBot** (langbot-app) | 消息桥（WeChat） | **Tier 3 → Tier 1 候选。Q4 裁决：保留至 Q1** | 存活且成熟：19.3K★、每日推送、v4.11.9（11-18）。但它被排入填补的类别缺口已经收窄——NanoBot（Telegram、Discord、Feishu）、ZeroClaw（Matrix、Telegram、Slack、邮件、WhatsApp、QQ）、Hermes（Discord）和 OpenClaw（Telegram）现在都原生自带渠道 | Q1：重跑 Q4-7 类别核查；仅当"消息桥"仍是未跟踪类别时准入 |
 | **Letta** (前 MemGPT) | 记忆基础设施 | **Tier 3 → Tier 2 候选。Q4 裁决：保留；代表选择重新打开** | 25.6K★，2026-10-18 有推送；最后一个 GitHub release 是 0.16.8（2026-05-14）。记忆层独立于平台（A1 上下文证据） | Q1：在 Letta 与 Mem0 之间定出唯一的记忆代表，再写 Tier-2 章节 |
 | **Mem0** | 记忆基础设施 | **Tier 3。Q4 裁决：重新打开——现为更强候选** | 8 月的假设"一个记忆代表大概率足够 → Letta"已不符合数字：Mem0 有 **70.0K★**（Letta 的 2.7 倍），推送活跃（2026-11-27），9 月发布了 v2.2.x | Q1：在 Letta 与 Mem0 之间裁决 |
+| **Heracles** (theohowie/Heracles) | 移动 agent（Android） | **Tier 3 — 2026-12-15 新增（候选扫描）** | 首个移动形态候选：BYOK Android 编程/执行 agent，免 root PRoot Linux 沙箱、多模型群聊竞技场、MCP、微信/飞书/QQ bot 渠道。仅 7★、不足 2 个月（2026-10-19 创建，2026-12-14 有推送）——今日未过牵引力与持续活跃标准，但移动形态未被跟踪，且 Maxclaw 先例表明新模式权重高于星标。GPL-3.0——晋升时需许可证标注。同生态位的姊妹项目 DLA（Apache-2.0、Kotlin、1★） | Q1 评审携牵引力数据；仅当约 100★+ 且 90 天持续代码活跃时晋升 |
 
 **Tier-1 名额说明（2026-12-03）**：四项归档（kimi-cli、AutoGen、Reasonix、MaxClaw）和 MetaGPT 降级执行后为 30；Pi 准入后为 31。LangBot 等 Q1 的类别核查。腾出的名额是预算，不是义务（§1）。
 
@@ -174,5 +175,6 @@ Q4-7 候选池 + 2026 年 8 月两个 harness 评估，按 §3 裁决。各行�
 | 2026-12-03 | **评审带来的规则修订**：新增 §5.0 上游归档规则与 FROZEN driver 状态（一个季度四起归档，却没有规则能接住）；停滞定义缩短为 **4 个月**（8 月 19 日提案，正式采纳）并限定为*实质性*提交；归档条件②改写为"有报告的结论依赖于它"，取代已无法满足的"2+ 份报告引用"（所有候选实测都在 4 以上）；§6 第 1 步从本地检出改为 GitHub API，新增引用核查步骤与错过评审的补跑规则，触发日期更正（十月第一个星期一 = 10 月 5 日，而非"约 13 日"）；§9 逐项列出草案仅提及的准入（15 文件 + gitlink）与移除（20 文件）checklist；Tier 1 拆分为 1-S（28 个，submodule 支撑）与 1-D（7 个，文档支撑）；平台数更正 34 → 35 |
 | 2026-12-03 | **执行。** 五项裁决各以一个提交施加：kimi-cli `fa42ea1`、AutoGen `9e0a759`、MaxClaw `8b63b64`（每周 tracker 8 → 7 个项目）、MetaGPT 降级 `27b3250`、Reasonix `2937936`——driver 以 `4d4700a` 冻结，即 11 月网格实际跑过的构建（新增 `DriverBase.frozen`；runner 记录该标记，report 为平台加注）。Tier 1 现为 30/35：10 个 claw、16 个外部框架、3 个 CLI、1 个数字孪生。`platform_comparison.md`（EN + ZH）新增历史附录，每个平台一行 |
 | 2026-12-13 | **审计更正（platform_comparison EN + ZH + 总览文档）。** 12-03 的对账更新了 Part 头与矩阵，但标题/头注/footer 仍写 34/35——现已全部统一为 30（10 claw + 16 外部 + 3 CLI + 1 个人 AI harness）。Full 对比表与部署矩阵缺 OpenWorker/Dify/Qwen-Agent 行（EN），中文版 Full 表还是评审前的 32 行旧集——均已重建。**openhuman 重新分类**："人类数字孪生/学术"标签与仓库不符（实为 tinyhumansai 的本地优先个人 AI harness，MCP-first、Tauri、v0.63.31）——Part 4 改题"个人 AI Harness"，MISSION/ROADMAP/PROJECT_STATUS/LATEST_UPDATES 同步。按子模块 pin 修正过时的平台断言：ironclaw（Reborn crate 架构；engine v2 已移除）、HiClaw→AgentTeams 改名、nanoclaw v2、agent-zero v2.14、praisonai 三-tier 九包、dify v1.17.1 + Go 运行时、copilot-cli v1.0.98（ACP = Agent Client Protocol，仓库无源码）、codex GPT-5 家族默认 + MCP adapter、GoClaw 根目录 `main.go` 入口、ClawTeam MCP server 包、nanobot/agentscope 规模数字。上方历史变更日志行保持原样 |
+| 2026-12-15 | **候选扫描（12 月——web 排查 + GitHub API 上游核实；报告见 `docs/reports/candidate-scan-2026-12.md`）。** **Omnigent**（omnigent-ai/omnigent，6 个月 11.8K★，Apache-2.0）准入为第 8 个 Tier-2 harness 生态——8 月目录冻结后 meta-harness 浪潮的首个代表（`agent_harnesses.md` EN+ZH 新章节；README 与本文引言的 harness 生态计数 7 → 8）。**Heracles**（theohowie/Heracles，7★，GPL-3.0，Android PRoot 沙箱）进入 §7 观察名单——首个移动形态候选。**QwenPaw** 注明已部分覆盖（HiClaw/AgentTeams 自 v1.2.3 起的推荐本地运行时——解耦前不动作）。SKIP 理由记录于报告：clido-cli、sutra、cremind（牵引力/活跃度不达标）、microsoft/agent-framework（企业自动化类别已覆盖）、sMind/PiChamber/Thryd（§8 舰队管理器或客户端层形态）、DLA（与 Heracles 同生态位、更不成熟）。**待办：** Frona、Vesper（Kernel-Hunter）、Ontheia、OpenHands 未核实——扫描时 GitHub API 故障（EOF/TLS）；下一个月度周期复查 |
 
 *属于：AllClaws 个人 AI 代理生态系统研究。配套文档：[ROADMAP.zh-CN.md](ROADMAP.zh-CN.md)（Q4-6、Q4-7）、[MISSION.zh-CN.md](MISSION.zh-CN.md)（范围）。*

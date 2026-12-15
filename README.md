@@ -12,7 +12,7 @@ AllClaws conducts independent research on AI agent architectures and deployment 
 
 ## 🗂️ What We Track
 
-**30 Tier-1 platforms** in four categories (plus 7 harness ecosystems and MetaGPT at Tier 2, see [governance](docs/governance.md)):
+**30 Tier-1 platforms** in four categories (plus 8 harness ecosystems and MetaGPT at Tier 2, see [governance](docs/governance.md)):
 
 **Claw Ecosystem (10):** OpenClaw, ClawTeam, GoClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
 
