@@ -270,6 +270,7 @@ sudo docker-compose up -d
 - [API Reference](docs/api.md) - Framework API
 - [Examples](docs/examples.md) - Usage examples
 - [Platform Compatibility](docs/platform_compatibility.md) - Platform-specific notes
+- [Glossary](docs/GLOSSARY.md) - Abbreviations & jargon (DUT, grid, rep, fleet, …)
 - [FAQ](docs/FAQ.md) - Common questions
 
 ## License
