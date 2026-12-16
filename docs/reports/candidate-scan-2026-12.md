@@ -5,15 +5,17 @@
 > ([governance.md §3](../governance.md)). Companion edits executed the same
 > day: Omnigent Tier-2 section in [agent_harnesses.md](../../architecture/agent_harnesses.md)
 > (EN+ZH), Heracles Tier-3 watchlist row in governance §7 (EN+ZH).
+> 2026-12-16: scan-day API outage cleared — Frona and OpenHands verified and
+> added to the §7 watchlist; Vesper/Ontheia verified and skipped.
 
 ---
 
 ## Executive Summary
 
-- Roughly 24 candidate names surfaced from the sweep; 7 were API-verified in full. **2 acted on** (Omnigent → Tier 2 harness ecosystem, Heracles → Tier 3 watchlist), 1 already partially covered (QwenPaw), the rest skipped or deferred with documented reasons.
+- Roughly 24 candidate names surfaced from the sweep. **4 acted on**: Omnigent → Tier 2 harness ecosystem; Heracles, Frona, OpenHands → Tier 3 watchlist (OpenHands flagged a Q1 admission candidate). 1 already partially covered (QwenPaw); the rest skipped with documented reasons. Verification of the scan-day deferrals completed 2026-12-16.
 - The structural finding: a **meta-harness wave** (Omnigent 11.8K★, Tierwyn, sMind, PiChamber) has emerged since the August catalog freeze — orchestration layers that sit *above* coding-agent harnesses. Omnigent is admitted as its first representative.
 - **Mobile** surfaced as a form factor AllClaws has never tracked (Heracles, DLA) — too immature to admit today, watched at Tier 3.
-- A GitHub API outage (EOF / TLS handshake failures) blocked final verification of Frona, Vesper, Ontheia and OpenHands at scan time — re-check queued for the next monthly cycle.
+- The GitHub API outage at scan time (2026-12-15) was cleared on 2026-12-16 by an hourly retry automation plus a manual sweep — all four deferred candidates verified and ruled (§ Late verification below). The biggest late find: **OpenHands, 95.6K★, MIT — never tracked**, masked by the All-Hands-AI → OpenHands org rename.
 
 ## Method
 
@@ -71,12 +73,35 @@ agentscope-ai/QwenPaw (AgentScope team; v2.3.1-beta, active) is already referenc
 
 cniska/acolyte · timwuhaotian/killi · makushingu/maxxing-code · avala-ai/agent-code · replit/amuse · future-agi/omega · RISE-X-Lab/OpenCollab · wanxingai/LightAgent — renamed, private, or hallucinated in secondary sources; none verifiable.
 
-### Pending re-check (GitHub API outage — next monthly cycle)
+### Late verification (2026-12-16 — API recovered via hourly retry job + manual sweep)
 
-- **fronalabs/frona** — self-hosted personal agent platform, single Rust engine + **single policy language**, v2026.5.0 released 2026-05-10. The policy-language angle could be architecturally distinctive (declarative governance for a personal agent). Priority 1 of the pending set.
-- **Kernel-Hunter/vesper** — MIT terminal + desktop coding agent, Show HN 2026-12-08 ("plans, edits, checks its work, undoes, reviews diffs; MCP, skills, 17 providers or offline with Ollama"). The CLI-agent category already holds 3 slots (aider, copilot-cli, codex) with Pi's promotion pending — likely skip unless the API reveals a distinctive pattern.
-- **Ontheia/ontheia** — self-hosted, multi-user, MCP-native, skills/artifacts, GDPR-by-design. Enterprise/hybrid posture; category covered — likely skip.
-- **OpenHands** (org formerly All-Hands-AI; first spelling 404s, retry hit the outage) — long-running major dev-agent platform, absent from the catalog entirely. Worth one verification: if alive and active, it is a candidate for the CLI/dev-agent category discussion at Q1, not an emergency admission.
+**Frona — TIER 3 watchlist (MONITOR), BSL license flag**
+
+| Field | Value (verified 2026-12-16 via GitHub API + README) |
+|---|---|
+| Repository | [fronalabs/frona](https://github.com/fronalabs/frona) |
+| Stars | 203 — created 2026-02-28, pushed 2026-12-12; monthly CalVer releases (v2026.12.0 shipped 2026-12-15) |
+| License / Language | **BSL 1.1 (Business Source License — source-available, NOT open source)** / Rust |
+
+Self-hosted personal AI assistant whose README verifies several patterns absent from the tracked claw set: **one policy language drives both tool authorization and sandbox rules** (per-principal Linux sandboxes with policy-driven syscall filtering, spawned/reaped on demand — no per-agent containers, no daemon); **dual-LLM dispatch on inbound** (untrusted channel messages routed to a quarantined LLM with a restricted tool registry — prompt-injection defense); **MCP bridge mode** (a single `mcpctl` CLI advertised to the LLM instead of every MCP tool — a token-saving adapter worth tracking regardless of admission); ontology-backed PKM memory with an inspectable knowledge graph. It ships an upstream comparison page against OpenClaw and Hermes — it positions itself directly in the claw-ecosystem space.
+
+**Ruling:** architecturally significant and actively developed, but BSL 1.1 fails this scan's *open-source* scope, and 203★/9.5 months is modest traction. Tier 3 with the license flag mandatory (§3 license criterion); re-evaluate at Q1 on traction trajectory and any license change (BSL conversion date / relicense). The policy-engine stance completes the guardrail map alongside dsh (in-bundle seam), Pi (no permission system) and Omnigent (orchestration-level enforcement): Frona is the first tracked-candidate example of *authorization and isolation in one language*.
+
+**OpenHands — TIER 3 watchlist, Q1 admission candidate**
+
+| Field | Value (verified 2026-12-16 via GitHub API) |
+|---|---|
+| Repository | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) (formerly All-Hands-AI — the org rename is why the Q4 review's sweep 404'd past it) |
+| Stars | **95,599** — created 2024-03-13, pushed 2026-12-15 |
+| License / Language | MIT / TypeScript |
+
+The Devin-lineage AI-driven development platform — absent from the catalog entirely until this scan. Independent agent runtime (event-stream architecture, sandboxed execution runtime, browser control; GUI + CLI + cloud). Traction exceeds every tracked platform except Pi and dsh.
+
+**Ruling:** not admitted from a scan — two governance questions must resolve first, both queued for Q1 via a §7 watchlist row: (1) the **§8 scope question** — is a Devin-style dev platform an excluded "ADE" or a standalone agent platform with an independent runtime?; (2) the **category check** — CLI coding agents (3 slots; aider held; Pi's promotion already queued), external frameworks, or a new dev-agent-platform lane. If both resolve favorably, run the §9 admission checklist.
+
+**Vesper — SKIP (now verified).** 6★, created 2026-11-10, MIT, Python — one month old; fails traction and sustained activity; generic coding-agent form in a covered category.
+
+**Ontheia — SKIP (now verified).** 13★ over 8 months (created 2026-04-09, pushed 2026-12-08), AGPL-3.0, TypeScript — multi-user enterprise/hybrid posture, category covered; AGPL would have required a license flag regardless.
 
 ## The meta-harness wave (context)
 
