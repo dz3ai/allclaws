@@ -11,7 +11,7 @@ English | **[中文](LATEST_UPDATES.zh-CN.md)**
 
 _Updated on 2026-12-13_ (mid-month run Dec 1 → Dec 12 + the Dec-13 bridge window)
 
-**Coverage.** Mid-month run of the submodule tracker across the 7 tracked projects ([weekly digest](reports/weekly/2026-12-12-submodule-weekly.md), per-project reports `reports/<project>_2026-12.md`), plus the short bridge-window run ([weekly digest](reports/weekly/2026-12-13-submodule-weekly.md)). MaxClaw left the tracked set after the Q4 governance review. The Chinese version of this page is synced for this section.
+**Coverage.** Mid-month run of the submodule tracker across the 7 tracked projects ([weekly digest](reports/weekly/2026-12-12-submodule-weekly.md), per-project reports `reports/<project>_2026-12.md`), plus the short bridge-window run ([weekly digest](reports/weekly/2026-12-13-submodule-weekly.md)). A Dec 13→19 refresh regenerated the per-project reports in place — openclaw (i18n refresh, gateway-restart and knowledge-index fixes), nanobot (model/context-fitted output budgets), zeroclaw (coding-CLI argument-boundary tests, A2A peer persistence), goclaw (Codex image-generation usage reporting, Ollama stream handling); no separate weekly digest was generated for that refresh. MaxClaw left the tracked set after the Q4 governance review. The Chinese version of this page is synced for this section.
 
 **Key Findings:**
 
@@ -166,6 +166,7 @@ Completed research beyond platform tracking — full roadmap status in [ROADMAP.
 | Cloud tier (Nov 18 post) | `glm-5.3` (Zhipu coding-plan) | hermes, aider, kimi_code, reasonix | 40 | 33/40 — hermes 10/10, reasonix 9/10, kimi_code 8/10, aider 6/10 |
 | coder-30b, 4 harnesses (Nov 21) | `qwen3-coder-30b` | hermes, reasonix, kimi_code, aider | 40 | 13/40 — hermes 7/10, reasonix 6/10, kimi_code 0/10, aider 0/10 |
 | coder-30b, 7 harnesses (Nov 23 post) | `qwen3-coder-30b` | the four above plus nanobot, openclaw, goclaw | 70 | 27/70 — reasonix, hermes, nanobot, openclaw 6/10 each; goclaw 3/10; aider and kimi_code 0/10 |
+| **Local baseline re-run (2026-12-13, post-fleet-update)** | `qwen3-coder-30b` (pin unchanged) | the 7 above (reasonix FROZEN at the Nov pin) | 70 | **33/70** — native camp 33/50; aider and kimi_code still 0/20; refactor-multi 3/14 → 8/14; reasonix (frozen) best at 8/20; goclaw −1 vs Nov (gh-issue-001 rep1); kimi_code median wall 1283 s → 2700 s. Results dir is gitignored (host-only), as with all prior grids |
 
 _Source note: the Nov 18 post's headline gives the local tier as 40/40, but its per-driver table sums to 32/40 once `refactor-multi` (0/8) is included; the table figures are shown here._
 ---

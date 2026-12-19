@@ -12,7 +12,7 @@ English | **[中文](LATEST_UPDATES.zh-CN.md)**
 
 _更新于 2026-12-13_（月中运行 12-12 + 12-13 衔接窗口；窗口 12 月 1 日 → 13 日）
 
-**覆盖范围。** 子模块跟踪器的月中运行（[周报](reports/weekly/2026-12-12-submodule-weekly.md)）与衔接窗口运行（[周报](reports/weekly/2026-12-13-submodule-weekly.md)），覆盖 7 个跟踪项目（各项目报告见 `reports/<project>_2026-12.md`）。MaxClaw 在 Q4 治理评审后退出跟踪集。本节中文版与英文版同步更新。
+**覆盖范围。** 子模块跟踪器的月中运行（[周报](reports/weekly/2026-12-12-submodule-weekly.md)）与衔接窗口运行（[周报](reports/weekly/2026-12-13-submodule-weekly.md)），覆盖 7 个跟踪项目（各项目报告见 `reports/<project>_2026-12.md`）。12 月 13→19 的刷新就地重写了各项目报告——openclaw（i18n 刷新、gateway 重启与 knowledge 索引修复）、nanobot（贴合模型/上下文的输出预算）、zeroclaw（编程 CLI 参数边界测试、A2A 对端持久化）、goclaw（Codex 图像生成用量上报、Ollama 流处理）；该次刷新未单独生成周报。MaxClaw 在 Q4 治理评审后退出跟踪集。本节中文版与英文版同步更新。
 
 **关键发现：**
 
@@ -166,6 +166,7 @@ _更新于 2026-12-01_
 | 云层（11 月 18 日文章） | `glm-5.3`（智谱 coding plan） | hermes、aider、kimi_code、reasonix | 40 | 33/40 — hermes 10/10、reasonix 9/10、kimi_code 8/10、aider 6/10 |
 | coder-30b，4 个 harness（11 月 21 日） | `qwen3-coder-30b` | hermes、reasonix、kimi_code、aider | 40 | 13/40 — hermes 7/10、reasonix 6/10、kimi_code 0/10、aider 0/10 |
 | coder-30b，7 个 harness（11 月 23 日文章） | `qwen3-coder-30b` | 上述四个加 nanobot、openclaw、goclaw | 70 | 27/70 — reasonix、hermes、nanobot、openclaw 各 6/10；goclaw 3/10；aider 与 kimi_code 0/10 |
+| **本地基线复跑（2026-12-13，fleet 更新后）** | `qwen3-coder-30b`（pin 未变） | 上述 7 个（reasonix 按 11 月 pin 冻结） | 70 | **33/70** — 原生阵营 33/50；aider 与 kimi_code 仍 0/20；refactor-multi 3/14 → 8/14；冻结的 reasonix 最佳 8/20；goclaw 较 11 月 −1（gh-issue-001 rep1）；kimi_code 墙钟中位数 1283 s → 2700 s。结果目录与既往网格一样 gitignored（仅本机留存） |
 
 _数据说明：11 月 18 日文章的标题给出本地层 40/40，但把 `refactor-multi`（0/8）算进去后其逐 driver 表格合计为 32/40；此处以表格数字为准。_
 
