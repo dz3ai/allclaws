@@ -124,7 +124,7 @@ python3 -m benchmark.cli runtime --runs 5
 ## 🔗 相关项目
 
 - **兄弟仓库**：[dz3ai/coder_arena](https://github.com/dz3ai/coder_arena) — AI 编程代理子模块（仅编程代理，无博客）
-- 全部 30 个平台地址：[architecture/platform_comparison.zh-CN.md](architecture/platform_comparison.zh-CN.md)
+- 全部 31 个平台地址：[architecture/platform_comparison.zh-CN.md](architecture/platform_comparison.zh-CN.md)
 - 研究报告索引：[docs/reports/](docs/reports/)
 
 ## 📞 联系与讨论

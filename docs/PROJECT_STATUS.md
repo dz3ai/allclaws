@@ -1,8 +1,9 @@
-# AllClaws 项目状态 — 2026-12-03（新增 Q4 治理评审；其余章节停留在 2026-11-05）
+# AllClaws 项目状态 — 2026-12-19（pi 准入执行；Q4 治理评审章节见 12-03，其余章节停留在 2026-11-05）
 
 ## 总览
 - 仓库: dz3ai/allclaws (GitHub)
-- 平台数: **30** (10 Claw + 16 External + 3 CLI + 1 Personal AI Harness)——Q4 治理评审执行后；另有 Tier 2 的 MetaGPT 和 7 个 harness 生态
+- 平台数: **31** (10 Claw + 16 External + 4 CLI + 1 Personal AI Harness)——pi 于 2026-12-19 准入（`95ee30e`，钉 v1.10.0）后；另有 Tier 2 的 MetaGPT 和 7 个 harness 生态（Omnigent 12-15 进入，pi 12-19 毕业）
+- 12 月其余动作: 候选扫描（12-15/16，Omnigent 准入 harness 生态；Heracles/Frona/OpenHands 入观察名单）+ 12-13 本地基线网格 33/70（详见 docs/reports/candidate-scan-2026-12.md 与 governance 变更日志）
 - 最近提交: `774e2da` — post: fold in Oct 18 evening retry — ZeroClaw/OpenHuman/Reasonix highlights, 3 holdouts roll to next week
 - 分支: main
 - 本周动作: **三轮重试后 23/29 子模块完成同步** (15 个指针前进, 共吸收 ~4,400 个上游提交); 6 个受阻仓库的周报已全部补齐 (3 个远端历史 + 3 个 GitHub API 元数据), 但指针未前进
