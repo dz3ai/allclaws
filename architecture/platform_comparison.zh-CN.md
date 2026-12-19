@@ -1,20 +1,20 @@
-# 统一平台比较：全部 30 个 AI 代理平台
+# 统一平台比较：全部 31 个 AI 代理平台
 
 **[English](platform_comparison.md)** | 中文
 
-> AllClaws 跟踪的全部 30 个 Tier-1 平台的标准化架构比较 — 10 个 claw 生态平台、16 个外部框架、3 个 CLI 编程代理和 1 个个人 AI harness 平台。2026 年 12 月更新（计数已与 Q4 2026 治理评审对账）。
+> AllClaws 跟踪的全部 31 个 Tier-1 平台的标准化架构比较 — 10 个 claw 生态平台、16 个外部框架、4 个 CLI 编程代理和 1 个个人 AI harness 平台。2026 年 12 月更新（计数已与 Q4 2026 治理评审对账；12-19 Pi 准入）。
 
 ---
 
 ## 概述
 
-本文档以标准化格式并排比较 AllClaws 研究项目跟踪的全部 30 个 AI 代理平台的架构。每个平台条目遵循统一格式，涵盖分类、设计原则、核心架构和架构图（如有）。
+本文档以标准化格式并排比较 AllClaws 研究项目跟踪的全部 31 个 AI 代理平台的架构。每个平台条目遵循统一格式，涵盖分类、设计原则、核心架构和架构图（如有）。
 
 30 个平台分为四组：
 
 - **Claw 生态（10 个）：** 起源于 Claw/OpenClaw 生态或与之紧密关联的平台。
 - **外部框架（16 个）：** 用于生态比较的行业参考框架。
-- **CLI 编程代理（3 个）：** 基于终端的 AI 编程助手（aider、copilot-cli、codex）。
+- **CLI 编程代理（4 个）：** 基于终端的 AI 编程助手（aider、copilot-cli、codex、pi）。
 - **个人 AI Harness（1 个）：** 桌面原生个人代理 harness（openhuman）。
 
 ### 关键跨平台模式（2026 年 8 月）
@@ -1348,7 +1348,7 @@ graph TB
 - **安全：** 沙箱浏览器上下文；可选隐身代理；profile 隔离
 - **测试：** pytest + pre-commit
 
-## 第三部分：CLI 编程代理（3 个平台）
+## 第三部分：CLI 编程代理（4 个平台）
 
 ---
 
@@ -1496,6 +1496,59 @@ graph TD
 
 ---
 
+## pi
+
+**分类：** TypeScript（Node.js 22.19+） | ~127.7K stars | MIT | 个人力量倍增器
+**仓库：** [github.com/earendil-works/pi](https://github.com/earendil-works/pi)
+**状态：** 活跃（2025-08 创建；每日推送；v1.10.0 于 2026-12-11 发布）
+
+### 概述
+
+Pi 是 Earendil Works 的极简、自扩展编程代理 CLI 与 TUI（badlogic/Mario Zechner 主导，mitsuhiko/Armin Ronacher 为第二贡献者）——2026-12-19 通过形态核查（一键安装器 `pi.dev/install.sh`、交互式 TUI——任意项目目录 `pi` 即用、print/JSON 自动化模式、RPC 控制、TypeScript SDK 的完整产品形态）从 harness 生态轨道晋升为完整平台。运行时就是用户自己的终端；harness 内刻意不设权限系统（「边界是部署关切，不是 harness 关切」）——隔离外置到容器或微虚拟机。扩展、技能、提示词模板与主题打包为 npm/git「Pi packages」；代理可以编写自己的扩展（自扩展范式）。OpenClaw 上游将 Pi 作为运行时集成。值得注意的维护者政策：新贡献者的 issue/PR 默认自动关闭、每日人工分拣（CONTRIBUTING.md）。
+
+### 关键原则
+
+- 自扩展范式 — 「pi 可以创建扩展，让它为你的用例写一个」
+- 极简可扩展核心 — 强默认值；刻意不带 sub-agents 与 plan mode（自建或装包）
+- harness 内无权限系统 — 边界外置（Gondolin micro-VM 扩展、Docker、OpenShell 沙箱模式）
+- 压缩工程 — cache 感知的摘要；压缩/分支摘要请求用全新 session ID 并禁用 prompt-cache 写
+- vendor 中立遥测 — 类型化契约 + 参考适配器 + 一致性测试
+- 供应链加固 — 依赖钉死精确版本，可复现离线构建
+
+### 核心架构
+
+- **语言：** TypeScript（Node.js 22.19+）
+- **入口点：** `pi` CLI（默认交互 TUI；print/JSON 自动化；RPC 服务器模式）
+- **架构模式：** 编程代理 CLI（自扩展，TUI 产品）
+- **关键模块：** npm 包 `agent`、`ai`、`coding-agent`（CLI/TUI）、`mcp`、`schema`、`durable`、`evals`、`env`、`codemode`、`chord`；扩展热加载自 `~/.pi/agent/extensions/` 或 `.pi/extensions/`；append-only 会话条目日志 + 树状分支
+- **MCP 状态：** 适配器 — `packages/mcp`（+ `packages/coding-agent/docs/mcp.md`）
+- **部署：** 本地（安装器或 npm；无守护进程）
+- **LLM 支持：** 多供应商（vendor 中立 ai 层）
+- **内存：** 会话条目日志；树状分支导航
+- **数据库：** 无（会话文件）
+- **安全性：** harness 内无权限；文档化容器化模式（Gondolin micro-VM、Docker、OpenShell）
+- **测试：** faux-provider 测试套件（CI 无真实 API 调用）
+
+### 架构图
+
+```mermaid
+graph TD
+    A[入口：pi CLI / TUI] --> B[代理循环]
+    B --> C[推理引擎（多供应商 ai 层）]
+    B --> D[工具执行]
+    B --> E[会话条目日志（树状分支）]
+    A --> F[扩展：skills / templates / themes / Pi packages]
+    A --> G[MCP：packages/mcp]
+    A --> H[RPC / print / JSON 自动化]
+    A --> I[遥测契约]
+```
+
+### 准入注记（2026-12-19）
+
+作为 Tier-1 平台 #31 准入（治理 §7：形态核查通过——TUI + 编程代理 CLI 越过 harness-only 门槛）。子模块钉在 v1.10.0（`coding-agents/cli-agents/pi`）；基准 driver 待其存在后追加（§9）。harness 谱系章节保留于 `agent_harnesses.md`。
+
+---
+
 ## 第四部分：个人 AI Harness（1 个平台）
 
 ---
@@ -1579,6 +1632,7 @@ graph TD
 | OpenFang | Rust | 个人力量倍增器 | ~17.6K |
 | kimi-code | TypeScript | 个人力量倍增器 | ~1.4K |
 | codex | Rust | 个人力量倍增器 | ~86.9K |
+| pi | TypeScript | 个人力量倍增器 | ~127.7K |
 | eliza | TypeScript | 个人/企业（混合） | ~18.7K |
 | agent-zero | Python | 个人力量倍增器 | ~18.3K |
 | praisonai | Python | 企业自动化 | ~8.4K |
@@ -1593,7 +1647,7 @@ graph TD
 | MCP 状态 | 平台 |
 |----------|------|
 | **原生** | Hermes-Agent, AgentScope, OpenWorker, openhuman |
-| **适配器** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), ClawTeam, OpenFang, kimi-code, eliza, rocketride-server, copilot-cli, codex, praisonai |
+| **适配器** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), ClawTeam, OpenFang, kimi-code, eliza, rocketride-server, copilot-cli, codex, pi, praisonai |
 | **抵制** | NanoClaw |
 | **MCP server** | browser-use |
 | **无（可选桥接）** | Nanobot |
@@ -1619,6 +1673,7 @@ graph TD
 | **Agent OS（Hands）** | OpenFang |
 | **基于插件的框架** | kimi-code |
 | **终端代理（沙箱）** | codex |
+| **编程代理 CLI（自扩展，TUI）** | pi |
 | **基于插件的代理 OS（monorepo）** | eliza |
 | **桌面原生（人在环路）** | OpenWorker |
 | **桌面 AI harness（MCP 优先）** | openhuman |
@@ -1655,6 +1710,7 @@ graph TD
 | OpenFang | 跨平台（单一二进制） | SQLite | 无 |
 | kimi-code | 跨平台 | 未指定 | 未指定 |
 | codex | 本地 CLI（二进制） | 无 | 沙箱执行 |
+| pi | 本地（安装器 / npm；Node 22.19+） | 无（会话文件） | 无（隔离外置） |
 | eliza | 多平台（跨平台） | 未指定 | 未指定 |
 | agent-zero | 本地 + Docker | 未指定 | Docker（工具隔离） |
 | praisonai | 混合（本地 + 云端） | RAG 向量存储 | 未指定 |
@@ -1664,7 +1720,7 @@ graph TD
 | Qwen-Agent | 混合（本地 + 云） | 未指定 | 未指定 |
 | browser-use | 本地 / 云沙箱 | 无（云端持久化） | Chromium 沙箱 |
 
-### 完整 30 平台比较表
+### 完整 31 平台比较表
 
 | 平台 | 语言 | Stars | MCP | 架构 | 部署 | 领域 |
 |------|------|-------|-----|------|------|------|
@@ -1690,6 +1746,7 @@ graph TD
 | openhuman | Rust | N/A | 原生 | 桌面 AI harness（MCP 优先） | 桌面（Tauri）+ Docker | 个人 |
 | kimi-code | TypeScript | ~1.4K | 适配器 | 基于插件的框架 | 跨平台 | 个人 |
 | codex | Rust | ~86.9K | 适配器 | 终端代理（沙箱） | 本地二进制 | 个人 |
+| pi | TypeScript | ~127.7K | 适配器 | 编程代理 CLI（自扩展，TUI） | 本地（安装器/npm） | 个人 |
 | eliza | TypeScript | ~18.7K | 适配器 | 插件代理 OS | 多平台 | 个人/企业 |
 | agent-zero | Python | ~18.3K | N/A | 单代理自主 | 本地 + Docker | 个人 |
 | praisonai | Python | ~8.4K | 适配器 | 多代理劳动力 | 混合 | 企业 |

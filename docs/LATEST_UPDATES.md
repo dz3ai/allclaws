@@ -2,10 +2,12 @@
 
 English | **[中文](LATEST_UPDATES.zh-CN.md)**
 
-> Tracking major changes across 10 claw ecosystem platforms, 16 external frameworks, 3 CLI coding agents, and 1 personal AI harness platform — 30 Tier-1 platforms after the Q4 2026 governance review (archived and demoted platforms are listed in the historical appendix of [platform_comparison.md](../architecture/platform_comparison.md)). December mid-month and November 2026 platform movement and benchmark findings come first, followed by the standing per-platform reference — corrected in the December 13, 2026 audit (openhuman reclassification, copilot-cli/codex claims, MCP table) and previously unchanged since the August 20, 2026 revision.
+> Tracking major changes across 10 claw ecosystem platforms, 16 external frameworks, 4 CLI coding agents, and 1 personal AI harness platform — 31 Tier-1 platforms after the Q4 2026 governance review and pi's 2026-12-19 admission (archived and demoted platforms are listed in the historical appendix of [platform_comparison.md](../architecture/platform_comparison.md)). December mid-month and November 2026 platform movement and benchmark findings come first, followed by the standing per-platform reference — corrected in the December 13, 2026 audit (openhuman reclassification, copilot-cli/codex claims, MCP table) and previously unchanged since the August 20, 2026 revision.
 
 ---
 ## 2026-12
+
+**2026-12-19 — pi admitted as Tier-1 platform #31** (governance §7 ruling executed). Form check passed: product-shaped surface (one-command installer, interactive TUI, print/JSON automation, RPC, TypeScript SDK) clears the harness-only bar. Submodule added at `coding-agents/cli-agents/pi`, pinned to v1.10.0 (2026-12-11); upstream at ~127.7K★, MIT, pushed daily. MCP adapter via `packages/mcp`. Benchmark driver deferred until one exists. Harness ecosystem count holds at 7 (omnigent in on 12-15, pi graduated). Entries: [platform_comparison.md §pi](../architecture/platform_comparison.md), CLI Coding Agents now (4); harness lineage retained in [agent_harnesses.md §Pi](../architecture/agent_harnesses.md).
 
 _Updated on 2026-12-13_ (mid-month run Dec 1 → Dec 12 + the Dec-13 bridge window)
 

@@ -6,7 +6,7 @@
 
 ## Mission Statement
 
-AllClaws conducts independent research on AI agent architectures and deployment models, with emphasis on understanding the emerging distinction between **personal-force-multiplier** and **enterprise-automation** paradigms. We track 30 platforms across both claw ecosystem and external frameworks to provide objective analysis of real capabilities versus marketing claims.
+AllClaws conducts independent research on AI agent architectures and deployment models, with emphasis on understanding the emerging distinction between **personal-force-multiplier** and **enterprise-automation** paradigms. We track 31 platforms across both claw ecosystem and external frameworks to provide objective analysis of real capabilities versus marketing claims.
 
 ---
 
@@ -30,12 +30,12 @@ A world where AI agent platforms are understood by their actual capabilities, no
 
 ### Scope
 
-**30 Platforms + 7 Agent Harness Ecosystems Tracked:**
+**31 Platforms + 7 Agent Harness Ecosystems Tracked:**
 - **Claw Ecosystem (10):** OpenClaw, ClawTeam, GoClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
 - **External Frameworks (16):** SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, OpenFang, Kimi Code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, Qwen-Agent, browser-use
-- **CLI Coding Agents (3):** aider, copilot-cli, codex
+- **CLI Coding Agents (4):** aider, copilot-cli, codex, pi
 - **Personal AI Harness (1):** openhuman (tinyhumansai; local-first desktop harness — reclassified from the earlier "Human Digital Twin" label in the December 2026 audit)
-- **Agent Harnesses & Toolchains (7):** UltraWorkers (claw-code, oh-my-codex, clawhip, oh-my-openagent), HarnessX (Darwin Agent), OmniCoreAgent, Harmonist (GammaLab), SIA (hexo-ai), DeepSeek Harness (dsh), Pi
+- **Agent Harnesses & Toolchains (7):** UltraWorkers (claw-code, oh-my-codex, clawhip, oh-my-openagent), HarnessX (Darwin Agent), OmniCoreAgent, Harmonist (GammaLab), SIA (hexo-ai), DeepSeek Harness (dsh), Omnigent (pi graduated to Tier-1 platform #31 on 2026-12-19; lineage section retained in agent_harnesses.md)
 
 **What We Cover:**
 - Architecture and design patterns
@@ -158,7 +158,7 @@ Our architecture analysis comes from reading actual source code, not README file
 
 ### 4. Comprehensive Coverage
 
-30 platforms across both specialized claw ecosystem and major external frameworks, plus CLI coding agents and a personal AI harness platform, provides unparalleled ecosystem visibility.
+31 platforms across both specialized claw ecosystem and major external frameworks, plus CLI coding agents and a personal AI harness platform, provides unparalleled ecosystem visibility.
 
 ---
 

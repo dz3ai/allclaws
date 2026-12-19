@@ -2,11 +2,13 @@
 
 English | **[中文](LATEST_UPDATES.zh-CN.md)**
 
-> 追踪 10 个 claw 生态平台、16 个外部框架、3 个 CLI 编程代理和 1 个个人 AI harness 平台的重大更新——Q4 2026 治理评审后共 30 个 Tier-1 平台（已归档与已降级的平台列于 [platform_comparison.md](../architecture/platform_comparison.md) 的历史附录）。2026 年 12 月与 11 月的平台动态与基准发现排在最前，其后是各平台的常设参考——已于 2026 年 12 月 13 日审计中更正（openhuman 重新分类、copilot-cli/codex 声明、MCP 对照表），此前自本页上一版（2026 年 8 月 20 日）以来未变动。
+> 追踪 10 个 claw 生态平台、16 个外部框架、4 个 CLI 编程代理和 1 个个人 AI harness 平台的重大更新——Q4 2026 治理评审及 pi 2026-12-19 准入后共 31 个 Tier-1 平台（已归档与已降级的平台列于 [platform_comparison.md](../architecture/platform_comparison.md) 的历史附录）。2026 年 12 月与 11 月的平台动态与基准发现排在最前，其后是各平台的常设参考——已于 2026 年 12 月 13 日审计中更正（openhuman 重新分类、copilot-cli/codex 声明、MCP 对照表），此前自本页上一版（2026 年 8 月 20 日）以来未变动。
 
 ---
 
 ## 2026-12
+
+**2026-12-19 — pi 以 Tier-1 平台 #31 准入**（执行治理 §7 裁决）。形态核查通过：完整产品形态（一键安装器、交互 TUI、print/JSON 自动化、RPC、TypeScript SDK）越过 harness-only 门槛。子模块加入 `coding-agents/cli-agents/pi`，钉在 v1.10.0（2026-12-11）；上游 ~127.7K★、MIT、每日推送。MCP 适配器经 `packages/mcp`。基准 driver 待其存在后追加。harness 生态计数保持 7（12-15 Omnigent 进入，12-19 pi 毕业）。条目：[platform_comparison.zh-CN.md §pi](../architecture/platform_comparison.zh-CN.md)，CLI 编程代理现为（4 个）；harness 谱系保留于 [agent_harnesses.zh-CN.md](../architecture/agent_harnesses.zh-CN.md)。
 
 _更新于 2026-12-13_（月中运行 12-12 + 12-13 衔接窗口；窗口 12 月 1 日 → 13 日）
 

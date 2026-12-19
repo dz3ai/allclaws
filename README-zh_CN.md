@@ -6,23 +6,23 @@
 
 ## 🎯 使命
 
-AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注理解**个人力量倍增器**和**企业自动化**范式之间正在出现的区别。我们跟踪 claw 生态和外部框架的 30 个平台，提供真实能力与营销声明对比的客观分析。
+AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注理解**个人力量倍增器**和**企业自动化**范式之间正在出现的区别。我们跟踪 claw 生态和外部框架的 31 个平台，提供真实能力与营销声明对比的客观分析。
 
 **完整使命：** [docs/MISSION.md](docs/MISSION.md)
 
 ## 🗂️ 跟踪范围
 
-**30 个 Tier-1 平台**，分四个类别（另有 8 个 harness 生态和 Tier 2 的 MetaGPT，见[治理规则](docs/governance.zh-CN.md)）：
+**31 个 Tier-1 平台**，分四个类别（另有 7 个 harness 生态和 Tier 2 的 MetaGPT，见[治理规则](docs/governance.zh-CN.md)）：
 
 **Claw 生态（10 个）：** OpenClaw、ClawTeam、GoClaw、IronClaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、Hermes-Agent、Claw-AI-Lab
 
 **外部框架（16 个）：** SmolAgents、LangGraph、CrewAI、Swarms、OpenAgents、OpenFang、kimi-code、AgentScope、Eliza、Agent Zero、PraisonAI、Rocketride、OpenWorker、Dify、Qwen-Agent、browser-use
 
-**CLI 编程代理（3 个）：** aider、copilot-cli、codex
+**CLI 编程代理（4 个）：** aider、copilot-cli、codex、pi
 
 **人类数字孪生（1 个）：** openhuman
 
-各平台仓库地址见 [architecture/platform_comparison.zh-CN.md](architecture/platform_comparison.zh-CN.md) —— 覆盖全部 30 个平台的权威比较文档（已归档与已降级的平台保留在其历史附录中）（中英文）。
+各平台仓库地址见 [architecture/platform_comparison.zh-CN.md](architecture/platform_comparison.zh-CN.md) —— 覆盖全部 31 个平台的权威比较文档（已归档与已降级的平台保留在其历史附录中）（中英文）。
 
 ## 🔥 关键洞察
 

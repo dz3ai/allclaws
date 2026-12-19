@@ -67,6 +67,14 @@
       "status": "active",
       "notes": "public repo changelog-only"
     },
+    "coding-agents/cli-agents/pi": {
+      "default_branch": "main",
+      "active_branch": "main",
+      "stable_branches": [],
+      "release_patterns": ["v*"],
+      "status": "active",
+      "notes": "admitted 2026-12-19 (Tier-1 platform #31), pinned v1.10.0 (23b38e6); ~a minor release per month"
+    },
     "coding-agents/cli-agents/reasonix": {
       "default_branch": "studio",
       "active_branch": "studio",

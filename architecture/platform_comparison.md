@@ -1,20 +1,20 @@
-# Unified Platform Comparison: All 30 AI Agent Platforms
+# Unified Platform Comparison: All 31 AI Agent Platforms
 
 **[中文](platform_comparison.zh-CN.md)** | English
 
-> Standardized architecture comparison across all 30 Tier-1 platforms tracked by AllClaws — 10 claw ecosystem platforms, 16 external frameworks, 3 CLI coding agents, and 1 personal AI harness platform. Updated December 2026 (counts reconciled to the Q4 2026 governance review).
+> Standardized architecture comparison across all 31 Tier-1 platforms tracked by AllClaws — 10 claw ecosystem platforms, 16 external frameworks, 4 CLI coding agents, and 1 personal AI harness platform. Updated December 2026 (counts reconciled to the Q4 2026 governance review; pi admitted 2026-12-19).
 
 ---
 
 ## Overview
 
-This document provides a standardized, side-by-side architecture comparison of all 30 AI agent platforms tracked by the AllClaws research project. Each platform entry follows a uniform format covering classification, design principles, core architecture, and an architecture diagram (where available).
+This document provides a standardized, side-by-side architecture comparison of all 31 AI agent platforms tracked by the AllClaws research project. Each platform entry follows a uniform format covering classification, design principles, core architecture, and an architecture diagram (where available).
 
-The 30 platforms divide into four groups:
+The 31 platforms divide into four groups:
 
 - **Claw Ecosystem (10):** Platforms originating within or closely associated with the Claw/OpenClaw ecosystem.
 - **External Frameworks (16):** Industry-reference frameworks tracked for ecosystem comparison.
-- **CLI Coding Agents (3):** AI-powered terminal-based coding assistants (aider, copilot-cli, codex).
+- **CLI Coding Agents (4):** AI-powered terminal-based coding assistants (aider, copilot-cli, codex, pi).
 - **Personal AI Harness (1):** Desktop-native personal agent harness (openhuman).
 
 ### Key Cross-Cutting Patterns (August 2026)
@@ -1357,7 +1357,7 @@ graph TD
     B --> K[Done / final answer]
 ```
 
-## Part 3: CLI Coding Agents (3 Platforms)
+## Part 3: CLI Coding Agents (4 Platforms)
 
 ---
 
@@ -1491,6 +1491,46 @@ OpenAI's lightweight coding agent built in Rust (the `codex-rs` Cargo workspace)
 
 ---
 
+## pi
+
+**Classification:** TypeScript (Node.js 22.19+) | ~127.7K stars | MIT | Personal-Force-Multiplier
+**Repository:** [github.com/earendil-works/pi](https://github.com/earendil-works/pi)
+**Version:** v1.10.0 (tag-exact at the December 2026 admission pin)
+**Status:** Active (created 2025-08; pushed daily; v1.10.0 shipped 2026-12-11)
+
+### Overview
+
+Pi is a minimal, self-extensible coding-agent CLI and TUI from Earendil Works (led by Mario Zechner/badlogic, with Armin Ronacher/mitsuhiko as the #2 contributor) — promoted from the harness-ecosystem track on 2026-12-19 after the form check confirmed a product-shaped surface: one-command installer (`pi.dev/install.sh`), interactive TUI (`pi` in any project directory), print/JSON automation modes, RPC control, and a TypeScript SDK. The runtime is the user's own terminal; there is deliberately no in-harness permission system ("boundaries are a deployment concern, not a harness concern") — isolation is externalized to containers or micro-VMs. Extensions, skills, prompt templates, and themes bundle as npm/git "Pi packages"; the agent can author its own extensions (the self-extension paradigm). OpenClaw integrates Pi as a runtime upstream. Notable maintainer policy: new-contributor issues/PRs are auto-closed by default and triaged daily (CONTRIBUTING.md).
+
+### Key Principles
+
+- Self-extension as paradigm — "pi can create extensions; ask it to build one for your use case"
+- Minimal extensible core — powerful defaults; sub-agents and plan mode deliberately skipped (build or install a package)
+- No in-harness permission system — boundaries externalized (Gondolin micro-VM extension, Docker, OpenShell sandbox patterns)
+- Compaction engineering — cache-aware summarization; compaction/branch-summary requests use fresh session IDs and disable prompt-cache writes
+- Vendor-neutral telemetry — typed contracts, reference adapter, conformance tests
+- Supply-chain hardening — exact-pinned dependencies, reproducible offline builds
+
+### Core Architecture
+
+- **Language:** TypeScript (Node.js 22.19+)
+- **Entry Point:** `pi` CLI (interactive TUI default; print/JSON automation modes; RPC server mode)
+- **Architecture Pattern:** Coding-agent CLI (self-extensible, TUI product)
+- **Key Modules:** npm packages `agent`, `ai`, `coding-agent` (CLI/TUI), `mcp`, `schema`, `durable`, `evals`, `env`, `codemode`, `chord`; hot-reloadable extensions from `~/.pi/agent/extensions/` or `.pi/extensions/`; append-only session entry log with tree branching
+- **MCP Status:** Adapter — `packages/mcp` (+ `packages/coding-agent/docs/mcp.md`)
+- **Deployment:** Local (installer or npm; no daemon)
+- **LLM Support:** Multi-provider (vendor-neutral ai layer)
+- **Memory:** Session entry log; tree-branch navigation
+- **Database:** None (session files)
+- **Security:** No in-harness permissions; containerization patterns documented (Gondolin micro-VM, Docker, OpenShell)
+- **Testing:** Faux-provider test suite (no real API calls in CI)
+
+### Admission Notes (2026-12-19)
+
+Admitted as Tier-1 platform #31 (governance §7: form check passed — TUI + coding-agent CLI clear the harness-only bar). Submodule pinned to v1.10.0 at `coding-agents/cli-agents/pi`; benchmark driver deferred until one exists (§9). The harness-lineage section is retained in `agent_harnesses.md`.
+
+---
+
 ## Part 4: Personal AI Harness (1 Platform)
 
 ---
@@ -1574,6 +1614,7 @@ graph TD
 | OpenFang | Rust | Personal-Force-Multiplier | ~17.6K |
 | kimi-code | TypeScript | Personal-Force-Multiplier | ~1.4K |
 | codex | Rust | Personal-Force-Multiplier | ~86.9K |
+| pi | TypeScript | Personal-Force-Multiplier | ~127.7K |
 | eliza | TypeScript | Personal/Enterprise (Hybrid) | ~18.7K |
 | agent-zero | Python | Personal-Force-Multiplier | ~18.3K |
 | praisonai | Python | Enterprise-Automation | ~8.4K |
@@ -1588,7 +1629,7 @@ graph TD
 | MCP Status | Platforms |
 |------------|-----------|
 | **Native** | Hermes-Agent, AgentScope, OpenWorker, openhuman |
-| **Adapter** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), ClawTeam, OpenFang, kimi-code, eliza, rocketride-server, copilot-cli, codex, praisonai |
+| **Adapter** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), ClawTeam, OpenFang, kimi-code, eliza, rocketride-server, copilot-cli, codex, pi, praisonai |
 | **Resistant** | NanoClaw |
 | **MCP server** | browser-use |
 | **None (optional bridge)** | Nanobot |
@@ -1614,6 +1655,7 @@ graph TD
 | **Agent OS (Hands)** | OpenFang |
 | **Plugin-based framework** | kimi-code |
 | **Terminal agent (sandboxed)** | codex |
+| **Coding-agent CLI (self-extensible, TUI)** | pi |
 | **Plugin-based agent OS (monorepo)** | eliza |
 | **Desktop-native (human-in-loop)** | OpenWorker |
 | **Desktop AI harness (MCP-first)** | openhuman |
@@ -1650,6 +1692,7 @@ graph TD
 | OpenFang | Cross-platform (single binary) | SQLite | None |
 | kimi-code | Cross-platform | Not specified | Not specified |
 | codex | Local (single binary) | None | Sandboxed execution |
+| pi | Local (installer / npm; Node 22.19+) | None (session files) | None (isolation externalized) |
 | eliza | Multi-platform (cross-platform) | Not specified | Not specified |
 | agent-zero | Local + Docker | Not specified | Docker (tool isolation) |
 | praisonai | Hybrid (local + cloud) | RAG-backed vector store | Not specified |
@@ -1659,7 +1702,7 @@ graph TD
 | Qwen-Agent | Hybrid (local + cloud) | Not specified | Not specified |
 | browser-use | Local / Cloud sandbox | None (cloud persistence) | Chromium sandbox |
 
-### Full 30-Platform Comparison Table
+### Full 31-Platform Comparison Table
 
 | Platform | Language | Stars | MCP | Architecture | Deployment | Field |
 |----------|----------|-------|-----|-------------|------------|-------|
@@ -1685,6 +1728,7 @@ graph TD
 | openhuman | Rust | N/A | Native | Desktop AI harness (MCP-first) | Desktop (Tauri) + Docker | Personal |
 | kimi-code | TypeScript | ~1.4K | Adapter | Plugin-based framework | Cross-platform | Personal |
 | codex | Rust | ~86.9K | Adapter | Terminal agent (sandboxed) | Local binary | Personal |
+| pi | TypeScript | ~127.7K | Adapter | Coding-agent CLI (self-extensible, TUI) | Local (installer/npm) | Personal |
 | eliza | TypeScript | ~18.7K | Adapter | Plugin-based agent OS | Multi-platform | Personal/Enterprise |
 | agent-zero | Python | ~18.3K | N/A | Single-agent autonomous | Local + Docker | Personal |
 | praisonai | Python | ~8.4K | Adapter | Multi-agent Workforce | Hybrid | Enterprise |

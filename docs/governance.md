@@ -9,7 +9,7 @@
 
 ## Why Governance, Now
 
-AllClaws tracks 35 platforms across 4 categories, plus 8 harness ecosystems in `architecture/agent_harnesses.md`. The August 2026 coverage audit queued 8 candidates (Q4-7). Meanwhile 5 tracked platforms sat in the stale queue. Without explicit rules, every admission and archival is an ad-hoc judgment — fine at 20 platforms, unsustainable at 35.
+AllClaws tracks 35 platforms across 4 categories, plus 7 harness ecosystems in `architecture/agent_harnesses.md` (omnigent admitted 2026-12-15; pi graduated to Tier-1 platform #31 on 2026-12-19). The August 2026 coverage audit queued 8 candidates (Q4-7). Meanwhile 5 tracked platforms sat in the stale queue. Without explicit rules, every admission and archival is an ad-hoc judgment — fine at 20 platforms, unsustainable at 35.
 
 This document resolves the four Q4-6 research questions: the platform cap, admission criteria, stale-platform handling, and the minimum viable analysis.
 

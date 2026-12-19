@@ -83,3 +83,7 @@
 [submodule "browser-use"]
 	path = browser-use
 	url = https://github.com/browser-use/browser-use.git
+[submodule "coding-agents/cli-agents/pi"]
+	path = coding-agents/cli-agents/pi
+	url = https://github.com/earendil-works/pi
+	branch = main

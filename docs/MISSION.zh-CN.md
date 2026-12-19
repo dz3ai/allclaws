@@ -6,7 +6,7 @@ English | **[中文](MISSION.zh-CN.md)**
 
 ## 使命声明
 
-AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注理解**个人力量倍增器**和**企业自动化**范式之间正在出现的区别。我们跟踪 claw 生态和外部框架的 30 个平台，提供真实能力与营销声明对比的客观分析。
+AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注理解**个人力量倍增器**和**企业自动化**范式之间正在出现的区别。我们跟踪 claw 生态和外部框架的 31 个平台，提供真实能力与营销声明对比的客观分析。
 
 ---
 
@@ -30,12 +30,12 @@ AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注�
 
 ### 范围
 
-**跟踪的 30 个平台 + 7 个 Agent Harness 生态：**
+**跟踪的 31 个平台 + 7 个 Agent Harness 生态：**
 - **Claw 生态（10 个）：** OpenClaw、ClawTeam、GoClaw、IronClaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、Hermes-Agent、Claw-AI-Lab
 - **外部框架（16 个）：** SmolAgents、LangGraph、CrewAI、Swarms、OpenAgents、OpenFang、Kimi Code、AgentScope、Eliza、Agent Zero、PraisonAI、Rocketride、OpenWorker、Dify、Qwen-Agent、browser-use
-- **CLI 编程代理（3 个）：** aider、copilot-cli、codex
+- **CLI 编程代理（4 个）：** aider、copilot-cli、codex、pi
 - **个人 AI Harness（1 个）：** openhuman（tinyhumansai；本地优先的桌面 harness——2026 年 12 月审计中由原先的"人类数字孪生"分类更正而来）
-- **Agent Harnesses & Toolchains（7 个）：** UltraWorkers（claw-code 等）、HarnessX（Darwin Agent）、OmniCoreAgent、Harmonist（GammaLab）、SIA（hexo-ai）、DeepSeek Harness（dsh）、Pi
+- **Agent Harnesses & Toolchains（7 个）：** UltraWorkers（claw-code 等）、HarnessX（Darwin Agent）、OmniCoreAgent、Harmonist（GammaLab）、SIA（hexo-ai）、DeepSeek Harness（dsh）、Omnigent（pi 已于 2026-12-19 毕业为 Tier-1 平台 #31；谱系章节保留于 agent_harnesses.md）
 
 **我们涵盖的内容：**
 - 架构和设计模式
@@ -158,7 +158,7 @@ MCP 代表了一个岔路口：标准化 vs 本地控制。我们跟踪两种方
 
 ### 4. 全面覆盖
 
-跨专业 claw 生态和主要外部框架的 30 个平台，加上 CLI 编程代理和个人 AI Harness 平台，提供了无与伦比的生态系统可见性。
+跨专业 claw 生态和主要外部框架的 31 个平台，加上 CLI 编程代理和个人 AI Harness 平台，提供了无与伦比的生态系统可见性。
 
 ---
 

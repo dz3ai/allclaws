@@ -25,17 +25,17 @@ The initial phase of AllClaws catalogued 34 platforms (reaching 35 by August 202
 ### 1. Complete Unified Platform Comparison
 
 **Status:** Completed ✅
-**Target:** Complete architecture documentation for all 30 platforms (as reconciled by the Q4 2026 governance review; the phase originally spanned the 34–35 platform catalog)
+**Target:** Complete architecture documentation for all 31 platforms (as reconciled by the Q4 2026 governance review and pi's 2026-12-19 admission; the phase originally spanned the 34–35 platform catalog)
 
 **Deliverables:**
-- [x] `architecture/platform_comparison.md` — Unified comparison of all 30 platforms
+- [x] `architecture/platform_comparison.md` — Unified comparison of all 31 platforms
 - [x] Standardized format for each platform (classification, architecture, diagrams)
 - [x] Cross-platform comparison matrices
 - [x] Chinese translation (`platform_comparison.zh-CN.md`)
 
 **Scope:**
 - **Claw Ecosystem (10):** OpenClaw, ClawTeam, GoClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
-- **CLI Coding Agents (3):** aider, copilot-cli, codex
+- **CLI Coding Agents (4):** aider, copilot-cli, codex, pi
 - **Personal AI Harness (1):** openhuman
 - **External Frameworks (16):** SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, OpenFang, kimi-code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, Qwen-Agent, browser-use
 
@@ -317,7 +317,7 @@ Five paradigms emerged independently across multiple tracked platforms in the sa
 **Frequency:** Weekly
 **Activities:**
 - Run test suite on all 13 claw ecosystem platforms
-- CLI Coding Agents (aider, copilot-cli, codex) are tracked via documentation review rather than automated tests, as they are external frameworks without local test targets
+- CLI Coding Agents (aider, copilot-cli, codex, pi) are tracked via documentation review rather than automated tests, as they are external frameworks without local test targets
 - Track test pass/fail rates
 - Investigate failures
 - Update test cases as platforms evolve

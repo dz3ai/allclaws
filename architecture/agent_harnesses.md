@@ -33,7 +33,7 @@ Agent harnesses sit **below** agent platforms in the stack:
 - **Harmonist** — Python portable multi-agent orchestration with mechanical protocol enforcement
 - **SIA** — Python self-improving AI framework with harness + weight co-improvement
 - **DeepSeek Harness (dsh)** — TypeScript plugin-tree harness from DeepSeek, built on Cordis composition (added August 2026)
-- **Pi** — TypeScript self-extensible coding-agent harness from Earendil Works (added August 2026)
+- **Pi** — TypeScript self-extensible coding-agent harness from Earendil Works (added August 2026; **promoted to Tier-1 platform #31 on 2026-12-19** — full entry in platform_comparison.md)
 - **Omnigent** — Python meta-harness orchestrating Claude Code, Codex, Cursor, Pi, OpenCode, Goose and custom agents behind one policy/collaboration layer (added December 2026)
 
 ---
@@ -558,6 +558,8 @@ dsh is the strongest evidence yet for harness engineering as a distinct discipli
 **Version:** **v1.0.0 (2026-10-01)** — first stable; 4 patch releases in the following 5 days. Multi-package npm releases with SHA256SUMS-signed source archives
 
 **Philosophy:** *"A self-extensible coding agent — ask it to build the extension you need."*
+
+> **2026-12-19: ADMITTED as Tier-1 platform #31.** The form check passed — Pi ships a product surface (one-command installer at `pi.dev`, interactive TUI, print/JSON automation modes, RPC, TypeScript SDK), clearing the harness-only bar per [governance.md §7](../docs/governance.md). Full platform entry: [platform_comparison.md §pi](platform_comparison.md#pi). Submodule pinned at `coding-agents/cli-agents/pi` (v1.10.0). Current upstream state: **~127.7K★**, v1.10.0 (Dec 11), pushed daily; the package set has grown to ~10 (agent, ai, coding-agent, mcp, schema, durable, evals, env, codemode, chord). This section is retained as the harness-lineage record.
 
 > **October 2026 refresh:** Pi crossed two thresholds the August evaluation was watching for. **v1.0.0 shipped 2026-10-01** (the doc's own promotion trigger — cf. the dsh "Tier 3 → Tier 2 on 1.0" rule), followed by v1.0.1–1.0.4 within five days and daily pushes. Stars grew **93.0K → 112.9K** (+19.9K in ~7 weeks), forks to 14.3K, and a downstream ecosystem materialized: `awesome-pi-agent` (1.1K★), `pi-book` (336★), the OpenPipal visual client, a Java port, and a Chinese source deep-dive. Per [governance.md §7](../docs/governance.md), Pi is now flagged a **Tier-1 promotion candidate for the Q4 review (~2026-10-13)**, contesting LangBot for a Tier-1 slot (the kimi-cli archival was executed 2026-12-03) — the open question being whether the TUI + coding-agent CLI now clears the full-platform bar or stays harness-form (Tier 2). August snapshot retained below for provenance.
 
