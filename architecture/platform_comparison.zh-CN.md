@@ -1406,7 +1406,7 @@ graph TD
 ## copilot-cli
 
 **分类：** 二进制分发（仓库内无源码） | GitHub 原生 | 个人力量倍增器
-**仓库：** [github.com/githubnext/copilot-cli](https://github.com/githubnext/copilot-cli)
+**仓库：** [github.com/github/copilot-cli](https://github.com/github/copilot-cli)（自 githubnext 迁移——链接于 2026-12-19 更正；.gitmodules 的 URL 一直是对的）
 **状态：** 活跃（2026 年 12 月修订点为 v1.0.98）
 
 ### 概述

@@ -1415,7 +1415,7 @@ graph TD
 ## copilot-cli
 
 **Classification:** Binary distribution (source not published in-repo) | GitHub-native | Personal-Force-Multiplier
-**Repository:** [github.com/githubnext/copilot-cli](https://github.com/githubnext/copilot-cli)
+**Repository:** [github.com/github/copilot-cli](https://github.com/github/copilot-cli) (moved from githubnext — link corrected 2026-12-19; the .gitmodules URL was already correct)
 **Status:** Active (v1.0.98 at the December 2026 pin)
 
 ### Overview
