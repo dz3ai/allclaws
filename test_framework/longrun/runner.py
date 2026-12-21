@@ -195,7 +195,10 @@ def run_one(
             cleanup_worktree(worktree)
             return payload
 
-        # 3-4. launch with hard timeout
+        # 3-4. launch with hard timeout. A driver-level timeout_cap_minutes
+        # (if set) bounds the spec timeout: min(spec, cap). Verdict semantics
+        # are unchanged — an expired cap still kills the process group and
+        # collect() still reports STATUS_TIMEOUT.
         proc_spec = driver.run(worktree, spec)
         (run_dir / "argv.json").write_text(
             json.dumps(
@@ -204,15 +207,23 @@ def run_one(
             ),
             encoding="utf-8",
         )
+        cap_minutes = getattr(driver, "timeout_cap_minutes", None)
+        timeout_seconds = spec.timeout_seconds
+        if cap_minutes:
+            timeout_seconds = min(timeout_seconds, int(cap_minutes) * 60)
         outcome = launch(
             proc_spec,
-            timeout_seconds=spec.timeout_seconds,
+            timeout_seconds=timeout_seconds,
             stdout_path=run_dir / "stdout.log",
             stderr_path=run_dir / "stderr.log",
         )
 
         # 5. driver-side parsing
         result = driver.collect(worktree, outcome, proc_spec, spec)
+        if cap_minutes and timeout_seconds < spec.timeout_seconds:
+            result.notes += (
+                f" | timeout cap {cap_minutes}min applied (spec {spec.timeout_minutes}min)"
+            )
 
         # 6. hidden acceptance scoring
         if not skip_scoring:
@@ -379,7 +390,9 @@ def run_grid(
     timeout_minutes: optional batch-wide override of each task spec's
     timeout_minutes (1-240). Free-tier models can need more wall time than a
     spec written for paid providers; the CI canary uses this instead of
-    editing the shared task spec.
+    editing the shared task spec. A driver-level timeout_cap_minutes still
+    bounds the result (min(spec, cap)) — the override raises the spec but
+    never lifts a driver cap.
     """
     results_root = results_root or DEFAULT_RESULTS_ROOT
     stamp = timestamp()

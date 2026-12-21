@@ -66,6 +66,7 @@ import os
 import shutil
 import subprocess
 from pathlib import Path
+from typing import ClassVar
 
 from longrun.drivers.base import (
     STATUS_FAIL,
@@ -84,6 +85,15 @@ from longrun.spec import TaskSpec
 class KimiCodeDriver(DriverBase):
     name = "kimi_code"
     binary = "kimi"  # PATH-resolved in prepare(); known-location fallback
+    # Wall-time cap (2026-12-21 tier decision, after the Dec-13 grid): kimi_code
+    # is 0/20 across the two full grids and its failure mode is looping the same
+    # intent sentence until the task-spec timeout (median wall doubled 1283s ->
+    # 2700s between cycles, 8/10 runs timed out outright). The 15-min cap keeps
+    # the timeout verdict (STATUS_TIMEOUT, scoring unchanged) while cutting
+    # kimi's share of grid wall ~3x. Runs that finish inside the cap score
+    # normally. Raise via code edit only with a stated reason — the batch-wide
+    # --timeout-minutes override deliberately does NOT lift driver caps.
+    timeout_cap_minutes: ClassVar[int] = 15
 
     def __init__(self, repo_root: Path):
         super().__init__(repo_root)

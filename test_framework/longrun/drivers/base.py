@@ -120,6 +120,12 @@ class DriverBase(abc.ABC):
     # never maintained, are pinned to the build the published grid used, and
     # are labelled "frozen" in every result and report.
     frozen: ClassVar[bool] = False
+    # Optional per-driver wall-time cap in minutes. run_one() applies it as
+    # min(task-spec timeout, cap) — the batch-wide --timeout-minutes override
+    # raises the spec but never lifts a driver cap. For drivers whose failure
+    # mode is unbounded grinding (e.g. kimi_code looping intent sentences):
+    # capping preserves the timeout verdict while saving grid wall time.
+    timeout_cap_minutes: ClassVar[int | None] = None
 
     def __init__(self, repo_root: Path):
         self.repo_root = Path(repo_root).resolve()
