@@ -1,90 +1,90 @@
 # Nanobot - Multi-agent Research - Update Report
 
-**Generated:** 2026-12-19 21:14:47
-**Tracking Period:** 2026-12-13 to 2026-12-19
+**Generated:** 2026-12-25 22:31:51
+**Tracking Period:** 2026-12-19 to 2026-12-25
 
 ## Recent Commits
 
-### feat(agent): fit output budgets to the model and remaining context (#7457)
-- **Date:** 2026-12-19
+### feat(webui): refine reading typography hierarchy, prose measure, and fallback metrics (#7603)
+- **Date:** 2026-12-25
 - **Author:** chengyongru
-- **Commit:** f465d6f41b0737b8c3c3904eec3cc82c9be30749
-### fix(webui): keep the Sunset landscape continuous behind chat messages (#7461)
-- **Date:** 2026-12-19
+- **Commit:** 3ec4fff0c1708c7266233bc504dad4793fe6c43a
+### fix(webui): merge completed background subagent branches back into the trunk (#7604)
+- **Date:** 2026-12-25
 - **Author:** chengyongru
-- **Commit:** ba1045c06b5112fb2ab2a7aed74c59d8b5db2299
-### refactor: remove verified dead paths and reuse the chat history cursor (#7458)
-- **Date:** 2026-12-19
+- **Commit:** 46056356b19367c9d49ecd1658f0badd21d575ed
+### feat(webui): smoothly follow streaming replies after clicking Jump to bottom (#7596)
+- **Date:** 2026-12-25
 - **Author:** chengyongru
-- **Commit:** a930a0868966c0a49a4e9a406e74910a522148c8
-### fix(webui): use overlay scrollbars for subagent reply previews (#7459)
-- **Date:** 2026-12-19
+- **Commit:** 68951c79901d6a3a3f71b02d15de1b5a7e7aedb9
+### fix(gateway): clean up WebUI requests when the listener exits before shutdown (#7600)
+- **Date:** 2026-12-25
 - **Author:** chengyongru
-- **Commit:** 42cdf57ae3aaa5eedcb47e7135bb396361616df5
-### fix(webui): preserve message height when search results scroll into view (#7462)
-- **Date:** 2026-12-19
+- **Commit:** e415fedf92642ca7d6a2f9e62c478b125a6589fa
+###  fix(ci): include tests that import changed test helpers (#7598)
+- **Date:** 2026-12-25
 - **Author:** chengyongru
-- **Commit:** 0e180ee33679ffee1924afc09eca076c94460ac1
-### fix(webui): clear the Dream override when deleting its model preset (#7136)
-- **Date:** 2026-12-19
+- **Commit:** 169f495956abb47dd4c5bf1d5b2b7f7489fca4c1
+### fix(providers): preserve transient server errors in Responses streams (#7602)
+- **Date:** 2026-12-25
 - **Author:** chengyongru
-- **Commit:** 9b763a894f7acda2318f30b8e4c8fe7724ca81a0
-### fix(dream): leave skill trigger placement to skill-creator (#7456)
-- **Date:** 2026-12-19
+- **Commit:** 06721c282bcad1bc65379ce90fc2dcaecd95c912
+### fix(mcp): avoid registering tools from cancelled discovery (#7599)
+- **Date:** 2026-12-25
 - **Author:** chengyongru
-- **Commit:** 8ea84ec6580e735a7c1b67a999736976c5aabfc5
-### fix(webui): keep provider keys off fallback endpoints during model discovery (#7133)
-- **Date:** 2026-12-19
+- **Commit:** 70c21217ca439ccc1816eecff0f4375445b03748
+### Report Mattermost bot identification failures as failed starts (#7601)
+- **Date:** 2026-12-25
 - **Author:** chengyongru
-- **Commit:** 48f930afbd0c5643a69965df1715ef45bd0cae88
-### fix(webui): keep usage, updates, marketplace and automations visible on return (#7453)
-- **Date:** 2026-12-19
+- **Commit:** 462eefc4d7969fbbe1ab4918474d1f694cda18d2
+### fix(agent): keep tool results when later rounds reuse call IDs (#7594)
+- **Date:** 2026-12-25
 - **Author:** chengyongru
-- **Commit:** 07a145ba79dddea2dd0f49adae25caa01e10ffa2
-### build: isolate desktop inputs from core packaging and PyPI releases (#7367)
-- **Date:** 2026-12-19
+- **Commit:** 360db528cc8b7a34490ac9f7947fb5754ca61e4e
+### Mark incomplete subagent results when waiting synchronously (#7595)
+- **Date:** 2026-12-25
+- **Author:** chengyongru
+- **Commit:** b82259644f2f0d25a1e761954e7d36e88dc43d0f
+### Stop held voice recordings on release after going offline (#7593)
+- **Date:** 2026-12-25
+- **Author:** chengyongru
+- **Commit:** f99547527a61f643d817c33aea3c9793e29552fb
+### feat(desktop): guide macOS installs with a paw trail to Applications (#7588)
+- **Date:** 2026-12-25
 - **Author:** Xubin Ren
-- **Commit:** 6c1ea39ca1b590d6e8783fcb56274130ed5b1cf4
-### fix(webui): shorten keyboard navigation to overview topics and actions (#7455)
-- **Date:** 2026-12-19
+- **Commit:** bb47d2a6cd759de1c6b15e8228e1b8fc47e94496
+### fix(webui): render Markdown images with sandbox-prefixed paths (#7580)
+- **Date:** 2026-12-25
+- **Author:** york
+- **Commit:** 06167486ec8dbb79df1f2db5334a691f1a95b94d
+### perf(memory): avoid quadratic token recounts when compacting an oversized chat (#7587)
+- **Date:** 2026-12-25
+- **Author:** Xudong Han
+- **Commit:** 5360108640ae0da610a87e45569f953e49225ae9
+### test: remove zero-value non-existence assertions across test suites (#7586)
+- **Date:** 2026-12-25
 - **Author:** chengyongru
-- **Commit:** 3e9fdda4c309166c383281a37c73b464bb267d2f
-### fix(webui): make overview topic titles clickable across the full row height (#7454)
-- **Date:** 2026-12-19
+- **Commit:** 07ec2c648bd34a730b98f50b84551e8b4194eed9
+### fix(webui): use lowercase nanobot in component gallery tab title (#7585)
+- **Date:** 2026-12-25
 - **Author:** chengyongru
-- **Commit:** 28456aee3380f030b5ef07a7d9f1364bb5c75358
-### feat(qq): stream direct text replies by default (#7439)
-- **Date:** 2026-12-19
+- **Commit:** 08ebcd9a385a34624db6b9b68d1187683beee76d
+### feat(webui): redesign component gallery, prune stale previews, and add daily Pages deploy (#7583)
+- **Date:** 2026-12-24
 - **Author:** chengyongru
-- **Commit:** f8c2ae6ec20a1f7b4fe3f4d4ac86ea34a190de1f
-### feat(desktop): import local chats and model settings (#7387)
-- **Date:** 2026-12-19
-- **Author:** Xubin Ren
-- **Commit:** 456b9f13553211a47c36cb315a2aa386b711c332
-### feat(webui): integrate Hero composer with Liquid Glass overview panel (#7452)
-- **Date:** 2026-12-18
-- **Author:** chengyongru
-- **Commit:** c2b1094361c64d41396d6178823c305e731b2413
-### fix(webui): find assistant replies and long prompts with Ctrl+F (#7450)
-- **Date:** 2026-12-18
-- **Author:** chengyongru
-- **Commit:** 4f401cf9203e82a4d1db61196e2d7a7c67693717
-### feat(clock,webui,tui): enrich clock tool presentation in ReasoningShell and TUI (#7446)
-- **Date:** 2026-12-18
-- **Author:** chengyongru
-- **Commit:** 3f1d937ba752fbdad07771b4a6502705e500a9bb
-### fix(webui): replace automated trigger copy and fallback badges with icons (#7451)
-- **Date:** 2026-12-18
-- **Author:** chengyongru
-- **Commit:** 56f280f1d9721c975d7b58bc06560a71a096173f
-### feat(webui): extend theme style backdrops to settings and management pages (#7449)
-- **Date:** 2026-12-18
-- **Author:** chengyongru
-- **Commit:** 80ef5b09eb8ae4816f6edcc1dad84d80677130da
-### chore(agent): expand navigation maps and guard guidance and boundary drift (#7443)
-- **Date:** 2026-12-18
-- **Author:** chengyongru
-- **Commit:** 9b6462702ac5306a4ef4bd37bf12ac1504882c20
+- **Commit:** 5793e3d0b581d580b45b901819645e7f563943c2
+### fix(exec): stop blocking PowerShell display cmdlets in restricted mode (#7584)
+- **Date:** 2026-12-24
+- **Author:** Xudong Han
+- **Commit:** ecc0eed856506f96e318e21fb28ecd4edb9292c5
+### fix(cron): keep Dream run history across gateway restarts (#7582)
+- **Date:** 2026-12-24
+- **Author:** Shakewin
+- **Commit:** 3206724e80cf76d65517cf3d95729273312a215b
+### fix(webui): keep search hit feedback within message column (#7576)
+- **Date:** 2026-12-24
+- **Author:** wilen wang
+- **Commit:** 7ef9e69611b443c6b53543145772734a899f651c
 ... and more (showing recent 20 commits)
 
 ## Architecture-Level Changes (candidates)
@@ -94,8 +94,7 @@
 > deployment shape) before promoting it into
 > architecture/platform_comparison.md (EN + ZH); discard the rest.
 
-- **fix(webui): fix settings auto-save lock, toast migration, capabilities, appearance, skills, and token usage UX (#7413)** (5d9ef0ba, 2026-12-17)
-- **fix(webui): fix Overview batch/touch UX, search/rename/pairing/remote flows, and workbench split switcher (#7408)** (422f7adc, 2026-12-17)
+- **feat(webui): redesign component gallery, prune stale previews, and add daily Pages deploy (#7583)** (5793e3d0, 2026-12-24)
 
 ## Recent Releases
 
@@ -117,47 +116,20 @@
 
 ## Documentation Updates
 
-- **docs/configuration.md** - Updated: 2026-12-19
-- **docs/providers.md** - Updated: 2026-12-19
-- **nanobot/templates/agent/dream.md** - Updated: 2026-12-19
-- **docs/guides/qq-ai-agent.md** - Updated: 2026-12-19
-- **docs/webui.md** - Updated: 2026-12-19
-- **.agent/gotchas.md** - Updated: 2026-12-18
-- **.agent/navigation.md** - Updated: 2026-12-18
-- **tui/README.md** - Updated: 2026-12-18
-- **webui/COMPONENTS.md** - Updated: 2026-12-18
-- **webui/README.md** - Updated: 2026-12-18
-- **ICONS.md** - Updated: 2026-12-15
-- **tests/verification/async-session-stop/README.md** - Updated: 2026-12-15
-- **webui/src/icons/README.md** - Updated: 2026-12-15
-- **docs/architecture.md** - Updated: 2026-12-17
-- **docs/automations.md** - Updated: 2026-12-17
-- **docs/chat-commands.md** - Updated: 2026-12-17
-- **docs/cli-reference.md** - Updated: 2026-12-17
-- **docs/concepts.md** - Updated: 2026-12-17
-- **docs/guides/deploy-nanobot-gateway.md** - Updated: 2026-12-17
-- **docs/releasing.md** - Updated: 2026-12-17
-- **docs/troubleshooting.md** - Updated: 2026-12-17
-- **nanobot/templates/HEARTBEAT.md** - Updated: 2026-12-17
-- **nanobot/templates/agent/cron_check.md** - Updated: 2026-12-17
-- **nanobot/templates/agent/cron_reminder.md** - Updated: 2026-12-17
-- **nanobot/templates/agent/cron_result.md** - Updated: 2026-12-17
-- **nanobot/templates/agent/cron_result_batch.md** - Updated: 2026-12-17
-- **nanobot/templates/agent/evaluator.md** - Updated: 2026-12-17
-- **nanobot/templates/agent/subagent_announce.md** - Updated: 2026-12-17
-- **nanobot/templates/agent/tool_contract.md** - Updated: 2026-12-17
-- **nanobot/templates/prompts/README.md** - Updated: 2026-12-17
-- **docs/chat-apps.md** - Updated: 2026-12-16
-- **docs/ci.md** - Updated: 2026-12-16
-- **nanobot/skills/image-generation/SKILL.md** - Updated: 2026-12-15
-- **COMMUNICATION.md** - Updated: 2026-12-15
-- **webui/verification/gateway-requests/README.md** - Updated: 2026-12-15
-- **docs/guides/configure-model-fallback.md** - Updated: 2026-12-15
-- **docs/provider-cookbook.md** - Updated: 2026-12-15
-- **webui/verification/gateway-connection/README.md** - Updated: 2026-12-15
-- **nanobot/templates/agent/subagent_system.md** - Updated: 2026-12-15
-- **webui/verification/turn-sync/ATTACH-RECONCILIATION.md** - Updated: 2026-12-15
-- **README.md** - Updated: 2026-12-15
-- **docs/release-archive.md** - Updated: 2026-12-15
-- **nanobot/templates/agent/repeated_command.md** - Updated: 2026-12-14
-- **THIRD_PARTY_NOTICES.md** - Updated: 2026-12-14
+- **desktop/docs/development.md** - Updated: 2026-12-23
+- **desktop/docs/host-contract.md** - Updated: 2026-12-23
+- **desktop/docs/beta-main-updates.md** - Updated: 2026-12-23
+- **desktop/README.md** - Updated: 2026-12-23
+- **desktop/README.zh-CN.md** - Updated: 2026-12-23
+- **desktop/AGENTS.md** - Updated: 2026-12-23
+- **desktop/docs/local-instance-coexistence.md** - Updated: 2026-12-23
+- **desktop/docs/terminal-access.md** - Updated: 2026-12-23
+- **desktop/resources/nanobot/README.md** - Updated: 2026-12-23
+- **desktop/resources/uv/README.md** - Updated: 2026-12-23
+- **COMMUNICATION.md** - Updated: 2026-12-23
+- **SECURITY.md** - Updated: 2026-12-22
+- **docs/configuration.md** - Updated: 2026-12-22
+- **docs/webui.md** - Updated: 2026-12-22
+- **.agent/navigation.md** - Updated: 2026-12-21
+- **README.md** - Updated: 2026-12-21
+- **nanobot/templates/agent/tool_contract.md** - Updated: 2026-12-21

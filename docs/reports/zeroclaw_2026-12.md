@@ -1,90 +1,90 @@
 # ZeroClaw - Zero-dependency Agent - Update Report
 
-**Generated:** 2026-12-19 21:15:05
-**Tracking Period:** 2026-12-13 to 2026-12-19
+**Generated:** 2026-12-25 22:32:02
+**Tracking Period:** 2026-12-19 to 2026-12-25
 
 ## Recent Commits
 
-### test(tools): verify direct coding CLI argument boundaries (#12031)
-- **Date:** 2026-12-19
-- **Author:** Leon-SK668
-- **Commit:** b19245e2e693081af796e53bbd8167e297edfac0
-### fix(release): resolve inherited dev dependencies from the metadata workspace (#12748)
-- **Date:** 2026-12-19
-- **Author:** Alix-007
-- **Commit:** e895cd7320b9907b3abf3a91ad758ee2f5102a96
-### fix(channels): report progress during long agent turns (#11874)
-- **Date:** 2026-12-19
-- **Author:** CastelloBrancoTecnologia
-- **Commit:** 6b1ab82d1108b516173a90c52ed4cdd730f87767
-### fix(config): persist A2A peer fields through the local CLI (#12846)
-- **Date:** 2026-12-19
-- **Author:** 8000cabbage
-- **Commit:** 95dac4d7aaa9b146fcebaf84e674ebbfc3c07541
-### fix(gateway): discard a generated title that arrives after a session reset (#13281)
-- **Date:** 2026-12-19
-- **Author:** Abir Kolin
-- **Commit:** 645408a62764f48d22618365c8d3ac6dcc713407
-### fix(channels): read Gitea PR comment number from pull_request_url (#13311)
-- **Date:** 2026-12-19
-- **Author:** w33ble
-- **Commit:** f16e010cc21046f2a893edb376746e6cbeb4ab88
-### fix(memory): prune audit records by instant across UTC offsets (#13497)
-- **Date:** 2026-12-19
+### fix(rpc): switch V4 agent models between turns (#13336)
+- **Date:** 2026-12-25
+- **Author:** JordanTheJet
+- **Commit:** 72c6cde54c90e6cbb9b3b637abdbdc31ecfef873
+### ci(docker): copy release images to Docker Hub as zeroclawlabs/zeroclaw (#13196)
+- **Date:** 2026-12-25
+- **Author:** JordanTheJet
+- **Commit:** 5aac5c64c8d304aba1abfa333e7537c0b0145dc0
+### feat(web_search): add Exa search provider (#13608)
+- **Date:** 2026-12-25
+- **Author:** winsphinx
+- **Commit:** bbb5bfdf08018cbb3d4a6c967bd5c15fbe138823
+### feat(providers): add GMI Cloud model provider (#13616)
+- **Date:** 2026-12-25
+- **Author:** Kunal Siyag
+- **Commit:** 563eb1594d6c60a27b216eb33661372324997b4a
+### fix(schema): strip JSON Schema conditional keywords for Gemini (#13624)
+- **Date:** 2026-12-25
+- **Author:** Vadelma
+- **Commit:** 9e086a8c9da121a0f21ea3dbca2ad218d7b47447
+### fix(providers): retry 429 on last remaining fallback candidate (#13625)
+- **Date:** 2026-12-25
+- **Author:** Vadelma
+- **Commit:** d0311f9908d5d3e8d611a4f0342a8c9c94c31c92
+### fix(tools): unquote .env values that carry an inline comment (#13631)
+- **Date:** 2026-12-25
 - **Author:** Peigui
-- **Commit:** 43fccc807a6ccad355bb1514d2d2b7b511557587
-### fix(security): don't treat auto_approve of scheduling tools as command approval (#13262)
-- **Date:** 2026-12-19
-- **Author:** Dark Night
-- **Commit:** ec6a9dfb1c06f333e38da7468e8168111e4e2716
-### fix(web): fit global header and page actions on phones (#12207)
-- **Date:** 2026-12-19
-- **Author:** Internet-viewer
-- **Commit:** 701e14a1a83ee0d8cb4342ef7bb3241f682b6b28
-### test(channels): make voice-drop and model-fallback tests locale-independent (#11770)
-- **Date:** 2026-12-19
-- **Author:** Rust Latam
-- **Commit:** e7c36f0d65938e1ab2884a92deccc72af1fbd012
-### feat(tools): provenance rule for web_fetch targets (#12882)
-- **Date:** 2026-12-19
+- **Commit:** 18377ecff5c56f9d27b1d860fd9233f1f3356dde
+### fix(tools): reject non-integer pushover priority instead of dropping it (#13681)
+- **Date:** 2026-12-25
+- **Author:** Peigui
+- **Commit:** f6d10549c8558ce7f2383b3b45acf5d39e1e6827
+### fix(tools): reject non-boolean git_forge pull.create draft (#13684)
+- **Date:** 2026-12-25
+- **Author:** Peigui
+- **Commit:** d6680b1c128573532d09172bdd22df6320dcbbc1
+### test(channels): keep Slack sender lookups on the mock server (#13685)
+- **Date:** 2026-12-25
+- **Author:** JordanTheJet
+- **Commit:** 01a4e69d6e649b964a19329747c3ed6193c50eb5
+### docs(mcp): add optional Magic Hour media generation example (#13688)
+- **Date:** 2026-12-25
+- **Author:** Runbo Li
+- **Commit:** 1b9286fe70723cda81b8bf5e6ea533a3d89ab3b9
+### fix(memory): reject conflicting key and category filters before clearing (#13628)
+- **Date:** 2026-12-25
+- **Author:** yakumo-hx
+- **Commit:** 45cd6fa8dd75a7005484321a280544d24d21203a
+### feat(security): bind gateway pairing tokens to roster users (#11286)
+- **Date:** 2026-12-25
+- **Author:** Iftekhar Uddin
+- **Commit:** 91443b4db4d5d69801ae3dd6e03713c0c71f88aa
+### feat(tools): send files through send_via under the read policy (#11997)
+- **Date:** 2026-12-25
 - **Author:** mov-xound-glitch
-- **Commit:** ca5b11607a0c7c948abe806f3dbb286771e9aa1c
-### feat(wechat): add opt-in native text formatting for iLink (#13398)
-- **Date:** 2026-12-19
-- **Author:** Kane
-- **Commit:** abbc10bd91e4872a0540a82c77f1c6db8c5aef26
-### fix(install): offer browser setup only for gateway builds (#13030)
-- **Date:** 2026-12-19
-- **Author:** Leon-SK668
-- **Commit:** 462d39f3005ca4dfdd9234417a852ca71fb19570
-### fix(config): warn when knowledge_bundles is configured without a runtime consumer (#13220)
-- **Date:** 2026-12-19
-- **Author:** Alix-007
-- **Commit:** adcaa0b051e8e7ecf4011a25154c4b2bf3d6614b
-### fix(memory): avoid Unicode slice panic and merge board pin aliases in HardwareRag (#13223)
-- **Date:** 2026-12-19
-- **Author:** Alix-007
-- **Commit:** 1e752a87cada0c7a4ba31d8ae35ca12456d04e07
-### feat(oidc): add per-provider device_refresh opt-in and update refresh docs (#13484)
-- **Date:** 2026-12-19
-- **Author:** Tidux
-- **Commit:** b12c861c9846aded25be176e3e13bf8b11febfd6
-### feat(plugins): expose effective tool caller identity (#13485)
-- **Date:** 2026-12-19
-- **Author:** Tidux
-- **Commit:** c24ad2611736198081021e14d0560f8af0d3eda0
-### feat(auth): add RFC 9449 DPoP and Gemini personal OAuth (per_user_quota) (#13480)
-- **Date:** 2026-12-19
-- **Author:** Tidux
-- **Commit:** a6c45c634d1dd0d26265368d477cdfb0de2020d7
-### feat(memory): let keyword-only session recall reach durable global rows (#13273)
-- **Date:** 2026-12-19
+- **Commit:** 27d9f57e88121b527903032c98effe3fd180c04c
+### feat(canvas): keep each canvas's current frame across restarts (#11428)
+- **Date:** 2026-12-25
 - **Author:** mov-xound-glitch
-- **Commit:** 85d47961ea65f0513290606922692d9ce60942ce
-### fix(migration): import OpenClaw memory into a configured agent (#13183)
-- **Date:** 2026-12-19
-- **Author:** Dark Night
-- **Commit:** 8b2d196b550c81986dbb2e94fe9375c64210fcd7
+- **Commit:** 1986a5cb2f66bf4f7ef942366c6256f69b4720d0
+### feat(webchat): wire ACP startup cutover and switch dashboard transport to /acp (#12654)
+- **Date:** 2026-12-25
+- **Author:** Ztripez
+- **Commit:** b3d0dd8bb01fb588aa2f0fad31fd1eb1b034efa9
+### feat(mcp): generic OAuth 2.1 authorization-code + PKCE sign-in for remote MCP servers (#12449)
+- **Date:** 2026-12-24
+- **Author:** Bohdan Chubuk
+- **Commit:** 30559b1166203b440a79ceebcfc8010397b56bd6
+### feat(channels): opt-in owner notice for turned-away Matrix senders (#12442)
+- **Date:** 2026-12-24
+- **Author:** RO-mix
+- **Commit:** b877a96adc859ede4cce6d120838c5db4a109fba
+### fix(channels/discord): render approval arguments as inert V2 card (#13559)
+- **Date:** 2026-12-24
+- **Author:** manelsen
+- **Commit:** a6e3242226e1f4dd2357f787abe6b40106318c06
+### build(deps): bump the actions-all group across 1 directory with 9 updates (#11999)
+- **Date:** 2026-12-24
+- **Author:** dependabot[bot]
+- **Commit:** 5f2050bb1b383f156077875fa89420ab9b0ef12d
 ... and more (showing recent 20 commits)
 
 ## Architecture-Level Changes (candidates)
@@ -94,8 +94,11 @@
 > deployment shape) before promoting it into
 > architecture/platform_comparison.md (EN + ZH); discard the rest.
 
-- **fix(migration): import OpenClaw memory into a configured agent (#13183)** (8b2d196b, 2026-12-19)
-- **fix(config): read [channels_config] during V2 schema migration (#13212)** (a0759f86, 2026-12-19)
+- **feat(zerocode): rename the active Chat session from the composer (#13615)** (68b5eeb1, 2026-12-24)
+- **docs(runtime): propose bounded committed agent-rename recovery exception (#11701)** (50241cd4, 2026-12-22)
+- **build(deps): migrate rcgen from 0.13.2 to 0.14.12 (#13568)** (af32ace4, 2026-12-22)
+- **fix(log): sweep orphaned trim and migration temp files when the writer starts (#12796)** (b3cab16d, 2026-12-22)
+- **docs(book): document cron jobs, the SOP global cap, inert context keys, and alias rename (#13143)** (34e3edff, 2026-12-19)
 
 ## Recent Releases
 
@@ -117,55 +120,95 @@
 
 ## Documentation Updates
 
-- **docs/book/src/security/sandboxing.md** - Updated: 2026-12-19
-- **docs/book/src/channels/chat-others.md** - Updated: 2026-12-19
-- **docs/book/src/security/authentication.md** - Updated: 2026-12-19
+- **docs/book/src/architecture/config-lifecycle.md** - Updated: 2026-12-25
+- **docs/book/src/maintainers/ci-and-actions.md** - Updated: 2026-12-25
+- **docs/book/src/setup/container.md** - Updated: 2026-12-25
+- **docs/book/src/tools/overview.md** - Updated: 2026-12-25
+- **docs/book/src/providers/catalog.md** - Updated: 2026-12-25
+- **docs/book/src/architecture/provider-routing-lifecycle.md** - Updated: 2026-12-25
+- **docs/book/src/getting-started/multi-model-setup.md** - Updated: 2026-12-25
+- **docs/book/src/tools/mcp.md** - Updated: 2026-12-25
+- **docs/book/src/agents/internals.md** - Updated: 2026-12-25
+- **docs/book/src/architecture/runtime-state-and-persistence.md** - Updated: 2026-12-25
+- **docs/book/src/security/authentication.md** - Updated: 2026-12-25
+- **docs/book/src/zerocode/secure-transport.md** - Updated: 2026-12-25
+- **docs/book/src/channels/peer-groups.md** - Updated: 2026-12-25
+- **docs/book/src/channels/acp.md** - Updated: 2026-12-25
+- **docs/book/src/channels/matrix.md** - Updated: 2026-12-24
+- **docs/book/src/channels/whatsapp.md** - Updated: 2026-12-24
+- **docs/book/src/architecture/memory-payload-lifecycle.md** - Updated: 2026-12-24
+- **docs/book/src/channels/discord.md** - Updated: 2026-12-24
+- **docs/book/src/ops/service.md** - Updated: 2026-12-24
+- **docs/book/src/agents/anatomy.md** - Updated: 2026-12-24
+- **docs/book/src/providers/configuration.md** - Updated: 2026-12-24
+- **docs/book/src/security/sandboxing.md** - Updated: 2026-12-24
+- **docs/book/src/setup/service.md** - Updated: 2026-12-24
+- **docs/book/src/architecture/response-parsing.md** - Updated: 2026-12-24
+- **docs/book/src/developing/tool-inventory.md** - Updated: 2026-12-24
+- **crates/zeroclaw-runtime/AGENTS.md** - Updated: 2026-12-23
+- **docs/book/src/architecture/decisions/ADR-001-rust-first.md** - Updated: 2026-12-23
+- **docs/book/src/architecture/decisions/ADR-002-trait-driven-extensibility.md** - Updated: 2026-12-23
+- **docs/book/src/getting-started/quickstart.md** - Updated: 2026-12-23
+- **docs/book/src/ops/troubleshooting.md** - Updated: 2026-12-23
+- **docs/book/src/setup/macos.md** - Updated: 2026-12-23
+- **docs/book/src/setup/windows.md** - Updated: 2026-12-23
+- **docs/book/src/sop/how-it-works.md** - Updated: 2026-12-23
+- **docs/book/src/providers/custom.md** - Updated: 2026-12-23
+- **docs/book/src/channels/email.md** - Updated: 2026-12-23
+- **docs/book/src/agents/multi-agent-setup.md** - Updated: 2026-12-22
+- **docs/book/src/gateway/api.md** - Updated: 2026-12-22
+- **docs/book/src/channels/telegram.md** - Updated: 2026-12-22
+- **docs/book/src/SUMMARY.md** - Updated: 2026-12-22
+- **docs/book/src/channels/msteams.md** - Updated: 2026-12-22
+- **docs/book/src/channels/overview.md** - Updated: 2026-12-22
+- **docs/msteams-channel-design.md** - Updated: 2026-12-22
+- **docs/book/src/channels/social.md** - Updated: 2026-12-22
+- **docs/book/src/channels/mattermost.md** - Updated: 2026-12-22
+- **docs/book/src/channels/voice.md** - Updated: 2026-12-22
+- **docs/book/src/security/model.md** - Updated: 2026-12-22
+- **docs/book/src/architecture/logging.md** - Updated: 2026-12-22
+- **docs/book/src/ops/observability.md** - Updated: 2026-12-22
+- **scripts/ssh/README.md** - Updated: 2026-12-22
+- **docs/book/src/tools/skills.md** - Updated: 2026-12-21
+- **docs/book/src/agents/delegation.md** - Updated: 2026-12-21
+- **docs/book/src/agents/scheduled-jobs.md** - Updated: 2026-12-21
+- **docs/book/src/providers/openai-codex-subscription.md** - Updated: 2026-12-21
+- **docs/book/src/developing/web.md** - Updated: 2026-12-21
+- **docs/book/src/plugins/distributing-plugins.md** - Updated: 2026-12-21
+- **docs/book/src/plugins/index.md** - Updated: 2026-12-21
+- **docs/book/src/reference/env-vars.md** - Updated: 2026-12-21
+- **docs/book/src/agents/history-management.md** - Updated: 2026-12-21
+- **dev/README.md** - Updated: 2026-12-21
+- **.github/workflows/README.md** - Updated: 2026-12-21
+- **docs/book/src/channels/chat-others.md** - Updated: 2026-12-21
+- **.claude/skills/zeroclaw/references/rest-api.md** - Updated: 2026-12-21
+- **docs/book/src/security/autonomy.md** - Updated: 2026-12-21
+- **docs/book/src/architecture/crates.md** - Updated: 2026-12-21
+- **docs/book/src/channels/zulip.md** - Updated: 2026-12-21
+- **docs/book/src/channels/slack.md** - Updated: 2026-12-21
+- **docs/book/src/architecture/background-work-lifecycle.md** - Updated: 2026-12-20
+- **docs/book/src/architecture/rpc-socket.md** - Updated: 2026-12-20
+- **docs/book/src/agents/session-prompts.md** - Updated: 2026-12-20
+- **docs/book/src/architecture/tool-execution-lifecycle.md** - Updated: 2026-12-20
+- **docs/book/src/developing/how-plugins-work.md** - Updated: 2026-12-20
+- **docs/book/src/plugins/writing-a-channel-plugin.md** - Updated: 2026-12-20
+- **docs/book/src/plugins/writing-a-tool-plugin.md** - Updated: 2026-12-20
+- **docs/book/src/security/tool-receipts.md** - Updated: 2026-12-20
+- **CHANGELOG-next.md** - Updated: 2026-12-20
+- **docs/book/src/providers/streaming.md** - Updated: 2026-12-20
+- **docs/book/src/providers/transcription.md** - Updated: 2026-12-20
+- **crates/zeroclaw-channels/src/xmpp_omemo/ORIGIN.md** - Updated: 2026-12-20
+- **crates/zeroclaw-channels/tests/xmpp_native/README.md** - Updated: 2026-12-20
+- **docs/book/src/architecture/channel-runtime-lifecycle.md** - Updated: 2026-12-20
+- **docs/book/src/channels/xmpp.md** - Updated: 2026-12-20
+- **vendor/xmpp-parsers-0.23.0/PATCH.md** - Updated: 2026-12-20
+- **vendor/xmpp-parsers-0.23.0/README.md** - Updated: 2026-12-20
+- **crates/zeroclaw-plugins/AGENTS.md** - Updated: 2026-12-20
+- **docs/book/src/channels/signal.md** - Updated: 2026-12-19
+- **docs/book/src/_snippets/quickstart-steps.md** - Updated: 2026-12-19
+- **docs/book/src/architecture/decisions/ADR-005-pluggable-memory-backends.md** - Updated: 2026-12-19
+- **docs/maintainers/audit-policy.md** - Updated: 2026-12-19
+- **docs/book/src/sop/fan-in/cron.md** - Updated: 2026-12-19
+- **docs/book/src/sop/syntax.md** - Updated: 2026-12-19
+- **docs/book/src/zerocode/config.md** - Updated: 2026-12-19
 - **docs/book/src/security/identity-providers.md** - Updated: 2026-12-19
-- **CHANGELOG-next.md** - Updated: 2026-12-19
-- **docs/book/src/developing/plugin-protocol.md** - Updated: 2026-12-19
-- **docs/book/src/plugins/writing-a-tool-plugin.md** - Updated: 2026-12-19
-- **docs/book/src/tools/overview.md** - Updated: 2026-12-19
-- **docs/book/src/channels/social.md** - Updated: 2026-12-19
-- **crates/zeroclaw-runtime/AGENTS.md** - Updated: 2026-12-19
-- **docs/book/src/channels/discord.md** - Updated: 2026-12-19
-- **docs/book/src/maintainers/release-runbook.md** - Updated: 2026-12-19
-- **docs/book/src/providers/catalog.md** - Updated: 2026-12-19
-- **docs/book/src/security/autonomy.md** - Updated: 2026-12-19
-- **docs/book/src/agents/internals.md** - Updated: 2026-12-19
-- **docs/book/src/hardware/adding-boards-and-tools.md** - Updated: 2026-12-19
-- **docs/book/src/ops/troubleshooting.md** - Updated: 2026-12-19
-- **docs/book/src/zerocode/config.md** - Updated: 2026-12-18
-- **docs/book/src/sop/syntax.md** - Updated: 2026-12-18
-- **docs/book/src/tools/relationship-memory.md** - Updated: 2026-12-18
-- **docs/book/src/sop/how-it-works.md** - Updated: 2026-12-18
-- **docs/book/src/architecture/runtime-composition.md** - Updated: 2026-12-18
-- **docs/book/src/developing/tool-inventory.md** - Updated: 2026-12-18
-- **crates/zeroclaw-kernel/src/agent/personality_templates/AGENTS.md** - Updated: 2026-12-17
-- **crates/zeroclaw-kernel/src/agent/personality_templates/AGENTS.no-memory.md** - Updated: 2026-12-17
-- **crates/zeroclaw-kernel/src/agent/personality_templates/HEARTBEAT.md** - Updated: 2026-12-17
-- **crates/zeroclaw-kernel/src/agent/personality_templates/IDENTITY.md** - Updated: 2026-12-17
-- **crates/zeroclaw-kernel/src/agent/personality_templates/MEMORY.md** - Updated: 2026-12-17
-- **crates/zeroclaw-kernel/src/agent/personality_templates/SOUL.md** - Updated: 2026-12-17
-- **crates/zeroclaw-kernel/src/agent/personality_templates/TOOLS.md** - Updated: 2026-12-17
-- **crates/zeroclaw-kernel/src/agent/personality_templates/USER.md** - Updated: 2026-12-17
-- **docs/book/src/maintainers/labels.md** - Updated: 2026-12-17
-- **docs/book/src/architecture/memory-payload-lifecycle.md** - Updated: 2026-12-17
-- **docs/book/src/maintainers/ci-and-actions.md** - Updated: 2026-12-17
-- **docs/book/src/channels/email.md** - Updated: 2026-12-17
-- **docs/book/src/channels/overview.md** - Updated: 2026-12-17
-- **docs/book/src/channels/voice.md** - Updated: 2026-12-17
-- **crates/zeroclaw-runtime/src/skills/assets/zeroclaw-docs/SKILL.md** - Updated: 2026-12-17
-- **docs/book/src/tools/choosing-a-tool-set.md** - Updated: 2026-12-17
-- **docs/book/src/architecture/logging.md** - Updated: 2026-12-17
-- **docs/book/src/ops/observability.md** - Updated: 2026-12-17
-- **docs/book/src/SUMMARY.md** - Updated: 2026-12-17
-- **docs/book/src/reference/feature-matrix.md** - Updated: 2026-12-17
-- **docs/book/src/agents/history-management.md** - Updated: 2026-12-16
-- **.github/workflows/README.md** - Updated: 2026-12-16
-- **docs/book/src/architecture/localization-catalog-lifecycle.md** - Updated: 2026-12-16
-- **docs/book/src/_snippets/install.md** - Updated: 2026-12-16
-- **docs/book/src/setup/linux.md** - Updated: 2026-12-16
-- **docs/book/src/setup/macos.md** - Updated: 2026-12-16
-- **docs/book/src/architecture/rpc-socket.md** - Updated: 2026-12-15
-- **docs/book/src/zerocode/overview.md** - Updated: 2026-12-14
-- **docs/security/oidc-refresh-rpc-design-12707.md** - Updated: 2026-12-14
