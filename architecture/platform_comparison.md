@@ -1666,6 +1666,18 @@ graph TD
 | **Node-graph pipeline engine** | rocketride-server |
 | **Computer-use (browser)** | browser-use |
 
+### Emerging Paradigm Adoption Matrix (Q4-8, December 2026)
+
+| Paradigm | Maturity | Platforms with evidence |
+|----------|----------|--------------------------|
+| **Append-only DAG session logs** | L3 — Consolidating | Pi (session tree v3), Codex (rollout JSONL + ThreadStore, fork/revert), OpenClaw (turn durability), kimi-code (agent-core-v2 event bus); Reasonix schema-2 (frozen, archived) |
+| **Layered memory pipelines** | L3 — Consolidating | Codex (Memory v2), NanoBot (Dream), IronClaw (AfterTurn), OpenClaw (memory search), ZeroClaw (injection provenance) |
+| **Subagent observability** | L3 — Consolidating | Hermes-Agent (dock + lifecycle contracts), IronClaw (receipt spawns), kimi-code (scope engine), OpenClaw (durable subagent turns), NanoBot (SubagentStatus), ZeroClaw (delegate visibility), HiClaw (model routing) |
+| **Realtime voice agents** | L2 — Emerging | AgentScope (realtime package, 4 providers), OpenClaw (voice-call + Talk), ZeroClaw (voice notes/TTS), NanoBot (voice input) |
+| **Local model integration as default** | L2 — Emerging | PraisonAI (discovery + capability probing + quirks), ZeroClaw (native Ollama), NanoBot (model presets); Ollama as a provider is widespread |
+
+*Maturity: L1 experimental · L2 emerging · L3 consolidating · L4 standard. Source: Q4-8 deep-dive, `docs/reports/emerging-paradigms-*.md` (2026-12-26).*
+
 ### Deployment & Database Matrix
 
 | Platform | Deployment | Database | Containerization |

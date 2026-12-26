@@ -1684,6 +1684,18 @@ graph TD
 | **节点图管道引擎** | rocketride-server |
 | **计算机操作（浏览器）** | browser-use |
 
+### 新兴范式采用矩阵（Q4-8，2026 年 12 月）
+
+| 范式 | 成熟度 | 有证据的平台 |
+|------|--------|--------------|
+| **仅追加 DAG 会话日志** | L3 — 整合中 | Pi（会话树 v3）、Codex（rollout JSONL + ThreadStore，fork/revert）、OpenClaw（turn 持久性）、kimi-code（agent-core-v2 事件总线）；Reasonix schema-2（已冻结、已归档） |
+| **分层记忆管道** | L3 — 整合中 | Codex（Memory v2）、NanoBot（Dream）、IronClaw（AfterTurn）、OpenClaw（记忆搜索）、ZeroClaw（注入溯源） |
+| **子代理可观测性** | L3 — 整合中 | Hermes-Agent（dock + 生命周期契约）、IronClaw（receipt spawns）、kimi-code（scope 引擎）、OpenClaw（子代理 turn 持久性）、NanoBot（SubagentStatus）、ZeroClaw（delegate 可见性）、HiClaw（模型路由） |
+| **实时语音代理** | L2 — 新兴 | AgentScope（realtime 包，4 个 provider）、OpenClaw（voice-call + Talk）、ZeroClaw（语音消息/TTS）、NanoBot（语音输入） |
+| **本地模型集成成标配** | L2 — 新兴 | PraisonAI（自动发现 + 能力探测 + quirks）、ZeroClaw（原生 Ollama）、NanoBot（模型预设）；Ollama provider 已普及 |
+
+*成熟度：L1 实验性 · L2 新兴 · L3 整合中 · L4 标准。来源：Q4-8 深度研究，`docs/reports/emerging-paradigms-*.md`（2026-12-26）。*
+
 ### 部署与数据库矩阵
 
 | 平台 | 部署 | 数据库 | 容器化 |
