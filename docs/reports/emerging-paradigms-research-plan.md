@@ -66,10 +66,12 @@ Each mini-report carries: definition, data model, platform implementations, matu
 ## Phases
 
 - [x] **Phase 0 — Source recovery and scope** (2026-12-26): 09-08 seed report, ROADMAP Q4-8, governance §7, matrix structure.
-- [ ] **Phase 1 — Durability re-check:** what the September 15/22 reports and the November–December digests say about each paradigm.
-- [ ] **Phase 2 — Per-paradigm mini-reports:** code-level evidence for data model, implementations, maturity.
-- [ ] **Phase 3 — Cross-paradigm synthesis + Q4-4 feeder:** what compounds; which platforms' session infrastructure is mature enough for long-running benchmarks.
-- [ ] **Phase 4 — Matrix rows:** add the emerging-paradigm adoption matrix to `platform_comparison.md` (EN + ZH); update ROADMAP Q4-8 status.
+- [x] **Phase 1 — Durability re-check** (2026-12-26): September 15/22 reports + November–December digests.
+- [x] **Phase 2 — Per-paradigm mini-reports** (2026-12-26): `emerging-paradigms-{session-logs,memory-pipelines,subagent-observability,realtime-voice,local-models}.md`.
+- [x] **Phase 3 — Cross-paradigm synthesis + Q4-4 feeder** (2026-12-26): `emerging-paradigms-synthesis.md`.
+- [x] **Phase 4 — Matrix rows** (2026-12-26): adoption matrix in `platform_comparison.md` §Part 5 (EN + ZH); ROADMAP Q4-8 → In progress. Remaining: review + close-out status.
+
+**Commit:** `24d3617` (2026-12-26) — research, 11 files, +577 lines.
 
 ## Constraints and notes
 
