@@ -1,4 +1,5 @@
 # Emerging Paradigms Deep-Dive (Q4-8) — P2: Layered Memory Pipelines
+**[中文](emerging-paradigms-memory-pipelines.zh-CN.md)** | English
 
 **Report date:** 2026-12-26 · **ROADMAP item:** Q4-8 · **Seed:** `docs/reports/weekly/2026-09-08-submodule-weekly.md` §五.2
 **Verdict:** **Durable** · **Maturity:** **L3 — Consolidating**

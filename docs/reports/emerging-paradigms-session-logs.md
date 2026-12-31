@@ -1,4 +1,5 @@
 # Emerging Paradigms Deep-Dive (Q4-8) — P1: Append-Only DAG Session Logs
+**[中文](emerging-paradigms-session-logs.zh-CN.md)** | English
 
 **Report date:** 2026-12-26 · **ROADMAP item:** Q4-8 · **Seed:** `docs/reports/weekly/2026-09-08-submodule-weekly.md` §五.1
 **Verdict:** **Durable** — the pattern outlived its first mover · **Maturity:** **L3 — Consolidating**

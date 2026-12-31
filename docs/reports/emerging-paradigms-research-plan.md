@@ -1,6 +1,7 @@
 # Emerging Paradigm Deep-Dives (Q4-8): Research Plan
+**[中文](emerging-paradigms-research-plan.zh-CN.md)** | English
 
-**Status:** In progress (Q4 2026 ROADMAP item Q4-8)
+**Status:** ✅ Completed (research 2026-12-26, commit `24d3617`; reviewed and published bilingually 2026-12-31)
 **Plan written:** 2026-12-26
 **Origin:** the five cross-platform paradigm shifts surfaced by the 2026-09-08 weekly submodule report (`docs/reports/weekly/2026-09-08-submodule-weekly.md`, §五), elevated to a Q4 research item in September 2026.
 
@@ -34,13 +35,13 @@
 
 | Deliverable | Path | Status |
 |---|---|---|
-| Per-paradigm mini-report P1 — session logs | `docs/reports/emerging-paradigms-session-logs.md` | 📋 planned |
-| Per-paradigm mini-report P2 — memory pipelines | `docs/reports/emerging-paradigms-memory-pipelines.md` | 📋 planned |
-| Per-paradigm mini-report P3 — subagent observability | `docs/reports/emerging-paradigms-subagent-observability.md` | 📋 planned |
-| Per-paradigm mini-report P4 — realtime voice | `docs/reports/emerging-paradigms-realtime-voice.md` | 📋 planned |
-| Per-paradigm mini-report P5 — local models | `docs/reports/emerging-paradigms-local-models.md` | 📋 planned |
-| Cross-paradigm synthesis + Q4-4 feeder analysis | `docs/reports/emerging-paradigms-synthesis.md` | 📋 planned |
-| Matrix update | `architecture/platform_comparison.md` §Part 5 (+ `.zh-CN.md`) | 📋 planned |
+| Per-paradigm mini-report P1 — session logs | `docs/reports/emerging-paradigms-session-logs.md` ([中文](emerging-paradigms-session-logs.zh-CN.md)) | ✅ published |
+| Per-paradigm mini-report P2 — memory pipelines | `docs/reports/emerging-paradigms-memory-pipelines.md` ([中文](emerging-paradigms-memory-pipelines.zh-CN.md)) | ✅ published |
+| Per-paradigm mini-report P3 — subagent observability | `docs/reports/emerging-paradigms-subagent-observability.md` ([中文](emerging-paradigms-subagent-observability.zh-CN.md)) | ✅ published |
+| Per-paradigm mini-report P4 — realtime voice | `docs/reports/emerging-paradigms-realtime-voice.md` ([中文](emerging-paradigms-realtime-voice.zh-CN.md)) | ✅ published |
+| Per-paradigm mini-report P5 — local models | `docs/reports/emerging-paradigms-local-models.md` ([中文](emerging-paradigms-local-models.zh-CN.md)) | ✅ published |
+| Cross-paradigm synthesis + Q4-4 feeder analysis | `docs/reports/emerging-paradigms-synthesis.md` ([中文](emerging-paradigms-synthesis.zh-CN.md)) | ✅ published |
+| Matrix update | `architecture/platform_comparison.md` §Part 5 (+ `.zh-CN.md`) | ✅ published |
 
 Each mini-report carries: definition, data model, platform implementations, maturity rating, durability verdict, open questions.
 
@@ -69,9 +70,9 @@ Each mini-report carries: definition, data model, platform implementations, matu
 - [x] **Phase 1 — Durability re-check** (2026-12-26): September 15/22 reports + November–December digests.
 - [x] **Phase 2 — Per-paradigm mini-reports** (2026-12-26): `emerging-paradigms-{session-logs,memory-pipelines,subagent-observability,realtime-voice,local-models}.md`.
 - [x] **Phase 3 — Cross-paradigm synthesis + Q4-4 feeder** (2026-12-26): `emerging-paradigms-synthesis.md`.
-- [x] **Phase 4 — Matrix rows** (2026-12-26): adoption matrix in `platform_comparison.md` §Part 5 (EN + ZH); ROADMAP Q4-8 → In progress. Remaining: review + close-out status.
+- [x] **Phase 4 — Matrix rows** (2026-12-26): adoption matrix in `platform_comparison.md` §Part 5 (EN + ZH); ROADMAP Q4-8 → Completed (reviewed 2026-12-31).
 
-**Commit:** `24d3617` (2026-12-26) — research, 11 files, +577 lines.
+**Commits:** `24d3617` + `cf4f824` (2026-12-26) — research, 12 files. Bilingual publication (`.zh-CN.md` × 7 + status flip): 2026-12-31.
 
 ## Constraints and notes
 

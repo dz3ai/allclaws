@@ -268,7 +268,7 @@ An August 2026 coverage audit cross-referenced the tracking set against our own 
 
 ### 8. Emerging Paradigm Deep-Dives (added September 2026)
 
-**Status:** 🟡 In progress (2026-12-26) — plan: [`docs/reports/emerging-paradigms-research-plan.md`](reports/emerging-paradigms-research-plan.md); five mini-reports + synthesis: `docs/reports/emerging-paradigms-*.md`; adoption matrix added to `architecture/platform_comparison.md` §Part 5 (EN + ZH); awaiting review/close-out
+**Status:** ✅ Completed (2026-12-26 research; reviewed + published bilingually 2026-12-31) — plan: [`docs/reports/emerging-paradigms-research-plan.md`](reports/emerging-paradigms-research-plan.md) ([中文](reports/emerging-paradigms-research-plan.zh-CN.md)); five mini-reports + synthesis: `docs/reports/emerging-paradigms-*.md` (EN + ZH); adoption matrix added to `architecture/platform_comparison.md` §Part 5 (EN + ZH)
 **Target:** Elevate the five cross-platform paradigm shifts surfaced by the September 8 weekly submodule report ([`docs/reports/weekly/2026-09-08-submodule-weekly.md`](reports/weekly/2026-09-08-submodule-weekly.md)) from one-week observations into structured research
 
 Five paradigms emerged independently across multiple tracked platforms in the same week — the strongest convergence signal recorded so far:

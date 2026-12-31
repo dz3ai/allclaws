@@ -1,4 +1,5 @@
 # Emerging Paradigms Deep-Dive (Q4-8) — P4: Realtime Voice Agents
+**[中文](emerging-paradigms-realtime-voice.zh-CN.md)** | English
 
 **Report date:** 2026-12-26 · **ROADMAP item:** Q4-8 · **Seed:** `docs/reports/weekly/2026-09-08-submodule-weekly.md` §五 (AgentScope realtime voice)
 **Verdict:** **Emerging** (expanding quickly) · **Maturity:** **L2 — Emerging**

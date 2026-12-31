@@ -264,7 +264,7 @@ Google 的 Agent-to-Agent (A2A) 协议、Anthropic 的 MCP 以及 OpenAI/Cursor 
 
 ### 8. 新范式深度研究（2026 年 9 月新增）
 
-**状态：** 🟡 进行中（2026-12-26）—— 计划见 [`docs/reports/emerging-paradigms-research-plan.md`](reports/emerging-paradigms-research-plan.md)；五份 mini-report 与综合分析见 `docs/reports/emerging-paradigms-*.md`；采用矩阵已加入 `architecture/platform_comparison.md` 第五部分（EN + ZH）；待评审/收尾
+**状态：** ✅ 已完成（2026-12-26 研究，commit `24d3617`；2026-12-31 评审通过并双语发布）—— 计划：[`docs/reports/emerging-paradigms-research-plan.md`](reports/emerging-paradigms-research-plan.md)（[English](reports/emerging-paradigms-research-plan.md)）；五份 mini-report 与综合分析见 `docs/reports/emerging-paradigms-*.md`（EN + ZH）；采用矩阵已加入 `architecture/platform_comparison.md` 第五部分（EN + ZH）
 **目标：** 将 9 月 8 日周报（[`docs/reports/weekly/2026-09-08-submodule-weekly.md`](reports/weekly/2026-09-08-submodule-weekly.md)）发现的五个跨平台范式信号，从单周观察升级为结构化研究
 
 五个范式在同一周内于多个被跟踪平台独立出现——这是迄今记录到的最强趋同信号：

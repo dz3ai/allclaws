@@ -1,4 +1,5 @@
 # Emerging Paradigms Synthesis (Q4-8)
+**[中文](emerging-paradigms-synthesis.zh-CN.md)** | English
 
 **Report date:** 2026-12-26 · **ROADMAP item:** Q4-8 · **Inputs:** the five mini-reports `emerging-paradigms-{session-logs,memory-pipelines,subagent-observability,realtime-voice,local-models}.md` + weekly digests 2026-09-08 → 2026-12-25
 
