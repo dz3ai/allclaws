@@ -1,12 +1,43 @@
-# AllClaws 项目状态 — 2026-12-19（pi 准入执行；Q4 治理评审章节见 12-03，其余章节停留在 2026-11-05）
+# AllClaws 项目状态 — 2027-01-02（Q1 治理评审执行：OpenFang 归档、ClawTeam 降级、4 项 Tier-2 准入、OpenHands 移出；Q4 评审与 pi 准入章节见下文历史记录）
 
 ## 总览
 - 仓库: dz3ai/allclaws (GitHub)
-- 平台数: **31** (10 Claw + 16 External + 4 CLI + 1 Personal AI Harness)——pi 于 2026-12-19 准入（`95ee30e`，钉 v1.10.0）后；另有 Tier 2 的 MetaGPT 和 7 个 harness 生态（Omnigent 12-15 进入，pi 12-19 毕业）
+- 平台数: **29** (9 Claw + 15 External + 4 CLI + 1 Personal AI Harness)——Q1 2027 评审（2027-01-02）后：OpenFang 归档（§5.0）、ClawTeam 降级 Tier 2；另有 Tier 2 的 MetaGPT、ChatDev、Mem0、LangBot、ClawTeam 和 8 个 harness 生态（dsh、ChatDev 为 Q1 准入；Omnigent 12-15 进入，pi 12-19 毕业）
 - 12 月其余动作: 候选扫描（12-15/16，Omnigent 准入 harness 生态；Heracles/Frona/OpenHands 入观察名单）+ 12-13 本地基线网格 33/70（详见 docs/reports/candidate-scan-2026-12.md 与 governance 变更日志）
-- 最近提交: `774e2da` — post: fold in Oct 18 evening retry — ZeroClaw/OpenHuman/Reasonix highlights, 3 holdouts roll to next week
+- 最近提交: `a658817` — governance Q1 2027: reconcile counts to 29 Tier-1 platforms (EN+ZH)
 - 分支: main
 - 本周动作: **三轮重试后 23/29 子模块完成同步** (15 个指针前进, 共吸收 ~4,400 个上游提交); 6 个受阻仓库的周报已全部补齐 (3 个远端历史 + 3 个 GitHub API 元数据), 但指针未前进
+
+## 季度治理评审（Q1 2027）— 2027-01-02
+
+**触发**：按 `docs/governance.md` §6，2027-01-04（一月第一个星期一）；实际 01-02 提前两天执行（记录在案，非延误）。
+
+**方法**：42 个上游仓库经 GitHub API 扫描（26 个 submodule 仓库 + 6 个文档型 Tier-1-D + Tier-2 + 8 个观察名单）；停滞 = 被追踪分支上最后一次实质性提交（纯文档提交不计——ClawTeam 的 11 月 README 系列即为案例）；本地检出日期一律不读。
+
+### 裁决
+
+| 平台 | 裁决 | 状态 |
+|---|---|---|
+| OpenFang | 归档（§5.0——上游已归档，2027-01-02 核实；最终 v0.6.9；无声明原因） | **已执行** `a75a120`（文档型：章节改归档注记、5 处矩阵行移除、附录行新增；config.json 与运行时基准条目移除——沿用 AutoGen 先例） |
+| ClawTeam | 降级 Tier 2（2026-07-03 起无代码；criterion 2 阻断归档——`harness-engineering-comparison` 将其列为协调工程参照，10 份报告引用） | **已执行** `a52b3ab`（submodule、config、基准、docker-compose、CI 矩阵、周报追踪 7 → 6、分支映射、validator 条目全部移除） |
+| Claw-AI-Lab | 保留——并更正 Q4 记录：并不停滞（活跃线为 `main`，2026-12-09 实质性合并 PR #25；`master` 仅 11 月文档提交） | 分支映射已修正 preview-v1.1.0 → `main`（Q4 遗留的修正） |
+| IronClaw | 不处理——准停滞注记（`main` 冻结于 2026-09-10；最后发布 ironclaw-v1.4.1 2026-09-29；上游 `release/*` 分支已删除，跟踪线改为 tag 发布） | 约 2027-01-10 越过 4 个月线；Q2 检验标准 |
+| aider / Qwen-Agent | 保留（不变——唯一纯文本 harness / 混合文本回退示例） | 已裁决 |
+| dsh | 准入 Tier 2（1.0 门槛被生态规模压倒：304,068★、MIT、迁移至 deepseek-ai/deepseek-harness（旧地址 404）、第三方桌面发行版出现；仍为 alpha v0.4.1-alpha.2） | **已执行** `a0593df`（`agent_harnesses.md` §dsh EN+ZH） |
+| ChatDev | 准入 Tier 2（Q4 的 write-or-drop 期限，以写出章节履约；停滞如实记录） | **已执行** `a0593df` |
+| Mem0 / Letta | Mem0 当选唯一记忆层代表并准入 Tier 2（71,296★、每日推送、v2.2.1，对比 Letta 25,888★、75+ 天无动静、5 月以来无发布）；Letta 移出观察名单 | **已执行** `a0593df`（`external_frameworks.md` §12 EN+ZH） |
+| LangBot | 准入 Tier 2（类别复核通过——WeChat 仍是唯一无人原生覆盖的渠道；网关形态使其不入 Tier 1） | **已执行** `a0593df`（`external_frameworks.md` §13 EN+ZH） |
+| OpenHands | 移出观察名单（执行时形态核查未通过：仓库转向 "Agent Canvas"——Electron/TS 控制中心经 ACP 运行 Claude Code/Codex/Pi/OpenCode，属 §8 fleet-manager 赛道；Python event-stream 运行时已不在仓库中，agent 本体移至 software-agent-sdk（1.6K★ 的 SDK，同样不合形态）） | 12-16 扫描的依据在准入前已过期；仅当 SDK 产品化为独立平台时再议 |
+
+### 计数
+
+- Tier 1: 31 → **29/35**（9 Claw + 15 External + 4 CLI + 1 Personal AI Harness；4 个空位——空位是预算不是义务）
+- harness 生态: 7 → **8**（dsh、ChatDev 进入；pi 以 CLI 身份计数，`agent_harnesses.md` 内保留谱系章节）
+- 周报追踪: 7 → **6 个项目**
+
+### 执行提交
+
+`a75a120`（OpenFang）→ `a52b3ab`（ClawTeam）→ `a0593df`（Tier-2 章节）→ `a658817`（计数对账）→ 本次提交（governance + 分支映射 + 状态）
 
 ## 季度治理评审（Q4 2026）— 2026-12-03
 

@@ -28,12 +28,12 @@
       "notes": "dev stale since 2025-08-29"
     },
     "claw-ai-lab": {
-      "default_branch": "preview-v1.1.0",
-      "active_branch": "preview-v1.1.0",
-      "stable_branches": ["preview-v1.0.0"],
+      "default_branch": "main",
+      "active_branch": "main",
+      "stable_branches": ["master"],
       "release_patterns": [],
-      "status": "dormant",
-      "notes": "last tip 2026-06-15"
+      "status": "active",
+      "notes": "Q1 2027 fix (2027-01-02): live line is main (substantive merge 2026-12-09, PR #25); master is docs-only (Nov 26-27); preview-v1.1.0 no longer exists upstream — the fix the Q4 review deferred"
     },
     "coding-agents/cli-agents/aider": {
       "default_branch": "main",
@@ -149,7 +149,7 @@
       "stable_branches": ["main"],
       "release_patterns": ["release/*", "v*"],
       "status": "stale",
-      "notes": "main stale 2026-09-10; latest activity release/2026-08-26 (2026-09-29)"
+      "notes": "main stale 2026-09-10; latest activity release/2026-08-26 (2026-09-29). Q1 2027 (2027-01-02): release/* branches deleted upstream — tracked line is now tagged releases (ironclaw-v1.4.1, 2026-09-29); crosses the 4-month bar ~2027-01-10 unless a release ships (pre-stale annotation, Q2 tests criteria)"
     },
     "nanobot": {
       "default_branch": "main",
