@@ -35,14 +35,6 @@
       "status": "dormant",
       "notes": "last tip 2026-06-15"
     },
-    "clawteam": {
-      "default_branch": "main",
-      "active_branch": "main",
-      "stable_branches": [],
-      "release_patterns": ["v*"],
-      "status": "dormant",
-      "notes": "last tip 2026-07-04"
-    },
     "coding-agents/cli-agents/aider": {
       "default_branch": "main",
       "active_branch": "main",

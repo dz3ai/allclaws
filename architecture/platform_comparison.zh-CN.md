@@ -51,14 +51,14 @@
 | 状态 | 含义 | 示例 |
 |------|------|------|
 | **原生** | 框架围绕 MCP 协议构建 | Hermes-Agent, AgentScope, OpenWorker, openhuman |
-| **适配器** | MCP 作为集成层支持 | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw, ClawTeam |
+| **适配器** | MCP 作为集成层支持 | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw |
 | **抵制** | 明确避免 MCP 开销 | NanoClaw |
 | **无** | 无 MCP 集成 | Nanobot |
 | **N/A** | 领域特定；MCP 不相关 | Claw-AI-Lab |
 
 ---
 
-## 第一部分：Claw 生态（10 个平台）
+## 第一部分：Claw 生态（9 个平台）
 
 ---
 
@@ -118,59 +118,11 @@ graph TD
 
 ## ClawTeam
 
-**分类：** Python 3.10+ | ~884 stars | 个人力量倍增器
+**分类：** Python | ~1.5K stars | 个人力量倍增器
 **仓库：** [github.com/win4r/ClawTeam-OpenClaw](https://github.com/win4r/ClawTeam-OpenClaw)
-**状态：** 活跃
+**状态：** 降级为 Tier 2（2027-01-02，Q1 2027 评审——治理 §5 降级路径）
 
-### 概述
-
-ClawTeam 是一个多代理群体协调层，将单一 AI 代理转变为自组织团队。提供领导-工作者编排、任务依赖、代理间消息传递和 git worktree 隔离，支持并行开发，使代理能无合并冲突地协作。
-
-### 关键原则
-
-- 代理自组织（AI 代理自行编排）
-- 零配置搭建，基于 TOML 团队模板
-- 基于文件的状态管理，使用 fcntl 锁（无数据库依赖）
-- Git worktree 隔离并行代理
-- 多代理支持（OpenClaw、Claude Code、Codex、Nanobot、Cursor）
-
-### 核心架构
-
-- **语言：** Python 3.10+
-- **入口点：** `clawteam` CLI
-- **架构模式：** 多代理（领导-工作者）
-- **关键模块：** 团队生命周期、代理派生（tmux）、任务管理、代理间消息（收件箱）、监控面板、工作空间管理、MCP 服务器包（`clawteam/mcp/`：服务器 + 工具）
-- **MCP 状态：** 适配器 — `clawteam/mcp/` 将 ClawTeam 暴露为 MCP 服务器
-- **部署：** 本地；可选 ZeroMQ P2P 跨机器
-- **LLM 支持：** 依赖具体代理（OpenClaw、Claude Code、Codex、Nanobot、Cursor）
-- **内存：** `~/.clawteam/` 下的 JSON 文件
-- **数据库：** JSON 文件（基于文件）
-- **安全性：** 通过 git worktree 隔离代理
-- **测试：** 705 个测试函数（2026 年 12 月计数；高于 8 月的 453）
-
-### 架构图
-
-```mermaid
-graph TB
-    A[人类指令] --> B[领导代理]
-    B --> C[任务创建]
-    C --> D{依赖检查}
-    D -->|已阻塞| E[任务队列]
-    D -->|就绪| F[工作者派生]
-    F --> F1[工作者代理 1]
-    F --> F2[工作者代理 2]
-    F --> F3[工作者 N]
-    F1 --> G1[Git Worktree 1]
-    F2 --> G2[Git Worktree 2]
-    F3 --> G3[Git Worktree N]
-    F1 -.->|状态| C
-    F2 -.->|状态| C
-    F3 -.->|状态| C
-    F1 -.->|消息| I[收件箱]
-    B --> J[监控]
-    J --> J1[看板面板]
-    J --> J2[Web UI 仪表板]
-```
+自 v0.3.0+openclaw2（2026-07-03）以来上游无实质性提交；2026 年 11–12 月的活动仅为 README/Bilibili 推广。按 4 个月规则已停滞，但被 10 份研究报告引用——`harness-engineering-comparison` 将 ClawTeam 列为协调工程参照——因此适用降级路径而非归档。子模块、config.json、基准、docker-compose、CI 矩阵与周报追踪条目均已移除（周报追踪 7 → 6 个项目）。本文档中保留的 LangGraph/ClawTeam/GoClaw 与 CrewAI/ClawTeam 对比表按原样保留。
 
 ---
 
@@ -1557,7 +1509,6 @@ graph TD
 | 平台 | 语言 | 领域 | Stars |
 |------|------|------|-------|
 | OpenClaw | TypeScript | 个人力量倍增器 | ~340K |
-| ClawTeam | Python 3.10+ | 个人力量倍增器 | ~884 |
 | GoClaw | Go 1.26 | 企业自动化 | ~1.3K |
 | IronClaw | Rust | 个人/企业（混合） | 增长中 |
 | NanoClaw | TypeScript（Node.js） | 个人力量倍增器 | N/A |
@@ -1592,7 +1543,7 @@ graph TD
 | MCP 状态 | 平台 |
 |----------|------|
 | **原生** | Hermes-Agent, AgentScope, OpenWorker, openhuman |
-| **适配器** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), ClawTeam, kimi-code, eliza, rocketride-server, copilot-cli, codex, pi, praisonai |
+| **适配器** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), kimi-code, eliza, rocketride-server, copilot-cli, codex, pi, praisonai |
 | **抵制** | NanoClaw |
 | **MCP server** | browser-use |
 | **无（可选桥接）** | Nanobot |
@@ -1603,7 +1554,6 @@ graph TD
 | 模式 | 平台 |
 |------|------|
 | **单代理** | OpenClaw、IronClaw、NanoClaw、Nanobot、ZeroClaw、Hermes-Agent |
-| **领导-工作者** | ClawTeam |
 | **网关/团队** | GoClaw |
 | **管理-工作者** | HiClaw (AgentTeams) |
 | **基于角色多代理** | CrewAI |
@@ -1645,7 +1595,6 @@ graph TD
 | 平台 | 部署 | 数据库 | 容器化 |
 |------|------|--------|--------|
 | OpenClaw | 跨平台（Mac、Win、Linux、移动） | 未指定 | 未指定 |
-| ClawTeam | 本地 + 可选 ZeroMQ P2P | JSON 文件 | 无（git worktrees） |
 | GoClaw | 二进制 + Docker | PostgreSQL 15+ | Docker 沙箱 |
 | IronClaw | 跨平台 | PostgreSQL 或 libsql | WASM 沙箱 |
 | NanoClaw | macOS + 容器 | SQLite | Linux VM/容器 |
@@ -1680,7 +1629,6 @@ graph TD
 | 平台 | 语言 | Stars | MCP | 架构 | 部署 | 领域 |
 |------|------|-------|-----|------|------|------|
 | OpenClaw | TypeScript | ~340K | 适配器 | 单代理 + 插件 | 跨平台 | 个人 |
-| ClawTeam | Python | ~884 | 适配器 | 领导-工作者 | 本地 | 个人 |
 | GoClaw | Go | ~1.3K | 适配器 | 网关 + 团队 | 二进制 + Docker | 企业 |
 | IronClaw | Rust | 增长中 | 适配器 | 单代理 + WASM | 跨平台 | 混合 |
 | NanoClaw | TypeScript | N/A | 抵制 | 单代理 + 容器 | macOS + 容器 | 个人 |
@@ -1722,6 +1670,7 @@ graph TD
 | MaxClaw | 最后实质性提交 2026-06-13（最新 tag 为 2026-03-18 的 v0.1.2） | 2026-12-03 | §5 停滞平台归档 | 本地优先 Go 代理（约 189–228 星）。停滞 5.6 个月，无基准 driver，无报告结论依赖它——4 个月规则下的首次停滞平台移除。已从每周 tracker 中移除（8 → 7 个项目）。 |
 | MetaGPT——**降级为 Tier 2** | 最后实质性提交 2026-01-21（最后发布 v0.8.2；约 69K 星） | 2026-12-03 | §5 降级路径 | SOP 角色扮演多代理框架：停滞 10.4 个月，但被 7 份报告引用。submodule、config.json 与运行时基准条目已移除；其章节保留在 [external_frameworks.zh-CN.md](external_frameworks.zh-CN.md) 作为 Tier-2 记录。 |
 | Reasonix | v2.61.0（最终版；上游 2026-11-12 归档——「不再维护……不再有发布、修复或 issue 处理」） | 2026-12-03 | §5.0 上游归档 | DeepSeek 原生终端编程代理（跟踪时约 11.3K 星）。在 2026 年 11 月双层网格中排名第二（17/20），coder-30b 上 6/10，构建自 2026-09-22 的钉选 `4d4700a`——冻结的 driver 保留的正是这一构建，使那些网格保持可复现；v2.61.0 本身从未跑过。driver `longrun/drivers/reasonix.py` 为 FROZEN，并在每份报告中标注。 |
+| ClawTeam ——**降级为 Tier 2** | 最后一次实质性提交 2026-07-03（v0.3.0+openclaw2；2026 年 11–12 月活动仅为 README/Bilibili 推广） | 2027-01-02 | §5 降级路径 | OpenClaw 的多代理群体协调 fork（追踪时 ~1.5K stars——8 月的 19.7K 是原始上游而非本 fork）。按 4 个月规则已停滞，但被 10 份报告引用；`harness-engineering-comparison` 将其列为协调工程参照，因此沿用 MetaGPT 降级路径。子模块、config.json、运行时基准、docker-compose、CI 矩阵与周报追踪条目均已移除；周报追踪 7 → 6 个项目。 |
 | OpenFang | v0.6.9（最终版，2026-05-12；上游仓库已归档——2027-01-02 核实，最后推送 2026-12-22，无声明原因） | 2027-01-02 | §5.0 上游归档 | Rust 单一二进制个人 Agent OS（追踪时 ~18.3K stars）。文档型追踪：无子模块，但其 config.json 与运行时基准条目一并移除（沿用 AutoGen 先例）。5 份研究报告引用它，按原样保留。 |
 
 ---

@@ -51,14 +51,14 @@ The 31 platforms divide into four groups:
 | Status | Meaning | Examples |
 |--------|---------|----------|
 | **Native** | Framework built around MCP protocol | Hermes-Agent, AgentScope, OpenWorker, openhuman |
-| **Adapter** | MCP supported as integration layer | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw, ClawTeam |
+| **Adapter** | MCP supported as integration layer | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw |
 | **Resistant** | Explicitly avoids MCP overhead | NanoClaw |
 | **None** | No MCP integration | Nanobot |
 | **N/A** | Domain-specific; MCP not relevant | Claw-AI-Lab |
 
 ---
 
-## Part 1: Claw Ecosystem (10 Platforms)
+## Part 1: Claw Ecosystem (9 Platforms)
 
 ---
 
@@ -118,59 +118,11 @@ graph TD
 
 ## ClawTeam
 
-**Classification:** Python 3.10+ | ~884 stars | Personal-Force-Multiplier
+**Classification:** Python | ~1.5K stars | Personal-Force-Multiplier
 **Repository:** [github.com/win4r/ClawTeam-OpenClaw](https://github.com/win4r/ClawTeam-OpenClaw)
-**Status:** Active
+**Status:** Demoted to Tier 2 (2027-01-02, Q1 2027 review — governance §5 demotion path)
 
-### Overview
-
-ClawTeam is a multi-agent swarm coordination layer that transforms single AI agents into self-organizing teams with leader-worker orchestration, task dependencies, inter-agent messaging, and git worktree isolation for parallel development.
-
-### Key Principles
-
-- Agent self-organization (AI agents orchestrate themselves)
-- Zero-config setup with TOML team templates
-- File-based state with fcntl locking (no database)
-- Git worktree isolation for parallel agents
-- Multi-agent support (OpenClaw, Claude Code, Codex, Nanobot, Cursor)
-
-### Core Architecture
-
-- **Language:** Python 3.10+
-- **Entry Point:** `clawteam` CLI
-- **Architecture Pattern:** Multi-agent (Leader-Worker)
-- **Key Modules:** Team lifecycle, agent spawning (tmux), task management, inter-agent messaging (inbox), monitoring dashboards, workspace management, MCP server package (`clawteam/mcp/`: server + tools)
-- **MCP Status:** Adapter — `clawteam/mcp/` exposes ClawTeam as an MCP server
-- **Deployment:** Local; optional ZeroMQ P2P for cross-machine
-- **LLM Support:** Agent-dependent (OpenClaw, Claude Code, Codex, Nanobot, Cursor)
-- **Memory:** JSON files under `~/.clawteam/`
-- **Database:** JSON files (file-based)
-- **Security:** Agent isolation via git worktrees
-- **Testing:** 705 test functions (December 2026 count; up from 453 in the August note)
-
-### Architecture Diagram
-
-```mermaid
-graph TB
-    A[Human Prompt] --> B[Leader Agent]
-    B --> C[Task Creation]
-    C --> D{Dependencies}
-    D -->|Blocked| E[Task Queue]
-    D -->|Ready| F[Worker Spawn]
-    F --> F1[Worker Agent 1]
-    F --> F2[Worker Agent 2]
-    F --> F3[Worker Agent N]
-    F1 --> G1[Git Worktree 1]
-    F2 --> G2[Git Worktree 2]
-    F3 --> G3[Git Worktree N]
-    F1 -.->|Status| C
-    F2 -.->|Status| C
-    F3 -.->|Status| C
-    F1 -.->|Message| I[Inboxes]
-    B --> J[Monitoring]
-    J --> J1[Kanban Board]
-    J --> J2[Web UI Dashboard]
-```
+No substantive upstream commit since v0.3.0+openclaw2 (2026-07-03); November–December 2026 activity was README/Bilibili promotion only. Stale under the 4-month rule, but cited in 10 research reports — `harness-engineering-comparison` names ClawTeam the coordination-engineering reference — so the demotion path applies instead of archival. Submodule, config.json, benchmark, docker-compose, CI-matrix and weekly-tracker entries are removed (tracker 7 → 6 projects). The LangGraph/ClawTeam/GoClaw and CrewAI/ClawTeam aspect comparisons retained in this document are kept as written.
 
 ---
 
@@ -1539,7 +1491,6 @@ graph TD
 | Platform | Language | Field | Stars |
 |----------|----------|-------|-------|
 | OpenClaw | TypeScript | Personal-Force-Multiplier | ~340K |
-| ClawTeam | Python 3.10+ | Personal-Force-Multiplier | ~884 |
 | GoClaw | Go 1.26 | Enterprise-Automation | ~1.3K |
 | IronClaw | Rust | Personal/Enterprise (Hybrid) | Growing |
 | NanoClaw | TypeScript (Node.js) | Personal-Force-Multiplier | N/A |
@@ -1574,7 +1525,7 @@ graph TD
 | MCP Status | Platforms |
 |------------|-----------|
 | **Native** | Hermes-Agent, AgentScope, OpenWorker, openhuman |
-| **Adapter** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), ClawTeam, kimi-code, eliza, rocketride-server, copilot-cli, codex, pi, praisonai |
+| **Adapter** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), kimi-code, eliza, rocketride-server, copilot-cli, codex, pi, praisonai |
 | **Resistant** | NanoClaw |
 | **MCP server** | browser-use |
 | **None (optional bridge)** | Nanobot |
@@ -1585,7 +1536,6 @@ graph TD
 | Pattern | Platforms |
 |---------|-----------|
 | **Single-agent** | OpenClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, Hermes-Agent |
-| **Leader-Worker** | ClawTeam |
 | **Gateway/Teams** | GoClaw |
 | **Manager-Workers** | HiClaw (AgentTeams) |
 | **Role-based multi-agent** | CrewAI |
@@ -1627,7 +1577,6 @@ graph TD
 | Platform | Deployment | Database | Containerization |
 |----------|------------|----------|------------------|
 | OpenClaw | Cross-platform (Mac, Win, Linux, mobile) | Not specified | Not specified |
-| ClawTeam | Local + optional ZeroMQ P2P | JSON files | None (git worktrees) |
 | GoClaw | Binary + Docker | PostgreSQL 15+ | Docker sandbox |
 | IronClaw | Cross-platform | PostgreSQL or libsql | WASM sandbox |
 | NanoClaw | macOS + containers | SQLite | Linux VMs/containers |
@@ -1662,7 +1611,6 @@ graph TD
 | Platform | Language | Stars | MCP | Architecture | Deployment | Field |
 |----------|----------|-------|-----|-------------|------------|-------|
 | OpenClaw | TypeScript | ~340K | Adapter | Single + plugins | Cross-platform | Personal |
-| ClawTeam | Python | ~884 | Adapter | Leader-Worker | Local | Personal |
 | GoClaw | Go | ~1.3K | Adapter | Gateway + Teams | Binary + Docker | Enterprise |
 | IronClaw | Rust | Growing | Adapter | Single + WASM | Cross-platform | Hybrid |
 | NanoClaw | TypeScript | N/A | Resistant | Single + containers | macOS + containers | Personal |
@@ -1704,6 +1652,7 @@ Platforms leave the catalog under `docs/governance.md` §5 and are recorded here
 | MaxClaw | last substantive commit 2026-06-13 (v0.1.2, 2026-03-18, is the newest tag) | 2026-12-03 | §5 stale-platform archival | Local-first Go agent (~189–228 stars). Stale 5.6 months, no benchmark driver, and no report conclusion depends on it — the first stale-platform removal under the 4-month rule. Removed from the weekly tracker (8 → 7 projects). |
 | MetaGPT — **demoted to Tier 2** | last substantive commit 2026-01-21 (last release v0.8.2; ~69K stars) | 2026-12-03 | §5 demotion path | SOP role-playing multi-agent framework: stale 10.4 months but cited in 7 reports. Submodule, config.json and runtime-benchmark entries removed; its section stays in [external_frameworks.md](external_frameworks.md) as the Tier-2 record. |
 | Reasonix | v2.61.0 (final; archived upstream 2026-11-12 — "no longer maintained… no further releases, fixes or issue triage") | 2026-12-03 | §5.0 upstream archival | DeepSeek-native terminal coding agent (~11.3K stars at tracking). Ranked 2nd (17/20) in the November 2026 two-tier grid and 6/10 on coder-30b, built from the 2026-09-22 pin `4d4700a` — the build the frozen driver keeps, so those grids stay reproducible; v2.61.0 itself was never benchmarked. Driver `longrun/drivers/reasonix.py` is FROZEN and labelled as such in every report. |
+| ClawTeam — **demoted to Tier 2** | last substantive commit 2026-07-03 (v0.3.0+openclaw2; Nov–Dec 2026 activity README/Bilibili promo only) | 2027-01-02 | §5 demotion path | Multi-agent swarm coordination fork of OpenClaw (~1.5K stars at tracking — the 19.7K August figure was the original upstream, not the fork). Stale under the 4-month rule but cited in 10 reports; `harness-engineering-comparison` names it the coordination-engineering reference, so the MetaGPT demotion path applies. Submodule, config.json, runtime-benchmark, docker-compose, CI matrix and weekly-tracker entries removed; tracker 7 → 6 projects. |
 | OpenFang | v0.6.9 (final, 2026-05-12; upstream repository archived — verified 2027-01-02, last push 2026-12-22, no stated reason) | 2027-01-02 | §5.0 upstream archival | Rust single-binary personal agent OS (~18.3K stars at tracking). Docs-backed: no submodule, but its config.json and runtime-benchmark entries are removed with it (the AutoGen precedent). Cited by 5 research reports, which stay as written. |
 
 ---

@@ -54,7 +54,6 @@ declare -A AGENT_PROJECTS=(
   ["goclaw"]="GoClaw - Go-based Agent"
   ["zeroclaw"]="ZeroClaw - Zero-dependency Agent"
   ["nanobot"]="Nanobot - Multi-agent Research"
-  ["clawteam"]="ClawTeam - OpenClaw Extensions"
 )
 
 # CLI parsing

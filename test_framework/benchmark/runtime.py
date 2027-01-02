@@ -21,7 +21,6 @@ from .utils import (
 
 # Python platform import mappings: platform -> (import_stmt, import_desc)
 _PYTHON_IMPORTS = {
-    "clawteam": ("import clawteam", "import clawteam"),
     "nanobot": ("import nanobot", "import nanobot"),
     "hermes-agent": ("from run_agent import main", "from run_agent import main"),
     "claw-ai-lab": ("import researchclaw", "import researchclaw"),
@@ -465,7 +464,7 @@ class RuntimeBenchmark:
     # ------------------------------------------------------------------
 
     def _run_python_platforms(self):
-        internal = ["clawteam", "nanobot", "hermes-agent", "claw-ai-lab"]
+        internal = ["nanobot", "hermes-agent", "claw-ai-lab"]
         external = ["smolagents", "langgraph",
                     "crewai", "swarms", "aider",
                     "qwen-agent", "agentscope",

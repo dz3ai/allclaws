@@ -3,7 +3,6 @@
   "encryption_enabled": true,
   "supported_platforms": [
     "openclaw",
-    "clawteam",
     "goclaw",
     "ironclaw",
     "nanoclaw",
@@ -37,7 +36,6 @@
   "audit_logging": true,
   "platform_paths": {
     "openclaw": "../openclaw",
-    "clawteam": "../clawteam",
     "goclaw": "../goclaw",
     "ironclaw": "../ironclaw",
     "nanoclaw": "../nanoclaw",
@@ -68,7 +66,6 @@
   },
   "platform_languages": {
     "openclaw": "TypeScript",
-    "clawteam": "Python",
     "goclaw": "Go",
     "ironclaw": "Rust",
     "nanoclaw": "TypeScript",

@@ -55,7 +55,6 @@ PLATFORM_DIRS: dict[str, str] = {
 ENTRY_PATHS: dict[str, list[str]] = {
     "openclaw": ["src/cli", "src/infra", "src/media", "src/mcp",
                  "src/channels", "extensions/telegram"],
-    "clawteam": ["clawteam/__main__.py", "clawteam/mcp"],
     "goclaw": ["main.go", "internal/scheduler"],
     "ironclaw": ["crates/app/ironclaw_cli/src/main.rs", "crates/Architecture.md",
                  "crates/lanes/ironclaw_wasm", "crates/lanes/ironclaw_mcp"],

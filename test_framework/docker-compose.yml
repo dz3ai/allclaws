@@ -87,19 +87,6 @@ services:
   # ============================================
   # Python 平台
   # ============================================
-  clawteam-sandbox:
-    image: python:3.11-slim
-    container_name: clawteam-test
-    volumes:
-      - ../clawteam:/workspace:ro
-      - ./evals:/evals
-    working_dir: /workspace
-    command: tail -f /dev/null
-    networks:
-      - test-net
-    environment:
-      - PYTHONUNBUFFERED=1
-
   nanobot-sandbox:
     image: python:3.11-slim
     container_name: nanobot-test

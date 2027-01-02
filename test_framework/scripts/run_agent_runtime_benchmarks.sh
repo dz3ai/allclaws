@@ -168,11 +168,11 @@ CONFIG_FILE="$FRAMEWORK_DIR/config.json"
 if [ -f "$CONFIG_FILE" ] && [ "$HAS_JQ" = true ]; then
     SUPPORTED_PLATFORMS=($(jq -r '.supported_platforms[]' "$CONFIG_FILE"))
 else
-    SUPPORTED_PLATFORMS=(ironclaw zeroclaw openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw hiclaw clawteam nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai swarms aider rtl-claw)
+    SUPPORTED_PLATFORMS=(ironclaw zeroclaw openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw hiclaw nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai swarms aider rtl-claw)
 fi
 
 # Full ordered list for report tables (all 24 platforms)
-ALL_PLATFORMS=(ironclaw zeroclaw openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw hiclaw clawteam nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai swarms aider rtl-claw)
+ALL_PLATFORMS=(ironclaw zeroclaw openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw hiclaw nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai swarms aider rtl-claw)
 
 # ============================================================
 # Rust Platforms: ironclaw, zeroclaw
@@ -643,10 +643,10 @@ for platform in openagents copilot-cli; do
 done
 
 # ============================================================
-# Python Platforms: clawteam, nanobot, hermes-agent, claw-ai-lab
+# Python Platforms: nanobot, hermes-agent, claw-ai-lab
 # ============================================================
 
-for platform in clawteam nanobot hermes-agent claw-ai-lab; do
+for platform in nanobot hermes-agent claw-ai-lab; do
     platform_path="$ALLCLAWS_DIR/$platform"
     echo "--- $platform (Python) ---"
 
@@ -705,10 +705,6 @@ for platform in clawteam nanobot hermes-agent claw-ai-lab; do
         # These must match the actual installable package names.
         # Platform -> (import_statement, venv_python_path, package_description)
         case "$platform" in
-            clawteam)
-                import_stmt="import clawteam"
-                import_desc="import clawteam"
-                ;;
             nanobot)
                 import_stmt="import nanobot"
                 import_desc="import nanobot"

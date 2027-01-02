@@ -30,7 +30,6 @@ jobs:
       matrix:
         platform:
           - openclaw
-          - clawteam
           - goclaw
           - ironclaw
           - nanoclaw
