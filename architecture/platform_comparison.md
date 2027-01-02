@@ -1,16 +1,16 @@
-# Unified Platform Comparison: All 31 AI Agent Platforms
+# Unified Platform Comparison: All 29 AI Agent Platforms
 
 **[中文](platform_comparison.zh-CN.md)** | English
 
-> Standardized architecture comparison across all 31 Tier-1 platforms tracked by AllClaws — 10 claw ecosystem platforms, 16 external frameworks, 4 CLI coding agents, and 1 personal AI harness platform. Updated December 2026 (counts reconciled to the Q4 2026 governance review; pi admitted 2026-12-19).
+> Standardized architecture comparison across all 29 Tier-1 platforms tracked by AllClaws — 9 claw ecosystem platforms, 15 external frameworks, 4 CLI coding agents, and 1 personal AI harness platform. Updated January 2027 (counts reconciled to the Q1 2027 governance review: OpenFang archived §5.0, ClawTeam demoted to Tier 2).
 
 ---
 
 ## Overview
 
-This document provides a standardized, side-by-side architecture comparison of all 31 AI agent platforms tracked by the AllClaws research project. Each platform entry follows a uniform format covering classification, design principles, core architecture, and an architecture diagram (where available).
+This document provides a standardized, side-by-side architecture comparison of all 29 AI agent platforms tracked by the AllClaws research project. Each platform entry follows a uniform format covering classification, design principles, core architecture, and an architecture diagram (where available).
 
-The 31 platforms divide into four groups:
+The 29 platforms divide into four groups:
 
 - **Claw Ecosystem (10):** Platforms originating within or closely associated with the Claw/OpenClaw ecosystem.
 - **External Frameworks (16):** Industry-reference frameworks tracked for ecosystem comparison.
@@ -1667,6 +1667,6 @@ Platforms leave the catalog under `docs/governance.md` §5 and are recorded here
 
 ---
 
-*Last updated: December 2026*
-*Platforms tracked: 30 (10 claw ecosystem + 16 external frameworks + 3 CLI coding agents + 1 personal AI harness)*
+*Last updated: January 2027*
+*Platforms tracked: 29 (9 claw ecosystem + 15 external frameworks + 4 CLI coding agents + 1 personal AI harness)*
 *Part of: AllClaws Personal AI Agent Ecosystem Research*

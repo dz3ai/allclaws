@@ -12,17 +12,17 @@ AllClaws 针对 AI 代理架构和部署模式进行独立研究，重点关注�
 
 ## 🗂️ 跟踪范围
 
-**31 个 Tier-1 平台**，分四个类别（另有 7 个 harness 生态和 Tier 2 的 MetaGPT，见[治理规则](docs/governance.zh-CN.md)）：
+**29 个 Tier-1 平台**，分四个类别（另有 8 个 harness 生态；Tier 2 条目：MetaGPT、ChatDev、Mem0、LangBot、ClawTeam——见[治理规则](docs/governance.zh-CN.md)）：
 
-**Claw 生态（10 个）：** OpenClaw、ClawTeam、GoClaw、IronClaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、Hermes-Agent、Claw-AI-Lab
+**Claw 生态（9 个）：** OpenClaw、GoClaw、IronClaw、NanoClaw、Nanobot、ZeroClaw、HiClaw、Hermes-Agent、Claw-AI-Lab
 
-**外部框架（16 个）：** SmolAgents、LangGraph、CrewAI、Swarms、OpenAgents、OpenFang、kimi-code、AgentScope、Eliza、Agent Zero、PraisonAI、Rocketride、OpenWorker、Dify、Qwen-Agent、browser-use
+**外部框架（15 个）：** SmolAgents、LangGraph、CrewAI、Swarms、OpenAgents、kimi-code、AgentScope、Eliza、Agent Zero、PraisonAI、Rocketride、OpenWorker、Dify、Qwen-Agent、browser-use
 
 **CLI 编程代理（4 个）：** aider、copilot-cli、codex、pi
 
 **人类数字孪生（1 个）：** openhuman
 
-各平台仓库地址见 [architecture/platform_comparison.zh-CN.md](architecture/platform_comparison.zh-CN.md) —— 覆盖全部 31 个平台的权威比较文档（已归档与已降级的平台保留在其历史附录中）（中英文）。
+各平台仓库地址见 [architecture/platform_comparison.zh-CN.md](architecture/platform_comparison.zh-CN.md) —— 覆盖全部 29 个平台的权威比较文档（已归档与已降级的平台保留在其历史附录中）（中英文）。
 
 ## 🔥 关键洞察
 
@@ -124,7 +124,7 @@ python3 -m benchmark.cli runtime --runs 5
 ## 🔗 相关项目
 
 - **兄弟仓库**：[dz3ai/coder_arena](https://github.com/dz3ai/coder_arena) — AI 编程代理子模块（仅编程代理，无博客）
-- 全部 31 个平台地址：[architecture/platform_comparison.zh-CN.md](architecture/platform_comparison.zh-CN.md)
+- 全部 29 个平台地址：[architecture/platform_comparison.zh-CN.md](architecture/platform_comparison.zh-CN.md)
 - 研究报告索引：[docs/reports/](docs/reports/)
 
 ## 📞 联系与讨论

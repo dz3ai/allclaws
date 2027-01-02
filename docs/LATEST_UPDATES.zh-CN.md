@@ -2,11 +2,13 @@
 
 English | **[中文](LATEST_UPDATES.zh-CN.md)**
 
-> 追踪 10 个 claw 生态平台、16 个外部框架、4 个 CLI 编程代理和 1 个个人 AI harness 平台的重大更新——Q4 2026 治理评审及 pi 2026-12-19 准入后共 31 个 Tier-1 平台（已归档与已降级的平台列于 [platform_comparison.md](../architecture/platform_comparison.md) 的历史附录）。2026 年 12 月与 11 月的平台动态与基准发现排在最前，其后是各平台的常设参考——已于 2026 年 12 月 13 日审计中更正（openhuman 重新分类、copilot-cli/codex 声明、MCP 对照表），此前自本页上一版（2026 年 8 月 20 日）以来未变动。
+> 追踪 9 个 claw 生态平台、15 个外部框架、4 个 CLI 编程代理和 1 个个人 AI harness 平台的重大更新——Q1 2027 治理评审（OpenFang 归档 §5.0；ClawTeam 降级为 Tier 2）后共 29 个 Tier-1 平台，此前为 Q4 2026 评审及 pi 2026-12-19 准入（已归档与已降级的平台列于 [platform_comparison.md](../architecture/platform_comparison.md) 的历史附录）。2026 年 12 月与 11 月的平台动态与基准发现排在最前，其后是各平台的常设参考——已于 2026 年 12 月 13 日审计中更正（openhuman 重新分类、copilot-cli/codex 声明、MCP 对照表），此前自本页上一版（2026 年 8 月 20 日）以来未变动。
 
 ---
 
 ## 2026-12
+
+**2027-01-02 —— Q1 2027 治理评审已执行。** 经 GitHub API 对 42 个上游仓库完成扫描（停滞 = 被追踪分支上最后一次实质性提交；纯文档提交不计）。裁决：**OpenFang 归档**（§5.0——上游仓库已归档，最终 v0.6.9；文档型追踪，config/基准条目一并移除）；**ClawTeam 降级为 Tier 2**（自 v0.3.0+openclaw2、2026-07-03 起无代码；被 10 份报告引用，故沿用 MetaGPT 降级路径——周报追踪 7 → 6 个项目）；**dsh、ChatDev、Mem0、LangBot 准入 Tier 2**（harness 生态计 7 → 8 个；Letta 移出——Mem0 当选唯一记忆层代表）；**OpenHands 移出**（仓库转向 "Agent Canvas"，属 §8 排除的 fleet-manager 赛道——12-16 扫描的运行时描述已不匹配上游；执行时形态核查未通过）。保留：Claw-AI-Lab（未停滞——活跃分支为 `main`，2026-12-09 有实质性合并；分支映射修正 preview-v1.1.0 → `main`）、IronClaw（准停滞：`main` 冻结于 2026-09-10，最后发布 ironclaw-v1.4.1 2026-09-29——约 2027-01-10 越过 4 个月线）、aider、Qwen-Agent、Heracles（第 2 周期）、Frona（第 2 周期，仍为 BSL 1.1）。Tier 1：31 → **29/35**。详情见 [governance.zh-CN.md](governance.zh-CN.md) 变更日志。
 
 **2026-12-19 — pi 以 Tier-1 平台 #31 准入**（执行治理 §7 裁决）。形态核查通过：完整产品形态（一键安装器、交互 TUI、print/JSON 自动化、RPC、TypeScript SDK）越过 harness-only 门槛。子模块加入 `coding-agents/cli-agents/pi`，钉在 v1.10.0（2026-12-11）；上游 ~127.7K★、MIT、每日推送。MCP 适配器经 `packages/mcp`。基准 driver 待其存在后追加。harness 生态计数保持 7（12-15 Omnigent 进入，12-19 pi 毕业）。条目：[platform_comparison.zh-CN.md §pi](../architecture/platform_comparison.zh-CN.md)，CLI 编程代理现为（4 个）；harness 谱系保留于 [agent_harnesses.zh-CN.md](../architecture/agent_harnesses.zh-CN.md)。
 
@@ -790,7 +792,7 @@ Rocketride 是由 nearai 为 near.ai 平台开发的基于 TypeScript 的代理�
 
 ---
  
-*最后更新：2026 年 12 月 13 日（12 月动态 + 12 月审计对常设参考节的更正）*
+*最后更新：2027 年 1 月 2 日（Q1 2027 治理评审 + 12 月动态 + 12 月审计对常设参考节的更正）*
 *所属：AllClaws 个人 AI 代理生态系统研究*
-*跟踪平台：30 个（10 个 claw 生态 + 16 个外部框架 + 3 个 CLI 编程代理 + 1 个个人 AI harness）*
+*跟踪平台：29 个（9 个 claw 生态 + 15 个外部框架 + 4 个 CLI 编程代理 + 1 个个人 AI harness）*
 *下次更新：2027 年 1 月*

@@ -2,10 +2,12 @@
 
 English | **[中文](LATEST_UPDATES.zh-CN.md)**
 
-> Tracking major changes across 10 claw ecosystem platforms, 16 external frameworks, 4 CLI coding agents, and 1 personal AI harness platform — 31 Tier-1 platforms after the Q4 2026 governance review and pi's 2026-12-19 admission (archived and demoted platforms are listed in the historical appendix of [platform_comparison.md](../architecture/platform_comparison.md)). December mid-month and November 2026 platform movement and benchmark findings come first, followed by the standing per-platform reference — corrected in the December 13, 2026 audit (openhuman reclassification, copilot-cli/codex claims, MCP table) and previously unchanged since the August 20, 2026 revision.
+> Tracking major changes across 9 claw ecosystem platforms, 15 external frameworks, 4 CLI coding agents, and 1 personal AI harness platform — 29 Tier-1 platforms after the Q1 2027 governance review (OpenFang archived §5.0; ClawTeam demoted to Tier 2), following the Q4 2026 review and pi's 2026-12-19 admission (archived and demoted platforms are listed in the historical appendix of [platform_comparison.md](../architecture/platform_comparison.md)). December mid-month and November 2026 platform movement and benchmark findings come first, followed by the standing per-platform reference — corrected in the December 13, 2026 audit (openhuman reclassification, copilot-cli/codex claims, MCP table) and previously unchanged since the August 20, 2026 revision.
 
 ---
 ## 2026-12
+
+**2027-01-02 — Q1 2027 governance review executed.** Upstream sweep of 42 repos via the GitHub API (staleness = last substantive commit on the tracked line; docs-only commits don't count). Rulings: **OpenFang archived** (§5.0 — upstream repository archived, final v0.6.9; docs-backed, config/benchmark entries removed); **ClawTeam demoted to Tier 2** (no code since v0.3.0+openclaw2, 2026-07-03; cited by 10 reports so the MetaGPT demotion path applies — weekly tracker 7 → 6 projects); **dsh, ChatDev, Mem0, LangBot admitted to Tier 2** (harness ecosystems 7 → 8 counted; Letta dropped — Mem0 chosen as the single memory representative); **OpenHands dropped** (the repo pivoted to "Agent Canvas", a §8 fleet-manager lane — the Dec-16 scan's runtime description no longer matched upstream; form check failed at execution). Holds: Claw-AI-Lab (not stale — the live line is `main`, substantive merge 2026-12-09; branch map fixed preview-v1.1.0 → `main`), IronClaw (pre-stale: `main` frozen 2026-09-10, last release ironclaw-v1.4.1 2026-09-29 — crosses the 4-month bar ~2027-01-10), aider, Qwen-Agent, Heracles (cycle 2), Frona (cycle 2, still BSL 1.1). Tier 1: 31 → **29/35**. Details: [governance.md](governance.md) Change Log.
 
 **2026-12-19 — pi admitted as Tier-1 platform #31** (governance §7 ruling executed). Form check passed: product-shaped surface (one-command installer, interactive TUI, print/JSON automation, RPC, TypeScript SDK) clears the harness-only bar. Submodule added at `coding-agents/cli-agents/pi`, pinned to v1.10.0 (2026-12-11); upstream at ~127.7K★, MIT, pushed daily. MCP adapter via `packages/mcp`. Benchmark driver deferred until one exists. Harness ecosystem count holds at 7 (omnigent in on 12-15, pi graduated). Entries: [platform_comparison.md §pi](../architecture/platform_comparison.md), CLI Coding Agents now (4); harness lineage retained in [agent_harnesses.md §Pi](../architecture/agent_harnesses.md).
 
@@ -792,5 +794,5 @@ Rocketride is a TypeScript-based agent server developed by nearai for the near.a
 
 *Last updated: December 13, 2026 (December section + December audit corrections to the reference sections)*
 *Part of: AllClaws Personal AI Agent Ecosystem Research*
-*Platforms tracked: 30 (10 claw ecosystem + 16 external frameworks + 3 CLI coding agents + 1 personal AI harness)*
+*Platforms tracked: 29 (9 claw ecosystem + 15 external frameworks + 4 CLI coding agents + 1 personal AI harness)*
 *Next update: January 2027*
