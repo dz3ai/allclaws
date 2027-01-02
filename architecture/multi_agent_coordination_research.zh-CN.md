@@ -2,6 +2,8 @@
 
 中文 | **[English](multi_agent_coordination_research.md)**
 
+> **2027-01 注：** 下文平台事实已过期——MaxClaw/AutoGen 已归档、MetaGPT 已降为 Tier 2、kimi-code 2.0 与 codex 多智能体缺失。当前平台清单见 [`docs/reports/multi-agent-orchestration-inventory-2027-01.md`](../reports/multi-agent-orchestration-inventory-2027-01.zh-CN.md)（[English](../reports/multi-agent-orchestration-inventory-2027-01.md)）。模式分析保留，作为分类学基线。
+
 ## 摘要
 
 个人 AI 代理生态正在从单代理系统演进为复杂的多代理协作平台。本分析基于 AllClaws 研究生态的最新进展，研究了群体智能、代理编排层和协作式 AI 架构的兴起。

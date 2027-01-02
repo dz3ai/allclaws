@@ -2,6 +2,8 @@
 
 **[中文](multi_agent_coordination_research.zh-CN.md)** | English
 
+> **2027-01 note:** platform facts below are stale — MaxClaw/AutoGen archived, MetaGPT demoted to Tier 2, kimi-code 2.0 and codex multi-agent absent. For the current platform set see [`docs/reports/multi-agent-orchestration-inventory-2027-01.md`](../reports/multi-agent-orchestration-inventory-2027-01.md) ([中文](../reports/multi-agent-orchestration-inventory-2027-01.zh-CN.md)). The pattern analysis is retained as the taxonomy baseline.
+
 ## Executive Summary
 
 The personal AI agent ecosystem has evolved from single-agent systems to sophisticated multi-agent coordination platforms. This analysis examines the emergence of swarm intelligence, agent orchestration layers, and collaborative AI architectures based on recent developments in the AllClaws research ecosystem.
