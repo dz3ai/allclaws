@@ -124,7 +124,7 @@ class RuntimeBenchmark:
     # ------------------------------------------------------------------
 
     def _run_rust_platforms(self):
-        platforms = ["ironclaw", "zeroclaw", "openfang", "openhuman"]
+        platforms = ["ironclaw", "zeroclaw", "openhuman"]
         for p in platforms:
             if p in self.skip or p not in self.platforms:
                 continue

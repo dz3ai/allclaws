@@ -611,7 +611,7 @@ graph TB
 
 ---
 
-## Part 2: External Frameworks (16 Platforms)
+## Part 2: External Frameworks (15 Platforms)
 
 ---
 
@@ -818,61 +818,7 @@ TypeScript-based framework for distributed AI agent networks. Philosophy: "Your 
 
 ---
 
-## OpenFang
-
-**Classification:** Rust | ~17.6K stars | Personal-Force-Multiplier
-**Repository:** [github.com/RightNow-AI/openfang](https://github.com/RightNow-AI/openfang)
-**Status:** Active
-
-### Overview
-
-OpenFang is a Rust-based personal AI agent platform that emphasizes hands-on tool execution and a lightweight operating system abstraction for AI agents. Built for speed and safety, it compiles to a single binary and supports multi-provider LLM integration with an extensible hand/tool system.
-
-### Key Principles
-
-- Rust-native performance and memory safety
-- Single-binary deployment with zero runtime dependencies
-- Hands-first architecture — agents act through structured tool calls
-- Extensible provider support via trait-based abstraction
-- Local-first with optional remote configuration
-
-### Core Architecture
-
-- **Language:** Rust
-- **Entry Point:** CLI via `src/main.rs`
-- **Architecture Pattern:** Agent OS (Hands) — agent loop dispatches structured hand/tool calls
-- **Key Modules:** agent core, hand registry, provider abstraction (OpenAI, Anthropic, local), session management, config loader
-- **MCP Status:** Adapter — MCP servers supported via integration adapter
-- **Deployment:** Cross-platform (single binary, zero dependencies)
-- **LLM Support:** Multi-provider (OpenAI, Anthropic, Ollama, OpenRouter, custom endpoints)
-- **Memory:** SQLite-backed session persistence
-- **Database:** SQLite
-- **Security:** Local-first execution, no telemetry, sandboxed tool execution
-- **Testing:** `cargo test`, integration tests
-
-### Architecture Diagram
-
-```mermaid
-graph TD
-    A[CLI Entry: main.rs] --> B[Config Loader]
-    B --> C[Agent Core]
-    C --> D[Provider Abstraction]
-    D --> D1[OpenAI]
-    D --> D2[Anthropic]
-    D --> D3[Ollama / Local]
-    D --> D4[OpenRouter]
-    C --> E[Session Manager]
-    E --> F[SQLite Persistence]
-    C --> G[Hand Registry]
-    G --> G1[Built-in Hands]
-    G --> G2[Custom Hands]
-    G --> G3[MCP Adapter]
-    C --> H[Agent Loop]
-    H --> I[Intent Router]
-    I --> J[Hand Dispatch]
-    J --> K[Tool Execution]
-    C --> L[Safety Layer]
-```
+**Status:** Archived upstream (verified 2027-01-02) — removed from the catalog at the Q1 2027 review (governance §5.0). Matrix entries are removed; see the historical appendix.
 
 ---
 
@@ -1611,7 +1557,6 @@ graph TD
 | aider | Python | Personal-Force-Multiplier | ~68K |
 | copilot-cli | Binary (install.sh) | Personal-Force-Multiplier | N/A |
 | openhuman | Rust | Personal-Force-Multiplier | N/A |
-| OpenFang | Rust | Personal-Force-Multiplier | ~17.6K |
 | kimi-code | TypeScript | Personal-Force-Multiplier | ~1.4K |
 | codex | Rust | Personal-Force-Multiplier | ~86.9K |
 | pi | TypeScript | Personal-Force-Multiplier | ~127.7K |
@@ -1629,7 +1574,7 @@ graph TD
 | MCP Status | Platforms |
 |------------|-----------|
 | **Native** | Hermes-Agent, AgentScope, OpenWorker, openhuman |
-| **Adapter** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), ClawTeam, OpenFang, kimi-code, eliza, rocketride-server, copilot-cli, codex, pi, praisonai |
+| **Adapter** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), ClawTeam, kimi-code, eliza, rocketride-server, copilot-cli, codex, pi, praisonai |
 | **Resistant** | NanoClaw |
 | **MCP server** | browser-use |
 | **None (optional bridge)** | Nanobot |
@@ -1652,7 +1597,6 @@ graph TD
 | **Research pipeline** | Claw-AI-Lab |
 | **Pair-programming (REPL)** | aider |
 | **Terminal agent (MCP + ACP server mode)** | copilot-cli |
-| **Agent OS (Hands)** | OpenFang |
 | **Plugin-based framework** | kimi-code |
 | **Terminal agent (sandboxed)** | codex |
 | **Coding-agent CLI (self-extensible, TUI)** | pi |
@@ -1701,7 +1645,6 @@ graph TD
 | aider | Local CLI | SQLite | None |
 | copilot-cli | Local CLI | GitHub API | None |
 | openhuman | Desktop (Tauri) + optional Docker | SQLite (rusqlite) | Docker (optional) |
-| OpenFang | Cross-platform (single binary) | SQLite | None |
 | kimi-code | Cross-platform | Not specified | Not specified |
 | codex | Local (single binary) | None | Sandboxed execution |
 | pi | Local (installer / npm; Node 22.19+) | None (session files) | None (isolation externalized) |
@@ -1734,7 +1677,6 @@ graph TD
 | Swarms | Python | ~5K | N/A | Async orchestration | Cloud | Enterprise |
 | OpenAgents | TypeScript | N/A | N/A | Distributed | Cloud | Enterprise |
 | AgentScope | Python | ~25.8K | Native | Event-driven multi-agent | Hybrid | Personal/Enterprise |
-| OpenFang | Rust | ~17.6K | Adapter | Agent OS | Single binary | Personal |
 | aider | Python | ~68K | N/A | Pair-programming (REPL) | Local CLI | Personal |
 | copilot-cli | Binary | N/A | Adapter | Terminal agent (MCP + ACP) | Local CLI | Personal |
 | openhuman | Rust | N/A | Native | Desktop AI harness (MCP-first) | Desktop (Tauri) + Docker | Personal |
@@ -1762,6 +1704,7 @@ Platforms leave the catalog under `docs/governance.md` §5 and are recorded here
 | MaxClaw | last substantive commit 2026-06-13 (v0.1.2, 2026-03-18, is the newest tag) | 2026-12-03 | §5 stale-platform archival | Local-first Go agent (~189–228 stars). Stale 5.6 months, no benchmark driver, and no report conclusion depends on it — the first stale-platform removal under the 4-month rule. Removed from the weekly tracker (8 → 7 projects). |
 | MetaGPT — **demoted to Tier 2** | last substantive commit 2026-01-21 (last release v0.8.2; ~69K stars) | 2026-12-03 | §5 demotion path | SOP role-playing multi-agent framework: stale 10.4 months but cited in 7 reports. Submodule, config.json and runtime-benchmark entries removed; its section stays in [external_frameworks.md](external_frameworks.md) as the Tier-2 record. |
 | Reasonix | v2.61.0 (final; archived upstream 2026-11-12 — "no longer maintained… no further releases, fixes or issue triage") | 2026-12-03 | §5.0 upstream archival | DeepSeek-native terminal coding agent (~11.3K stars at tracking). Ranked 2nd (17/20) in the November 2026 two-tier grid and 6/10 on coder-30b, built from the 2026-09-22 pin `4d4700a` — the build the frozen driver keeps, so those grids stay reproducible; v2.61.0 itself was never benchmarked. Driver `longrun/drivers/reasonix.py` is FROZEN and labelled as such in every report. |
+| OpenFang | v0.6.9 (final, 2026-05-12; upstream repository archived — verified 2027-01-02, last push 2026-12-22, no stated reason) | 2027-01-02 | §5.0 upstream archival | Rust single-binary personal agent OS (~18.3K stars at tracking). Docs-backed: no submodule, but its config.json and runtime-benchmark entries are removed with it (the AutoGen precedent). Cited by 5 research reports, which stay as written. |
 
 ---
 

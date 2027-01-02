@@ -611,7 +611,7 @@ graph TB
 
 ---
 
-## 第二部分：外部框架（16 个平台）
+## 第二部分：外部框架（15 个平台）
 
 ---
 
@@ -827,61 +827,7 @@ Hugging Face 的超轻量级 AI 代理库（~1,000 LOC 核心）。其根本特�
 ---
 
 
-## OpenFang
-
-**分类：** Rust | ~17.6K stars | 个人力量倍增器
-**仓库：** [github.com/RightNow-AI/openfang](https://github.com/RightNow-AI/openfang)
-**状态：** 活跃
-
-### 概述
-
-OpenFang 是一个基于 Rust 的个人 AI 代理平台，强调动手工具执行和轻量级操作系统抽象。为速度和安全而设计，编译为单一二进制文件，支持多提供商 LLM 集成和可扩展的 hand/tool 系统。
-
-### 关键原则
-
-- Rust 原生性能和内存安全
-- 单二进制部署，零运行时依赖
-- Hands-first 架构 — 代理通过结构化工具调用执行操作
-- 通过基于 trait 的抽象实现可扩展提供商支持
-- 本地优先，可选远程配置
-
-### 核心架构
-
-- **语言：** Rust
-- **入口点：** CLI 通过 `src/main.rs`
-- **架构模式：** Agent OS（Hands）— 代理循环分发结构化 hand/tool 调用
-- **关键模块：** 代理核心、hand 注册表、提供商抽象（OpenAI、Anthropic、本地）、会话管理、配置加载器
-- **MCP 状态：** 适配器 — 通过集成适配器支持 MCP 服务器
-- **部署：** 跨平台（单一二进制，零依赖）
-- **LLM 支持：** 多提供商（OpenAI、Anthropic、Ollama、OpenRouter、自定义端点）
-- **内存：** SQLite 支持的会话持久化
-- **数据库：** SQLite
-- **安全性：** 本地优先执行，无遥测，沙箱化工具执行
-- **测试：** `cargo test`，集成测试
-
-### 架构图
-
-```mermaid
-graph TD
-    A[CLI 入口：main.rs] --> B[配置加载器]
-    B --> C[代理核心]
-    C --> D[提供商抽象]
-    D --> D1[OpenAI]
-    D --> D2[Anthropic]
-    D --> D3[Ollama / 本地]
-    D --> D4[OpenRouter]
-    C --> E[会话管理器]
-    E --> F[SQLite 持久化]
-    C --> G[Hand 注册表]
-    G --> G1[内置 Hands]
-    G --> G2[自定义 Hands]
-    G --> G3[MCP 适配器]
-    C --> H[代理循环]
-    H --> I[意图路由器]
-    I --> J[Hand 调度]
-    J --> K[工具执行]
-    C --> L[安全层]
-```
+**状态：** 上游已归档（2027-01-02 核实）——于 Q1 2027 评审退出目录（治理 §5.0）。矩阵条目已移除；见历史附录。
 
 ---
 
@@ -1629,7 +1575,6 @@ graph TD
 | aider | Python | 个人力量倍增器 | ~68K |
 | copilot-cli | Binary (install.sh) | 个人力量倍增器 | N/A |
 | openhuman | Rust | 个人力量倍增器 | N/A |
-| OpenFang | Rust | 个人力量倍增器 | ~17.6K |
 | kimi-code | TypeScript | 个人力量倍增器 | ~1.4K |
 | codex | Rust | 个人力量倍增器 | ~86.9K |
 | pi | TypeScript | 个人力量倍增器 | ~127.7K |
@@ -1647,7 +1592,7 @@ graph TD
 | MCP 状态 | 平台 |
 |----------|------|
 | **原生** | Hermes-Agent, AgentScope, OpenWorker, openhuman |
-| **适配器** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), ClawTeam, OpenFang, kimi-code, eliza, rocketride-server, copilot-cli, codex, pi, praisonai |
+| **适配器** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), ClawTeam, kimi-code, eliza, rocketride-server, copilot-cli, codex, pi, praisonai |
 | **抵制** | NanoClaw |
 | **MCP server** | browser-use |
 | **无（可选桥接）** | Nanobot |
@@ -1670,7 +1615,6 @@ graph TD
 | **研究管道** | Claw-AI-Lab |
 | **结对编程（REPL）** | aider |
 | **终端代理（MCP + ACP 服务器模式）** | copilot-cli |
-| **Agent OS（Hands）** | OpenFang |
 | **基于插件的框架** | kimi-code |
 | **终端代理（沙箱）** | codex |
 | **编程代理 CLI（自扩展，TUI）** | pi |
@@ -1719,7 +1663,6 @@ graph TD
 | aider | 本地 CLI | SQLite | 无 |
 | copilot-cli | 本地 CLI | GitHub API | 无 |
 | openhuman | 桌面（Tauri）+ 可选 Docker | SQLite（rusqlite） | Docker（可选） |
-| OpenFang | 跨平台（单一二进制） | SQLite | 无 |
 | kimi-code | 跨平台 | 未指定 | 未指定 |
 | codex | 本地 CLI（二进制） | 无 | 沙箱执行 |
 | pi | 本地（安装器 / npm；Node 22.19+） | 无（会话文件） | 无（隔离外置） |
@@ -1752,7 +1695,6 @@ graph TD
 | Swarms | Python | ~5K | N/A | 异步编排 | 云端 | 企业 |
 | OpenAgents | TypeScript | N/A | N/A | 分布式 | 云端 | 企业 |
 | AgentScope | Python | ~25.8K | 原生 | 事件驱动多代理 | 混合 | 个人/企业 |
-| OpenFang | Rust | ~17.6K | 适配器 | Agent OS | 单一二进制 | 个人 |
 | aider | Python | ~68K | N/A | 结对编程 (REPL) | 本地 CLI | 个人 |
 | copilot-cli | Binary | N/A | 适配器 | 终端代理（MCP + ACP） | 本地 CLI | 个人 |
 | openhuman | Rust | N/A | 原生 | 桌面 AI harness（MCP 优先） | 桌面（Tauri）+ Docker | 个人 |
@@ -1780,6 +1722,7 @@ graph TD
 | MaxClaw | 最后实质性提交 2026-06-13（最新 tag 为 2026-03-18 的 v0.1.2） | 2026-12-03 | §5 停滞平台归档 | 本地优先 Go 代理（约 189–228 星）。停滞 5.6 个月，无基准 driver，无报告结论依赖它——4 个月规则下的首次停滞平台移除。已从每周 tracker 中移除（8 → 7 个项目）。 |
 | MetaGPT——**降级为 Tier 2** | 最后实质性提交 2026-01-21（最后发布 v0.8.2；约 69K 星） | 2026-12-03 | §5 降级路径 | SOP 角色扮演多代理框架：停滞 10.4 个月，但被 7 份报告引用。submodule、config.json 与运行时基准条目已移除；其章节保留在 [external_frameworks.zh-CN.md](external_frameworks.zh-CN.md) 作为 Tier-2 记录。 |
 | Reasonix | v2.61.0（最终版；上游 2026-11-12 归档——「不再维护……不再有发布、修复或 issue 处理」） | 2026-12-03 | §5.0 上游归档 | DeepSeek 原生终端编程代理（跟踪时约 11.3K 星）。在 2026 年 11 月双层网格中排名第二（17/20），coder-30b 上 6/10，构建自 2026-09-22 的钉选 `4d4700a`——冻结的 driver 保留的正是这一构建，使那些网格保持可复现；v2.61.0 本身从未跑过。driver `longrun/drivers/reasonix.py` 为 FROZEN，并在每份报告中标注。 |
+| OpenFang | v0.6.9（最终版，2026-05-12；上游仓库已归档——2027-01-02 核实，最后推送 2026-12-22，无声明原因） | 2027-01-02 | §5.0 上游归档 | Rust 单一二进制个人 Agent OS（追踪时 ~18.3K stars）。文档型追踪：无子模块，但其 config.json 与运行时基准条目一并移除（沿用 AutoGen 先例）。5 份研究报告引用它，按原样保留。 |
 
 ---
 

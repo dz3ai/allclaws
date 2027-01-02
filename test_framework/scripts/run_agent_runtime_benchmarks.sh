@@ -168,11 +168,11 @@ CONFIG_FILE="$FRAMEWORK_DIR/config.json"
 if [ -f "$CONFIG_FILE" ] && [ "$HAS_JQ" = true ]; then
     SUPPORTED_PLATFORMS=($(jq -r '.supported_platforms[]' "$CONFIG_FILE"))
 else
-    SUPPORTED_PLATFORMS=(ironclaw zeroclaw openfang openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw hiclaw clawteam nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai swarms aider rtl-claw)
+    SUPPORTED_PLATFORMS=(ironclaw zeroclaw openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw hiclaw clawteam nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai swarms aider rtl-claw)
 fi
 
 # Full ordered list for report tables (all 24 platforms)
-ALL_PLATFORMS=(ironclaw zeroclaw openfang openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw hiclaw clawteam nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai swarms aider rtl-claw)
+ALL_PLATFORMS=(ironclaw zeroclaw openhuman openclaw nanoclaw quantumclaw openagents copilot-cli goclaw hiclaw clawteam nanobot hermes-agent claw-ai-lab smolagents langgraph mcp-agent crewai swarms aider rtl-claw)
 
 # ============================================================
 # Rust Platforms: ironclaw, zeroclaw
@@ -256,10 +256,10 @@ for platform in ironclaw zeroclaw; do
 done
 
 # ============================================================
-# Rust Platforms (External): openfang, openhuman
+# Rust Platforms (External): openhuman
 # ============================================================
 
-for platform in openfang openhuman; do
+for platform in openhuman; do
     # External frameworks live at ../PLATFORM relative to allclaws (except openhuman which is inside)
     if [ "$platform" = "openhuman" ]; then
         platform_path="$ALLCLAWS_DIR/$platform"
