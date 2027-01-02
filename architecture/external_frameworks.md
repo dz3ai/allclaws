@@ -10,7 +10,7 @@
 
 ## Overview
 
-This document provides detailed analysis of 11 significant external AI agent frameworks:
+This document provides detailed analysis of 13 significant external AI agent frameworks:
 
 | Framework | Language | Stars | Primary Focus | First-Class Tracking |
 |-----------|----------|-------|---------------|---------------------|
@@ -24,6 +24,8 @@ This document provides detailed analysis of 11 significant external AI agent fra
 | **Dify** | Python/TS | ~150k | Visual workflow platform | Full |
 | **MetaGPT** (Tier 2) | Python | ~69k | SOP-driven multi-agent framework | Summary |
 | **Qwen-Agent** | Python | ~16.9k | Qwen-coupled agent framework | Summary |
+| **Mem0** (Tier 2) | Python/TS | ~71.3k | LLM memory infrastructure layer | Summary |
+| **LangBot** (Tier 2) | Python | ~28.5k | WeChat-first IM-to-LLM gateway | Summary |
 
 **Integration Level:** External frameworks are tracked via documentation analysis rather than git submodules. They represent industry standards for comparison with claw ecosystem platforms.
 
@@ -547,6 +549,59 @@ Qwen-Agent represents the **model-coupled framework** paradigm — the deliberat
 
 ---
 
+## 12. Mem0
+
+**Status:** Active | **Tier 2 — ADMITTED 2027-01-02 (Q1 2027 review)** | **Language:** Python (+ TypeScript SDK) | **Stars:** 71,296 (verified 2027-01-02)
+**Repository:** [github.com/mem0ai/mem0](https://github.com/mem0ai/mem0)
+**Version:** v2.2.1 + ts-v3.3.1 — the TypeScript SDK is tracked in separate releases
+
+### Overview
+
+Mem0 is a memory infrastructure layer for LLM applications: an extract → consolidate → retrieve pipeline that runs across LLM calls and sessions, giving agents persistent, deduplicated memory instead of raw transcript stuffing. Admitted at the Q1 2027 review as the memory-category representative, reopening the "one memory representative" question that Q4 2026 left open.
+
+### Why Mem0 over Letta
+
+The choice was made on activity and scale (one line, on the record): mem0ai/mem0 at 71,296★ with a push on 2027-01-01, vs letta-ai/letta at 25,888★ with no substantive commit since 2026-09-10, no push since 2026-10-18, and no GitHub release since 0.16.8 (2026-05-14) — 2.75× the stars, actively developed vs 75+ days quiet. Letta drops from the watchlist on this basis.
+
+### Architecture
+
+- **Pipeline:** extract (candidate memories pulled from conversations) → consolidate (dedupe/merge against the existing store) → retrieve (context-relevant injection back into prompts)
+- **Surface:** Python SDK on PyPI, with a TypeScript SDK released in lockstep (ts-v3.3.1)
+- **Deployment:** embedded library usage and hosted API; memory backends pluggable
+- **MCP status:** an MCP server ships alongside the SDKs, exposing memory operations as tools for agent clients
+
+### Strategic Value
+
+Mem0 is the standalone-infrastructure version of the layered-memory-pipeline pattern that the Q4-8 emerging-paradigm finding #2 identified as standardizing across Codex Memory v2, IronClaw AfterTurn, and NanoBot Dream — which makes it the reference point for evaluating how tracked platforms implement their memory layers. Verified data point: 71,296★ with pushes through 2027-01-01 (check date 2027-01-02).
+
+---
+
+## 13. LangBot
+
+**Status:** Active (pushed daily) | **Tier 2 — ADMITTED 2027-01-02 (Q1 2027 review)** | **Language:** Python | **Stars:** 28,549 (verified 2027-01-02; 19.3K at the Q4 2026 review)
+**Repository:** [github.com/langbot-app/langbot](https://github.com/langbot-app/langbot)
+**Version:** v4.12.4 (recent train: v4.12.2 → v4.12.3 → v4.12.4)
+
+### Overview
+
+LangBot is a WeChat-first messaging bridge / bot framework: one gateway API from IM channels — WeChat, QQ, Telegram, Discord, Feishu and others — to LLM providers and agent backends. Q4 2026 held it to a Q1 category re-check; the re-check confirmed the category gap, and it enters at Tier 2.
+
+### Why Tier 2, not Tier 1
+
+Deliberately not Tier 1: the form factor is a gateway, not a standalone agent runtime. But the category check confirmed that WeChat remains the one channel no tracked platform ships natively — ZeroClaw covers QQ but not WeChat; NanoBot/HiClaw/Hermes cover Telegram/Discord/Feishu/Slack. LangBot is therefore tracked as the WeChat-gateway representative.
+
+### Architecture
+
+- **Pattern:** per-channel adapters (platform-specific message protocols) → unified gateway API → LLM provider / agent-backend connectors
+- **Deployment:** self-hosted service (Docker), configured per channel and per provider
+- **MCP status:** not verified at admission — the documented integration seam is provider/channel adapters; plugins bridge the rest
+
+### Relevance to AllClaws
+
+LangBot informs the channel-coverage question in the platform comparison: which IM channels the ecosystem treats as first-class. Its growth — 19.3K → 28,549★ in a single quarter, pushed daily — is evidence of demand for WeChat-mediated agent access that no tracked claw platform serves natively. Verified data point: 28,549★ on 2027-01-02.
+
+---
+
 ## Cross-Framework Analysis
 
 ### Taxonomy Comparison
@@ -563,6 +618,8 @@ Qwen-Agent represents the **model-coupled framework** paradigm — the deliberat
 | **Dify** | Cloud/VPC/Self | Visual pipeline | Both | Platform |
 | **MetaGPT** (Tier 2) | On-prem | SOP roles | Research | Multi |
 | **Qwen-Agent** | Hybrid | Model-coupled | Both | Single + Multi |
+| **Mem0** (Tier 2) | Embedded/Cloud | Memory pipeline (SDK/MCP) | Both | Infrastructure |
+| **LangBot** (Tier 2) | Self-host | IM gateway | Both | Gateway |
 
 ### Key Insights
 
@@ -586,12 +643,14 @@ Qwen-Agent represents the **model-coupled framework** paradigm — the deliberat
 - **Dify vs RocketRide** — Visual platform-first vs lighter-weight pipeline approaches
 - **MetaGPT vs ClawTeam** — Rigid SOP hierarchy vs bidirectional leader-worker coordination
 - **Qwen-Agent vs IronClaw** — Model-coupled optimization vs BYO-model flexibility
+- **Mem0 vs platform-built memory** — Standalone memory infrastructure vs the in-platform layered pipelines (Codex Memory v2, IronClaw AfterTurn, NanoBot Dream)
+- **LangBot vs channel coverage** — WeChat gateway vs the Telegram/Discord/Feishu/Slack coverage of NanoBot/HiClaw/Hermes (QQ via ZeroClaw)
 
 ---
 
 ## Conclusion
 
-These 11 external frameworks represent significant industry approaches to AI agent development:
+These 13 external frameworks represent significant industry approaches to AI agent development:
 
 - **SmolAgents** demonstrates minimal code-gen approach
 - **LangGraph** leads graph-based orchestration
@@ -604,10 +663,12 @@ These 11 external frameworks represent significant industry approaches to AI age
 - **Dify** dominates the visual platform-first approach at unprecedented scale (150K stars), with the most commercially oriented licensing model
 - **MetaGPT** pioneered the SOP-driven multi-agent "AI software company" metaphor — influential but stalled, with lessons on the fragility of rigid role hierarchies
 - **Qwen-Agent** demonstrates model-framework co-design as a deliberate architectural choice, with cross-ecosystem MCP adoption
+- **Mem0** represents the standalone memory-infrastructure layer (extract → consolidate → retrieve) behind the layered-memory-pipeline standardization (Tier 2, admitted 2027-01-02)
+- **LangBot** covers the WeChat-first IM-gateway form factor — the one channel no tracked platform ships natively (Tier 2, admitted 2027-01-02)
 
 Tracking these alongside the 13 claw ecosystem platforms provides comprehensive coverage of the AI agent landscape in 2026, spanning Western and Chinese ecosystems, code-first and visual-first paradigms, and model-agnostic and model-coupled philosophies.
 
 ---
 
-*Last updated: August 2026*
+*Last updated: January 2, 2027*
 *Part of: AllClaws Personal AI Agent Ecosystem Research*

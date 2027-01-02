@@ -26,15 +26,16 @@ Agent 框架位于代理平台的**下方**：
 └─────────────────────────────────────────────────────────────┘
 ```
 
-**跟踪的生态系统：**
+**跟踪的生态系统（9 个条目；计 8 个——Pi 作为 Tier-1 谱系保留）：**
 - **UltraWorkers 工具链** — Rust + Node.js 自主开发系统
 - **Darwin Agent HarnessX** — Python agent harness foundry，具有可组合处理器和进化引擎
 - **OmniCoreAgent** — Python 生产级 agent harness，MCP + memory + subagents
 - **Harmonist** — Python 便携式多 agent 编排，机械化协议强制执行
 - **SIA** — Python 自改进 AI 框架，harness + 权重双重改进
-- **DeepSeek Harness (dsh)** — DeepSeek 官方 TypeScript 插件树 harness，基于 Cordis 组合框架（2026 年 8 月新增）
+- **DeepSeek Harness (dsh)** — DeepSeek 官方 TypeScript 插件树 harness，基于 Cordis 组合框架（2026 年 8 月新增；**2027-01-02 准入 Tier 2**）
 - **Pi** — Earendil Works 的 TypeScript 自扩展编程 agent harness（2026 年 8 月新增；**2026-12-19 晋升为 Tier-1 平台 #31**——完整条目见 platform_comparison.md）
 - **Omnigent** — Python meta-harness，在统一策略/协作层下编排 Claude Code、Codex、Cursor、Pi、OpenCode、Goose 及自定义 agent（2026 年 12 月新增）
+- **ChatDev** — OpenBMB 的 Python 多代理 SOP 角色扮演框架：「虚拟软件公司」模式（2027 年 1 月新增；**Tier 2——2027-01-02 准入**）
 
 ---
 
@@ -54,9 +55,11 @@ Agent 框架位于代理平台的**下方**：
 | 遥测 | telemetry 插件 | pi-telemetry 包——vendor-neutral 契约 + 一致性测试 |
 | 成熟度风险 | rc 版本，官方承诺破坏性变更 | 一年生产打磨，供应链加固（依赖钉死精确版本） |
 
-**对 AllClaws 的意义**：dsh 是「harness 成为独立学科」的最强证据——前沿模型厂商断定差异化在 harness 层而非模型层；其组合代数把 HarnessX 理论化的替换属性工程化。Pi 代表应用极：在生产打磨最薄弱处（压缩细节、遥测契约、自扩展）恰好最深。两者的权限立场（缝隙内置 vs 刻意外置）恰好张开了 A2 护栏设计空间。**均为 Q4-7 harness 类别候选**：dsh 为组合形式化（MONITOR 级，rc 未稳），Pi 为扩展实用主义（可直接 TRACK）。
+**对 AllClaws 的意义**：dsh 是「harness 成为独立学科」的最强证据——前沿模型厂商断定差异化在 harness 层而非模型层；其组合代数把 HarnessX 理论化的替换属性工程化。Pi 代表应用极：在生产打磨最薄弱处（压缩细节、遥测契约、自扩展）恰好最深。两者的权限立场（缝隙内置 vs 刻意外置）恰好张开了 A2 护栏设计空间。**均为 Q4-7 harness 类别候选**：dsh 为组合形式化（MONITOR 级，rc 未稳），Pi 为扩展实用主义（可直接 TRACK）。（2027-01-02 更新：dsh 已以 Tier 2 准入，见下方准入注记，MONITOR 级措辞就此作废。）
 
 > **2026 年 10 月刷新（dsh）**：上线七周，dsh 达 **244.5K★ / 29.3K fork**（较 8 月 17 日评估 +85.7K★），但 1.0 门槛仍未过——全部发布皆为预发布：v0.1.3-alpha（9-04）→ v0.1.7-rc.2（9-24）→ **v0.2.0-rc.1/rc.2**（9-28/29）→ v0.2.1-alpha.1（10-03）。窗口内两个架构级动作：**(1)** 实验性 **Claude Code Mods 桥**（10-02/03）——首个跨 rival harness 生态的直接兼容层，官方定位为「验证 Mods API 大致是 dsh 插件能力子集」；**(2)** 插件管理新增**「让 Agent 创建插件」**——dsh 采纳了 Pi 的核心命题（自扩展），两大 harness 候选正在趋同。0.2.0 还把自动化任务改为可选插件包（自证「一切皆插件」）、新增 Windows 沙箱权限诊断技能与「重试先核实副作用」的工具调度语义。治理：**维持 Tier 3，等 1.0**；以上数据交 Q4 评审（约 2026-10-13）。八月快照保留于英文版存档。
+
+> **2027-01-02：dsh 以 Tier 2 准入（Q1 2027 评审）。** 既定的「1.0 时 Tier 3 → Tier 2」触发器被超越：1.0 门槛本为防范预发布波动而设，但生态规模已压过它——**304,068★**（2027-01-02 核实；2026-12-03 评审时为 290.5K）、MIT、每日推送，且第三方生态成形：`awesome-dsh-plugin`（27.4K★）、`dataelement/dsh-desktop`（19.4K★，第三方桌面版）、`dsh-tauri/deepseek-harness-desktop`（3.8K★）。无稳定版的告诫如实保留：最新为 dsh-v0.4.1-alpha.2（2027-01-01），此前 v0.4.0-rc.1/rc.2（12-26/29）、v0.3.0-rc.5（12-23）——发布列车已加速至近乎每日。仓库已换组织：hermes/deepseek-harness → **deepseek-ai/deepseek-harness**（旧 URL 404）。本节自 2026 年 10 月起持续维护，准入是对既有覆盖的正式化而非新增。下方 2026 年 10 月刷新保留存档。
 
 > **2026 年 10 月刷新**：Pi 越过 8 月评估观察的两道门槛——**v1.0.0 于 2026-10-01 发布**（本文件既定的晋升触发器，参照 dsh「1.0 时 Tier 3 → Tier 2」规则），随后 5 天内 v1.0.1–1.0.4、每日推送；星标 **93.0K → 112.9K**（约 7 周 +19.9K）、fork 14.3K，下游生态成形（`awesome-pi-agent` 1.1K★、`pi-book` 336★、OpenPipal 可视化客户端、Java 移植、中文源码深读）。据 [governance.zh-CN.md §7](../docs/governance.zh-CN.md)，Pi 现列为 **Q4 评审（约 2026-10-13）Tier-1 晋升候选**，与 LangBot 竞争 Tier-1 席位（kimi-cli 归档已于 2026-12-03 执行）——悬而未决的问题是：TUI + coding-agent CLI 是否已越过完整平台门槛，还是仍属 harness 形态（Tier 2）。八月快照保留于英文版以存档。
 
@@ -90,6 +93,32 @@ Omnigent 是开源 **meta-harness**：公共编排层位于各编程 agent harne
 ### 对 AllClaws 的意义
 
 Omnigent 是上文各 harness 的编排极补充：dsh 形式化「harness 是什么」，Pi 打磨单个 harness，Omnigent 在所有 harness 之上抽象。它直接佐证协议分层论——harness 调用正在成为独立协议层，正如 MCP 之于工具。其「边界是编排层关切」的立场，与 dsh（沙箱缝隙内置）和 Pi（无权限系统）构成护栏三角。观察点：harness 厂商与适配层的合作或对抗。
+
+---
+
+## ChatDev — 2027 年 1 月新增
+
+**仓库**：[OpenBMB/ChatDev](https://github.com/OpenBMB/ChatDev) · Python · Apache-2.0 · **35,020★**（2027-01-02 核实；创建于 2023-08-28）
+
+**哲学**：*「虚拟软件公司：遵循标准操作流程的角色扮演代理。」* 可靠性押注在流程纪律——用固定的 SOP 角色链替代自由协作。
+
+> **2027-01-02：以 Tier 2 准入（Q1 2027 评审）。** 了结 2026 年 8 月的候选资格——Q4 2026 预承诺原文为「Q1：agent_harnesses.md 章节落笔，或放弃」，期限以落笔兑现。休眠状态如实记录：存活但缓慢——最后实质性提交 2026-10-30（PR #701，websocket 所有权修复），2026-11-06 推送，最后发布 v2.2.0（2026-03-23，已 9 个多月），137 个开放 issue。
+
+### 概述
+
+ChatDev 是中国 SOP 类别代表：将软件开发建模为一家虚拟公司——CEO、CTO、程序员、评审、测试等角色——由标准操作流程驱动。MetaGPT（同一模式）现为休眠的 Tier-2，ChatDev 是 SOP 双子中仍在呼吸的一半。
+
+### 架构要点
+
+- **入口**：`run.py` CLI——一句任务描述进去，一个生成的软件项目出来（默认与公司配置在 `CompanyConfig/` 下）
+- **模式**：双代理聊天链——每个 SOP 阶段是一次 instructor/implementer 对话，串接成公司角色序列
+- **开发环路**：沟通链 + 版本控制（Git 集成）+ 基于 Docker 的生成代码执行环境
+- **MCP 状态**：无文档记录——ChatDev 早于 MCP；工具内建于角色，而非插件接入
+- **部署**：本地 CLI（Docker 支撑），附可视化 web 应用观察「公司」运转
+
+### 对 AllClaws 的意义
+
+ChatDev 与 MetaGPT 回答同一研究问题：结构化 SOP 角色层级能把多代理工作带多远，又在哪里断裂（上游决策无法中途修正）。作为 SOP 双子中仍在维护的一半，它锚定 Tier 2 中的中国 SOP 类别，休眠告诫继续留档。核实数据点：35,020★，Apache-2.0，创建于 2023-08-28（核实日期 2027-01-02）。
 
 ---
 
@@ -389,5 +418,5 @@ claw-code 是 "Claude Code agent harness 架构的 clean-room 重写" —— 表
 
 ---
 
-*最后更新：2026 年 8 月 18 日*
+*最后更新：2027 年 1 月 2 日*
 *属于：AllClaws 个人 AI 代理生态系统研究*

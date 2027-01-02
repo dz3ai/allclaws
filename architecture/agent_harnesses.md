@@ -26,15 +26,16 @@ Agent harnesses sit **below** agent platforms in the stack:
 └─────────────────────────────────────────────────────────────┘
 ```
 
-**Tracked Ecosystems:**
+**Tracked Ecosystems (9 sections; 8 counted — Pi retained as Tier-1 lineage):**
 - **UltraWorkers Toolchain** — Rust + Node.js autonomous development system
 - **Darwin Agent HarnessX** — Python agent harness foundry with composable processors and evolution engine
 - **OmniCoreAgent** — Python production agent harness with MCP, memory, subagents, REST serving
 - **Harmonist** — Python portable multi-agent orchestration with mechanical protocol enforcement
 - **SIA** — Python self-improving AI framework with harness + weight co-improvement
-- **DeepSeek Harness (dsh)** — TypeScript plugin-tree harness from DeepSeek, built on Cordis composition (added August 2026)
+- **DeepSeek Harness (dsh)** — TypeScript plugin-tree harness from DeepSeek, built on Cordis composition (added August 2026; **admitted to Tier 2 on 2027-01-02**)
 - **Pi** — TypeScript self-extensible coding-agent harness from Earendil Works (added August 2026; **promoted to Tier-1 platform #31 on 2026-12-19** — full entry in platform_comparison.md)
 - **Omnigent** — Python meta-harness orchestrating Claude Code, Codex, Cursor, Pi, OpenCode, Goose and custom agents behind one policy/collaboration layer (added December 2026)
+- **ChatDev** — Python multi-agent SOP role-play framework from OpenBMB: the "virtual software company" pattern (added January 2027; **Tier 2 — admitted 2027-01-02**)
 
 ---
 
@@ -512,14 +513,16 @@ SIA is the open-source counterpart to HarnessX's co-evolution research. While Ha
 
 ## DeepSeek Harness (dsh)
 
-**Repository:** [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)
+**Repository:** [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) — moved from hermes/deepseek-harness (org transfer; old URL now 404s)
 **Language:** TypeScript (pnpm monorepo) + Python SDK
 **License:** MIT
-**Stars:** ~244.5K (as of October 6, 2026; ~158.8K at the August 17 evaluation)
+**Stars:** 304,068 (verified 2027-01-02; 290.5K at the December 3 review; ~244.5K on October 6, 2026)
 **Created:** August 13, 2026
-**Version:** v0.2.1-alpha.1 (2026-10-03) — still prerelease-only; no stable release, breaking changes expected
+**Version:** dsh-v0.4.1-alpha.2 (2027-01-01) — still prerelease-only: v0.4.0-rc.1/rc.2 (Dec 26/29), v0.3.0-rc.5 (Dec 23); the release train has accelerated to near-daily
 
 **Philosophy:** *"Everything is a Plugin."*
+
+> **2027-01-02: ADMITTED to Tier 2 (Q1 2027 review).** The pre-committed "Tier 3 → Tier 2 on 1.0" trigger is superseded: the 1.0 gate was written to guard against prerelease volatility, but ecosystem scale now outweighs it — **304,068★** (2027-01-02; 290.5K at the December 3 review), MIT, pushed daily, and a third-party ecosystem has materialized: `awesome-dsh-plugin` (27.4K★), `dataelement/dsh-desktop` (19.4K★, third-party desktop), `dsh-tauri/deepseek-harness-desktop` (3.8K★). The no-stable-release caveat stands honestly: latest is dsh-v0.4.1-alpha.2 (2027-01-01) after v0.4.0-rc.1/rc.2 (Dec 26/29) and v0.3.0-rc.5 (Dec 23) — the release train has accelerated to near-daily. The repository has moved org: hermes/deepseek-harness → **deepseek-ai/deepseek-harness** (old URL 404s). This section has been maintained since October 2026, so admission formalizes existing coverage rather than adding new. October 2026 refresh retained below for provenance.
 
 > **October 2026 refresh:** seven weeks post-launch, dsh stands at **244.5K★ / 29.3K forks** (+85.7K★ since the Aug 17 evaluation), but the 1.0 bar remains unmet — every release is still a prerelease, the train running v0.1.3-alpha (Sep 4) → v0.1.7-rc.2 (Sep 24) → **v0.2.0-rc.1/rc.2** (Sep 28/29) → v0.2.1-alpha.1 (Oct 3). Two architecturally significant moves in the window: **(1)** an experimental **Claude Code Mods bridge** (Oct 2–3) — the first direct compatibility layer between rival harness ecosystems, staged explicitly as a validation that the Mods API is roughly a subset of dsh plugin capabilities; **(2)** a **"let the Agent create a plugin"** entry in plugin management — dsh adopting the self-extension that is Pi's core thesis, i.e. the two harness candidates are converging. v0.2.0 also dogfooded the plugin model (automation tasks moved to an optional plugin package), added a Windows-sandbox permission-diagnostics skill and verify-side-effects-before-retry tool-scheduling semantics. Governance: remains **Tier 3 pending 1.0**; these data go to the Q4 review (~2026-10-13). August snapshot retained below for provenance.
 
@@ -544,7 +547,7 @@ DeepSeek Harness is the first first-party agent harness from a frontier model ve
 
 ### Relevance to AllClaws
 
-dsh is the strongest evidence yet for harness engineering as a distinct discipline: a frontier model vendor concluded that the harness layer — not the model — is where product differentiation lives. Its "everything is a plugin" composition algebra operationalizes the substitution property HarnessX theorized (typed, independently replaceable processors). The rc status makes it a MONITOR-tier candidate under Q4-7: architecturally essential, version-wise premature. Its event-waterfall design (mandatory `next()` delegation) is the most formal interception seam in any tracked or candidate harness.
+dsh is the strongest evidence yet for harness engineering as a distinct discipline: a frontier model vendor concluded that the harness layer — not the model — is where product differentiation lives. Its "everything is a plugin" composition algebra operationalizes the substitution property HarnessX theorized (typed, independently replaceable processors). The rc status made it a MONITOR-tier candidate under Q4-7: architecturally essential, version-wise premature (superseded 2027-01-02: admitted to Tier 2 on ecosystem scale — see the status note above). Its event-waterfall design (mandatory `next()` delegation) is the most formal interception seam in any tracked or candidate harness.
 
 ---
 
@@ -620,6 +623,36 @@ Per the upstream README (deeper source read deferred to the next harness refresh
 ### Relevance to AllClaws
 
 Omnigent is the orchestration-pole complement to the harnesses tracked above: dsh formalizes what a harness *is*, Pi perfects *one* harness, Omnigent abstracts across *all* of them. It is direct evidence for the protocol-layering thesis — harness invocation is becoming its own protocol layer, exactly as MCP did for tools. Its "boundaries are an orchestration concern" stance completes the guardrail triangle with dsh (sandbox seam in-bundle) and Pi (no permission system). Watch item: whether harness vendors cooperate with or resist the adapter layer.
+
+---
+
+## ChatDev
+
+**Repository:** [OpenBMB/ChatDev](https://github.com/OpenBMB/ChatDev)
+**Language:** Python
+**License:** Apache-2.0
+**Stars:** 35,020 (verified 2027-01-02)
+**Created:** August 28, 2023
+
+**Philosophy:** *"A virtual software company: role-playing agents that follow standardized operating procedures."* The reliability bet is process discipline — a fixed SOP role chain stands in for free-form agent collaboration.
+
+> **2027-01-02: ADMITTED to Tier 2 (Q1 2027 review).** Closes the August 2026 candidacy — the Q4 2026 pre-commitment read "Q1: agent_harnesses.md section written, or dropped," and the deadline is met by writing. Dormancy kept honestly on the record: alive but slow — last substantive commit 2026-10-30 (PR #701, websocket ownership fix), pushed 2026-11-06, last release v2.2.0 (2026-03-23, 9+ months old), 137 open issues.
+
+### Overview
+
+ChatDev is the China-SOP category representative: a multi-agent framework that models software development as a virtual company — CEO, CTO, programmer, reviewer, tester roles — driven by standardized operating procedures. With MetaGPT (the same pattern) now a dormant Tier-2, ChatDev is the SOP pair's living half.
+
+### Architecture
+
+- **Entry point:** `run.py` CLI — a one-line task description in, a generated software project out (default + company configuration under `CompanyConfig/`)
+- **Pattern:** dual-agent chat chain — each SOP phase runs as an instructor/implementer exchange, chained into the company role sequence
+- **Dev loop:** communication chain + version control (Git integration) + a Docker-based execution environment for generated code
+- **MCP status:** none documented — ChatDev predates MCP; tooling is baked into roles rather than plugged in
+- **Deployment:** local CLI (Docker-backed), with a visualizer web app for watching the company work
+
+### Relevance to AllClaws
+
+ChatDev informs the same research question as MetaGPT: how far structured SOP role hierarchies carry multi-agent work, and where they break (no mid-stream correction of upstream decisions). As the still-maintained half of the SOP pair, it anchors the China-SOP category in Tier 2 while the dormancy caveat stays on record. Verified data point: 35,020★, Apache-2.0, created 2023-08-28 (check date 2027-01-02).
 
 ---
 
@@ -855,5 +888,5 @@ New harness ecosystems may be added based on:
 
 ---
 
-*Last updated: December 15, 2026*
+*Last updated: January 2, 2027*
 *Part of: AllClaws Personal AI Agent Ecosystem Research*
