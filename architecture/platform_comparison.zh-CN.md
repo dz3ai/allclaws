@@ -1,20 +1,20 @@
-# 统一平台比较：全部 29 个 AI 代理平台
+# 统一平台比较：全部 30 个 AI 代理平台
 
 **[English](platform_comparison.md)** | 中文
 
-> AllClaws 跟踪的全部 29 个 Tier-1 平台的标准化架构比较 — 9 个 claw 生态平台、15 个外部框架、4 个 CLI 编程代理和 1 个个人 AI harness 平台。2027 年 1 月更新（计数已与 Q1 2027 治理评审对账：OpenFang 归档 §5.0、ClawTeam 降级为 Tier 2）。
+> AllClaws 跟踪的全部 30 个 Tier-1 平台的标准化架构比较 — 9 个 claw 生态平台、15 个外部框架、5 个 CLI 编程代理和 1 个个人 AI harness 平台。2027 年 1 月更新（计数已与 Q1 2027 治理评审及 opencode 同日非周期准入对账：OpenFang 归档 §5.0、ClawTeam 降级为 Tier 2、opencode 准入 #32）。
 
 ---
 
 ## 概述
 
-本文档以标准化格式并排比较 AllClaws 研究项目跟踪的全部 29 个 AI 代理平台的架构。每个平台条目遵循统一格式，涵盖分类、设计原则、核心架构和架构图（如有）。
+本文档以标准化格式并排比较 AllClaws 研究项目跟踪的全部 30 个 AI 代理平台的架构。每个平台条目遵循统一格式，涵盖分类、设计原则、核心架构和架构图（如有）。
 
-29 个平台分为四组：
+30 个平台分为四组：
 
 - **Claw 生态（10 个）：** 起源于 Claw/OpenClaw 生态或与之紧密关联的平台。
 - **外部框架（16 个）：** 用于生态比较的行业参考框架。
-- **CLI 编程代理（4 个）：** 基于终端的 AI 编程助手（aider、copilot-cli、codex、pi）。
+- **CLI 编程代理（5 个）：** 基于终端的 AI 编程助手（aider、copilot-cli、codex、pi、opencode）。
 - **个人 AI Harness（1 个）：** 桌面原生个人代理 harness（openhuman）。
 
 ### 关键跨平台模式（2026 年 8 月）
@@ -1246,7 +1246,7 @@ graph TB
 - **安全：** 沙箱浏览器上下文；可选隐身代理；profile 隔离
 - **测试：** pytest + pre-commit
 
-## 第三部分：CLI 编程代理（4 个平台）
+## 第三部分：CLI 编程代理（5 个平台）
 
 ---
 
@@ -1447,6 +1447,61 @@ graph TD
 
 ---
 
+## OpenCode
+
+**分类：** Rust + TypeScript | ~238.9K stars | 个人力量倍增器
+**仓库：** [github.com/anomalyco/opencode](https://github.com/anomalyco/opencode)（sst/opencode 重定向至此——组织更名，2027-01-02 注记；与 Q4 扫描中 OpenHands 被漏掉是同一重命名模式）
+**版本：** v2.7.0（`0bca64a0`，2027 年 1 月准入修订点，tag 精确）
+**状态：** 活跃（2025-04-30 创建；每日推送；v2.7.0 于 2026-12-29 发布；Tier-1 平台 #32，2027-01-02 非周期准入，子模块钉在 `dev` 分支 v2.7.0）
+
+### 概述
+
+OpenCode 是「开源 AI 编程代理」——供应商无关的编程代理，采用客户端-服务器架构：TUI 与 CLI 前端运行在本地服务器运行时之上，可经 `@opencode/cli`（npm、brew、pacman、mise、nix 或 opencode.ai 安装脚本）安装。开箱即带两个内置代理（全权限的 **build**；只读的 **plan**，拒绝文件编辑且执行 bash 前请求许可）和一个用于复杂搜索与多步任务的 **general** 子代理（`@general`），桌面应用处于 beta。仓库是一个 TypeScript 应用，同时并行运行着第二条 Rust CLI 发布线（`cli-rs-v0.1.0-preview.12`，2027-01-01）——CLI 的 Rust 重写明显进行中（跟踪代码 Rust ~65 MB 对 TypeScript ~44 MB）。文档见 opencode.ai。
+
+### 关键原则
+
+- 客户端-服务器架构 — TUI/CLI/桌面等多个界面共用同一个本地代理服务器
+- 供应商无关 — 可接任意 LLM 提供商，不与单一厂商模型耦合
+- 配置驱动的扩展性 — MCP server 定义在 `opencode.json(c)`（`mcp.servers`）或经 `opencode mcp add` 添加；工具、提示词与资源暴露给代理（默认经 Code Mode）
+- 内置代理模式 — 全权限 build 对只读 plan，`Tab` 键切换；plan 模式下破坏性操作先请求许可
+- 开源内核 — MIT 许可；自托管本地运行时，无厂商锁定
+
+### 核心架构
+
+- **语言：** TypeScript（服务器/TUI/CLI），Rust CLI 增长中（`cli-rs` 预览版；跟踪代码 Rust ~65 MB 对 TypeScript ~44 MB）
+- **入口点：** `opencode` CLI/TUI（`opencode mcp add|list|auth` 子命令；桌面应用 beta）
+- **架构模式：** 编程代理（客户端-服务器，供应商无关）
+- **关键模块：** 代理服务器运行时、TUI 客户端、CLI、提供商层、配置系统（`opencode.json(c)`，schema 见 opencode.ai/config.json）、MCP 客户端集成、桌面应用（`packages/desktop`，beta）
+- **MCP 状态：** 适配器 — 面向配置定义 server 的 MCP 客户端（`mcp.servers` / `opencode mcp add`）；本地 stdio + 远程 Streamable HTTP 传输、OAuth（PKCE、CIMD、DCR）且凭据存于项目配置之外、协议版本探测（2026-07-28 修订版，旧版回退）、跨目录共享连接；无文档化的 MCP server 模式（证据：opencode.ai/docs/mcp-servers，项目官方文档）
+- **部署：** 本地（安装脚本 `curl … | bash`、npm `@opencode/cli`、brew/pacman/mise/nix；桌面应用 beta）
+- **LLM 支持：** 供应商无关（多提供商）
+- **内存：** 基于会话
+- **数据库：** 未指定
+- **安全性：** 代理权限模式（plan 拒绝编辑且执行 bash 前请求许可；build 为全权限）；MCP OAuth 凭据存储在项目配置之外
+- **测试：** 未指定
+
+### 架构图
+
+```mermaid
+graph TD
+    A[入口：opencode CLI] --> B[本地服务器运行时]
+    B --> C[TUI 客户端]
+    B --> D[桌面应用 Beta]
+    B --> E[代理模式：build / plan / general]
+    E --> F[提供商层：任意 LLM]
+    E --> G[工具执行]
+    E --> H[MCP 客户端：mcp.servers]
+    H --> I[本地 stdio Server]
+    H --> J[远程 HTTP Server + OAuth]
+    A --> K[会话存储]
+```
+
+### 准入注记（2027-01-02）
+
+作为 Tier-1 平台 #32 准入（用户裁决的非周期准入——CLI 编程代理类目形态核查：TUI + 编程代理 CLI）。子模块钉在 v2.7.0（`0bca64a0`，分支 `dev`），路径 `coding-agents/cli-agents/opencode`。所有者日常与 pi、dsh 并用。
+
+---
+
 ## 第四部分：个人 AI Harness（1 个平台）
 
 ---
@@ -1529,6 +1584,7 @@ graph TD
 | kimi-code | TypeScript | 个人力量倍增器 | ~1.4K |
 | codex | Rust | 个人力量倍增器 | ~86.9K |
 | pi | TypeScript | 个人力量倍增器 | ~127.7K |
+| opencode | Rust + TypeScript | 个人力量倍增器 | ~238.9K |
 | eliza | TypeScript | 个人/企业（混合） | ~18.7K |
 | agent-zero | Python | 个人力量倍增器 | ~18.3K |
 | praisonai | Python | 企业自动化 | ~8.4K |
@@ -1543,7 +1599,7 @@ graph TD
 | MCP 状态 | 平台 |
 |----------|------|
 | **原生** | Hermes-Agent, AgentScope, OpenWorker, openhuman |
-| **适配器** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), kimi-code, eliza, rocketride-server, copilot-cli, codex, pi, praisonai |
+| **适配器** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), kimi-code, eliza, rocketride-server, copilot-cli, codex, pi, opencode, praisonai |
 | **抵制** | NanoClaw |
 | **MCP server** | browser-use |
 | **无（可选桥接）** | Nanobot |
@@ -1568,6 +1624,7 @@ graph TD
 | **基于插件的框架** | kimi-code |
 | **终端代理（沙箱）** | codex |
 | **编程代理 CLI（自扩展，TUI）** | pi |
+| **编程代理（客户端-服务器，供应商无关）** | opencode |
 | **基于插件的代理 OS（monorepo）** | eliza |
 | **桌面原生（人在环路）** | OpenWorker |
 | **桌面 AI harness（MCP 优先）** | openhuman |
@@ -1615,6 +1672,7 @@ graph TD
 | kimi-code | 跨平台 | 未指定 | 未指定 |
 | codex | 本地 CLI（二进制） | 无 | 沙箱执行 |
 | pi | 本地（安装器 / npm；Node 22.19+） | 无（会话文件） | 无（隔离外置） |
+| opencode | 本地（安装脚本 / npm；桌面应用 beta） | 未指定 | 未指定 |
 | eliza | 多平台（跨平台） | 未指定 | 未指定 |
 | agent-zero | 本地 + Docker | 未指定 | Docker（工具隔离） |
 | praisonai | 混合（本地 + 云端） | RAG 向量存储 | 未指定 |
@@ -1624,7 +1682,7 @@ graph TD
 | Qwen-Agent | 混合（本地 + 云） | 未指定 | 未指定 |
 | browser-use | 本地 / 云沙箱 | 无（云端持久化） | Chromium 沙箱 |
 
-### 完整 31 平台比较表
+### 完整 30 平台比较表
 
 | 平台 | 语言 | Stars | MCP | 架构 | 部署 | 领域 |
 |------|------|-------|-----|------|------|------|
@@ -1649,6 +1707,7 @@ graph TD
 | kimi-code | TypeScript | ~1.4K | 适配器 | 基于插件的框架 | 跨平台 | 个人 |
 | codex | Rust | ~86.9K | 适配器 | 终端代理（沙箱） | 本地二进制 | 个人 |
 | pi | TypeScript | ~127.7K | 适配器 | 编程代理 CLI（自扩展，TUI） | 本地（安装器/npm） | 个人 |
+| opencode | Rust + TypeScript | ~238.9K | 适配器 | 编程代理（客户端-服务器，供应商无关） | 本地（安装脚本/npm） | 个人 |
 | eliza | TypeScript | ~18.7K | 适配器 | 插件代理 OS | 多平台 | 个人/企业 |
 | agent-zero | Python | ~18.3K | N/A | 单代理自主 | 本地 + Docker | 个人 |
 | praisonai | Python | ~8.4K | 适配器 | 多代理劳动力 | 混合 | 企业 |
@@ -1686,5 +1745,5 @@ graph TD
 ---
 
 *最后更新：2027 年 1 月*
-*跟踪平台：29 个（9 个 claw 生态 + 15 个外部框架 + 4 个 CLI 编程代理 + 1 个个人 AI harness）*
+*跟踪平台：30 个（9 个 claw 生态 + 15 个外部框架 + 5 个 CLI 编程代理 + 1 个个人 AI harness）*
 *所属：AllClaws 个人 AI 代理生态系统研究*

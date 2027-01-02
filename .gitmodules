@@ -84,3 +84,7 @@
 	path = coding-agents/cli-agents/pi
 	url = https://github.com/earendil-works/pi
 	branch = main
+[submodule "coding-agents/cli-agents/opencode"]
+	path = coding-agents/cli-agents/opencode
+	url = https://github.com/anomalyco/opencode.git
+	branch = dev

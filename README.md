@@ -6,23 +6,23 @@
 
 ## 🎯 Mission
 
-AllClaws conducts independent research on AI agent architectures and deployment models, with emphasis on understanding the emerging distinction between **personal-force-multiplier** and **enterprise-automation** paradigms. We track 29 platforms across both claw ecosystem and external frameworks to provide objective analysis of real capabilities versus marketing claims.
+AllClaws conducts independent research on AI agent architectures and deployment models, with emphasis on understanding the emerging distinction between **personal-force-multiplier** and **enterprise-automation** paradigms. We track 30 platforms across both claw ecosystem and external frameworks to provide objective analysis of real capabilities versus marketing claims.
 
 **Full Mission:** [docs/MISSION.md](docs/MISSION.md)
 
 ## 🗂️ What We Track
 
-**29 Tier-1 platforms** in four categories (plus 8 harness ecosystems; Tier-2 sections: MetaGPT, ChatDev, Mem0, LangBot, ClawTeam — see [governance](docs/governance.md)):
+**30 Tier-1 platforms** in four categories (plus 8 harness ecosystems; Tier-2 sections: MetaGPT, ChatDev, Mem0, LangBot, ClawTeam — see [governance](docs/governance.md)):
 
 **Claw Ecosystem (9):** OpenClaw, GoClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
 
 **External Frameworks (15):** SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, kimi-code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, Qwen-Agent, browser-use
 
-**CLI Coding Agents (4):** aider, copilot-cli, codex, pi
+**CLI Coding Agents (5):** aider, copilot-cli, codex, pi, opencode
 
 **Human Digital Twin (1):** openhuman
 
-Platform URLs are listed in [architecture/platform_comparison.md](architecture/platform_comparison.md) — the canonical comparison covering all 29 platforms (archived and demoted platforms are kept in its historical appendix) (EN + ZH).
+Platform URLs are listed in [architecture/platform_comparison.md](architecture/platform_comparison.md) — the canonical comparison covering all 30 platforms (archived and demoted platforms are kept in its historical appendix) (EN + ZH).
 
 ## 🔥 Key Insights
 
@@ -124,7 +124,7 @@ This is an active research project. Contributions welcome in:
 ## 🔗 Related Projects
 
 - **Sibling repo**: [dz3ai/coder_arena](https://github.com/dz3ai/coder_arena) — AI coding agent submodules (coding agents only, no blog)
-- All 29 platform URLs: [architecture/platform_comparison.md](architecture/platform_comparison.md)
+- All 30 platform URLs: [architecture/platform_comparison.md](architecture/platform_comparison.md)
 - Research reports index: [docs/reports/](docs/reports/)
 
 ## 📞 Contact & Discussion

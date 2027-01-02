@@ -30,10 +30,10 @@ A world where AI agent platforms are understood by their actual capabilities, no
 
 ### Scope
 
-**29 Platforms + 8 Agent Harness Ecosystems Tracked:**
+**30 Platforms + 8 Agent Harness Ecosystems Tracked:**
 - **Claw Ecosystem (9):** OpenClaw, GoClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
 - **External Frameworks (15):** SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, Kimi Code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, Qwen-Agent, browser-use
-- **CLI Coding Agents (4):** aider, copilot-cli, codex, pi
+- **CLI Coding Agents (5):** aider, copilot-cli, codex, pi, opencode
 - **Personal AI Harness (1):** openhuman (tinyhumansai; local-first desktop harness — reclassified from the earlier "Human Digital Twin" label in the December 2026 audit)
 - **Agent Harnesses & Toolchains (8):** UltraWorkers (claw-code, oh-my-codex, clawhip, oh-my-openagent), HarnessX (Darwin Agent), OmniCoreAgent, Harmonist (GammaLab), SIA (hexo-ai), DeepSeek Harness (dsh), Omnigent, ChatDev (pi graduated to Tier-1 platform #31 on 2026-12-19; lineage section retained in agent_harnesses.md)
 

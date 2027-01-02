@@ -1,8 +1,8 @@
-# Unified Platform Comparison: All 29 AI Agent Platforms
+# Unified Platform Comparison: All 30 AI Agent Platforms
 
 **[中文](platform_comparison.zh-CN.md)** | English
 
-> Standardized architecture comparison across all 29 Tier-1 platforms tracked by AllClaws — 9 claw ecosystem platforms, 15 external frameworks, 4 CLI coding agents, and 1 personal AI harness platform. Updated January 2027 (counts reconciled to the Q1 2027 governance review: OpenFang archived §5.0, ClawTeam demoted to Tier 2).
+> Standardized architecture comparison across all 30 Tier-1 platforms tracked by AllClaws — 9 claw ecosystem platforms, 15 external frameworks, 5 CLI coding agents, and 1 personal AI harness platform. Updated January 2027 (counts reconciled to the Q1 2027 governance review and opencode's same-day off-cycle admission: OpenFang archived §5.0, ClawTeam demoted to Tier 2, opencode admitted #32).
 
 ---
 
@@ -10,11 +10,11 @@
 
 This document provides a standardized, side-by-side architecture comparison of all 29 AI agent platforms tracked by the AllClaws research project. Each platform entry follows a uniform format covering classification, design principles, core architecture, and an architecture diagram (where available).
 
-The 29 platforms divide into four groups:
+The 30 platforms divide into four groups:
 
 - **Claw Ecosystem (10):** Platforms originating within or closely associated with the Claw/OpenClaw ecosystem.
 - **External Frameworks (16):** Industry-reference frameworks tracked for ecosystem comparison.
-- **CLI Coding Agents (4):** AI-powered terminal-based coding assistants (aider, copilot-cli, codex, pi).
+- **CLI Coding Agents (5):** AI-powered terminal-based coding assistants (aider, copilot-cli, codex, pi, opencode).
 - **Personal AI Harness (1):** Desktop-native personal agent harness (openhuman).
 
 ### Key Cross-Cutting Patterns (August 2026)
@@ -1255,7 +1255,7 @@ graph TD
     B --> K[Done / final answer]
 ```
 
-## Part 3: CLI Coding Agents (4 Platforms)
+## Part 3: CLI Coding Agents (5 Platforms)
 
 ---
 
@@ -1429,6 +1429,61 @@ Admitted as Tier-1 platform #31 (governance §7: form check passed — TUI + cod
 
 ---
 
+## OpenCode
+
+**Classification:** Rust + TypeScript | ~238.9K stars | Personal-Force-Multiplier
+**Repository:** [github.com/anomalyco/opencode](https://github.com/anomalyco/opencode) (sst/opencode redirects here — org rename, noted 2027-01-02; the same rename pattern that hid OpenHands from the Q4 sweep)
+**Version:** v2.7.0 (`0bca64a0`, tag-exact at the January 2027 admission pin)
+**Status:** Active (created 2025-04-30; pushed daily; v2.7.0 shipped 2026-12-29; Tier-1 platform #32, admitted off-cycle 2027-01-02, pinned v2.7.0 on `dev`)
+
+### Overview
+
+OpenCode is "the open source AI coding agent" — a provider-agnostic coding agent with a client-server architecture: a TUI and CLI front end over a local server runtime, installable via `@opencode/cli` (npm, brew, pacman, mise, nix, or the opencode.ai install script). Two built-in agents ship out of the box (full-access **build**; read-only **plan**, which denies file edits and asks permission before running bash) plus a **general** subagent for complex searches and multistep tasks (`@general`), and a desktop application is in beta. The repository is a TypeScript application with a second Rust CLI release train running in parallel (`cli-rs-v0.1.0-preview.12`, 2027-01-01) — a Rust rewrite of the CLI is visibly in progress (Rust ~65 MB vs TypeScript ~44 MB of tracked code). Docs at opencode.ai.
+
+### Key Principles
+
+- Client-server architecture — TUI/CLI/desktop surfaces over one local agent server
+- Provider-agnostic — works with any LLM provider rather than coupling to one vendor's models
+- Config-driven extensibility — MCP servers defined in `opencode.json(c)` (`mcp.servers`) or added via `opencode mcp add`; tools, prompts, and resources surface to the agent (through Code Mode by default)
+- Built-in agent modes — full-access build vs read-only plan, switchable with `Tab`; permission prompts before destructive actions in plan mode
+- Open source core — MIT-licensed; self-hosted local runtime, no vendor lock-in
+
+### Core Architecture
+
+- **Language:** TypeScript (server/TUI/CLI) with a growing Rust CLI (`cli-rs` preview releases; Rust ~65 MB vs TypeScript ~44 MB of tracked code)
+- **Entry Point:** `opencode` CLI/TUI (`opencode mcp add|list|auth` subcommands; desktop app beta)
+- **Architecture Pattern:** Coding agent (client-server, provider-agnostic)
+- **Key Modules:** Agent server runtime, TUI client, CLI, provider layer, config system (`opencode.json(c)`, schema at opencode.ai/config.json), MCP client integration, desktop app (`packages/desktop`, beta)
+- **MCP Status:** Adapter — MCP client for config-defined servers (`mcp.servers` / `opencode mcp add`); local stdio + remote Streamable HTTP transports, OAuth (PKCE, CIMD, DCR) with credentials stored outside project config, protocol-version probing (2026-07-28 revision with legacy fallback), shared cross-directory connections; no documented MCP server mode (evidence: opencode.ai/docs/mcp-servers, the project's own docs)
+- **Deployment:** Local (install script `curl … | bash`, npm `@opencode/cli`, brew/pacman/mise/nix; desktop app beta)
+- **LLM Support:** Provider-agnostic (multi-provider)
+- **Memory:** Session-based
+- **Database:** Not specified
+- **Security:** Agent permission modes (plan denies edits and prompts before bash; build is full-access); MCP OAuth credentials stored outside project configuration
+- **Testing:** Not specified
+
+### Architecture Diagram
+
+```mermaid
+graph TD
+    A[CLI Entry: opencode] --> B[Local Server Runtime]
+    B --> C[TUI Client]
+    B --> D[Desktop App Beta]
+    B --> E[Agent Modes: build / plan / general]
+    E --> F[Provider Layer: any LLM]
+    E --> G[Tool Execution]
+    E --> H[MCP Client: mcp.servers]
+    H --> I[Local stdio Servers]
+    H --> J[Remote HTTP Servers + OAuth]
+    A --> K[Session Storage]
+```
+
+### Admission Notes (2027-01-02)
+
+Admitted as Tier-1 platform #32 (off-cycle admission by user ruling — CLI Coding Agents category form check: TUI + coding-agent CLI). Submodule pinned to v2.7.0 (`0bca64a0`, branch `dev`) at `coding-agents/cli-agents/opencode`. The owner uses it daily alongside pi and dsh.
+
+---
+
 ## Part 4: Personal AI Harness (1 Platform)
 
 ---
@@ -1511,6 +1566,7 @@ graph TD
 | kimi-code | TypeScript | Personal-Force-Multiplier | ~1.4K |
 | codex | Rust | Personal-Force-Multiplier | ~86.9K |
 | pi | TypeScript | Personal-Force-Multiplier | ~127.7K |
+| opencode | Rust + TypeScript | Personal-Force-Multiplier | ~238.9K |
 | eliza | TypeScript | Personal/Enterprise (Hybrid) | ~18.7K |
 | agent-zero | Python | Personal-Force-Multiplier | ~18.3K |
 | praisonai | Python | Enterprise-Automation | ~8.4K |
@@ -1525,7 +1581,7 @@ graph TD
 | MCP Status | Platforms |
 |------------|-----------|
 | **Native** | Hermes-Agent, AgentScope, OpenWorker, openhuman |
-| **Adapter** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), kimi-code, eliza, rocketride-server, copilot-cli, codex, pi, praisonai |
+| **Adapter** | OpenClaw, GoClaw, IronClaw, ZeroClaw, HiClaw (AgentTeams), kimi-code, eliza, rocketride-server, copilot-cli, codex, pi, opencode, praisonai |
 | **Resistant** | NanoClaw |
 | **MCP server** | browser-use |
 | **None (optional bridge)** | Nanobot |
@@ -1550,6 +1606,7 @@ graph TD
 | **Plugin-based framework** | kimi-code |
 | **Terminal agent (sandboxed)** | codex |
 | **Coding-agent CLI (self-extensible, TUI)** | pi |
+| **Coding agent (client-server, provider-agnostic)** | opencode |
 | **Plugin-based agent OS (monorepo)** | eliza |
 | **Desktop-native (human-in-loop)** | OpenWorker |
 | **Desktop AI harness (MCP-first)** | openhuman |
@@ -1597,6 +1654,7 @@ graph TD
 | kimi-code | Cross-platform | Not specified | Not specified |
 | codex | Local (single binary) | None | Sandboxed execution |
 | pi | Local (installer / npm; Node 22.19+) | None (session files) | None (isolation externalized) |
+| opencode | Local (install script / npm; desktop app beta) | Not specified | Not specified |
 | eliza | Multi-platform (cross-platform) | Not specified | Not specified |
 | agent-zero | Local + Docker | Not specified | Docker (tool isolation) |
 | praisonai | Hybrid (local + cloud) | RAG-backed vector store | Not specified |
@@ -1606,7 +1664,7 @@ graph TD
 | Qwen-Agent | Hybrid (local + cloud) | Not specified | Not specified |
 | browser-use | Local / Cloud sandbox | None (cloud persistence) | Chromium sandbox |
 
-### Full 31-Platform Comparison Table
+### Full 30-Platform Comparison Table
 
 | Platform | Language | Stars | MCP | Architecture | Deployment | Field |
 |----------|----------|-------|-----|-------------|------------|-------|
@@ -1631,6 +1689,7 @@ graph TD
 | kimi-code | TypeScript | ~1.4K | Adapter | Plugin-based framework | Cross-platform | Personal |
 | codex | Rust | ~86.9K | Adapter | Terminal agent (sandboxed) | Local binary | Personal |
 | pi | TypeScript | ~127.7K | Adapter | Coding-agent CLI (self-extensible, TUI) | Local (installer/npm) | Personal |
+| opencode | Rust + TypeScript | ~238.9K | Adapter | Coding agent (client-server, provider-agnostic) | Local (install script/npm) | Personal |
 | eliza | TypeScript | ~18.7K | Adapter | Plugin-based agent OS | Multi-platform | Personal/Enterprise |
 | agent-zero | Python | ~18.3K | N/A | Single-agent autonomous | Local + Docker | Personal |
 | praisonai | Python | ~8.4K | Adapter | Multi-agent Workforce | Hybrid | Enterprise |
@@ -1668,5 +1727,5 @@ Platforms leave the catalog under `docs/governance.md` §5 and are recorded here
 ---
 
 *Last updated: January 2027*
-*Platforms tracked: 29 (9 claw ecosystem + 15 external frameworks + 4 CLI coding agents + 1 personal AI harness)*
+*Platforms tracked: 30 (9 claw ecosystem + 15 external frameworks + 5 CLI coding agents + 1 personal AI harness)*
 *Part of: AllClaws Personal AI Agent Ecosystem Research*

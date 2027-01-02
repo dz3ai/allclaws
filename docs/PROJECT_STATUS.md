@@ -1,8 +1,9 @@
-# AllClaws 项目状态 — 2027-01-02（Q1 治理评审执行：OpenFang 归档、ClawTeam 降级、4 项 Tier-2 准入、OpenHands 移出；Q4 评审与 pi 准入章节见下文历史记录）
+# AllClaws 项目状态 — 2027-01-02（Q1 治理评审 + opencode #32 非周期准入执行；Q4 评审与 pi 准入章节见下文历史记录）
 
 ## 总览
 - 仓库: dz3ai/allclaws (GitHub)
-- 平台数: **29** (9 Claw + 15 External + 4 CLI + 1 Personal AI Harness)——Q1 2027 评审（2027-01-02）后：OpenFang 归档（§5.0）、ClawTeam 降级 Tier 2；另有 Tier 2 的 MetaGPT、ChatDev、Mem0、LangBot、ClawTeam 和 8 个 harness 生态（dsh、ChatDev 为 Q1 准入；Omnigent 12-15 进入，pi 12-19 毕业）
+- 平台数: **30** (9 Claw + 15 External + 5 CLI + 1 Personal AI Harness)——Q1 2027 评审（OpenFang 归档、ClawTeam 降级）后，同日 opencode 非周期准入为平台 #32（钉 v2.7.0）；另有 Tier 2 的 MetaGPT、ChatDev、Mem0、LangBot、ClawTeam 和 8 个 harness 生态
+- 周报追踪: pi 与 opencode 加入 `AGENT_PROJECTS`（6 → 8 个 git 项目）；dsh（Tier 2，无 submodule）走新增的 API 追踪段（`API_PROJECTS`）
 - 12 月其余动作: 候选扫描（12-15/16，Omnigent 准入 harness 生态；Heracles/Frona/OpenHands 入观察名单）+ 12-13 本地基线网格 33/70（详见 docs/reports/candidate-scan-2026-12.md 与 governance 变更日志）
 - 最近提交: `a658817` — governance Q1 2027: reconcile counts to 29 Tier-1 platforms (EN+ZH)
 - 分支: main

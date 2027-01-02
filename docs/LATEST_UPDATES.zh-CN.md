@@ -2,7 +2,7 @@
 
 English | **[中文](LATEST_UPDATES.zh-CN.md)**
 
-> 追踪 9 个 claw 生态平台、15 个外部框架、4 个 CLI 编程代理和 1 个个人 AI harness 平台的重大更新——Q1 2027 治理评审（OpenFang 归档 §5.0；ClawTeam 降级为 Tier 2）后共 29 个 Tier-1 平台，此前为 Q4 2026 评审及 pi 2026-12-19 准入（已归档与已降级的平台列于 [platform_comparison.md](../architecture/platform_comparison.md) 的历史附录）。2026 年 12 月与 11 月的平台动态与基准发现排在最前，其后是各平台的常设参考——已于 2026 年 12 月 13 日审计中更正（openhuman 重新分类、copilot-cli/codex 声明、MCP 对照表），此前自本页上一版（2026 年 8 月 20 日）以来未变动。
+> 追踪 9 个 claw 生态平台、15 个外部框架、5 个 CLI 编程代理和 1 个个人 AI harness 平台的重大更新——Q1 2027 治理评审及 opencode 同日非周期准入后共 30 个 Tier-1 平台，此前为 Q4 2026 评审及 pi 2026-12-19 准入（已归档与已降级的平台列于 [platform_comparison.md](../architecture/platform_comparison.md) 的历史附录）。2026 年 12 月与 11 月的平台动态与基准发现排在最前，其后是各平台的常设参考——已于 2026 年 12 月 13 日审计中更正（openhuman 重新分类、copilot-cli/codex 声明、MCP 对照表），此前自本页上一版（2026 年 8 月 20 日）以来未变动。
 
 ---
 
@@ -794,5 +794,5 @@ Rocketride 是由 nearai 为 near.ai 平台开发的基于 TypeScript 的代理�
  
 *最后更新：2027 年 1 月 2 日（Q1 2027 治理评审 + 12 月动态 + 12 月审计对常设参考节的更正）*
 *所属：AllClaws 个人 AI 代理生态系统研究*
-*跟踪平台：29 个（9 个 claw 生态 + 15 个外部框架 + 4 个 CLI 编程代理 + 1 个个人 AI harness）*
+*跟踪平台：30 个（9 个 claw 生态 + 15 个外部框架 + 5 个 CLI 编程代理 + 1 个个人 AI harness）*
 *下次更新：2027 年 1 月*

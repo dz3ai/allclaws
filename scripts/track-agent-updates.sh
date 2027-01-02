@@ -54,6 +54,14 @@ declare -A AGENT_PROJECTS=(
   ["goclaw"]="GoClaw - Go-based Agent"
   ["zeroclaw"]="ZeroClaw - Zero-dependency Agent"
   ["nanobot"]="Nanobot - Multi-agent Research"
+  ["pi"]="Pi - Extensible Coding Agent CLI (pi.dev)"
+  ["opencode"]="OpenCode - The Open Source Coding Agent (anomalyco/opencode)"
+)
+
+# API-tracked projects: no local submodule; tracked weekly via the GitHub API
+# (Tier-2 / docs-backed platforms that still deserve eyes — governance §2)
+declare -A API_PROJECTS=(
+  ["dsh"]="deepseek-ai/deepseek-harness - DeepSeek Harness (dsh, Tier 2)"
 )
 
 # CLI parsing
@@ -632,6 +640,77 @@ EOF
   log_success "Blog post created: $blog_file"
 }
 
+# API-tracked projects: query the GitHub API instead of local git
+# (used for platforms without a local submodule — see API_PROJECTS above)
+track_api_projects() {
+  local since_date=$1
+  [[ ${#API_PROJECTS[@]} -eq 0 ]] && return 0
+
+  if ! command -v gh >/dev/null 2>&1; then
+    log_warning "gh CLI not available; skipping API-tracked projects"
+    return 0
+  fi
+
+  log_info "Checking ${#API_PROJECTS[@]} API-tracked projects..."
+  mkdir -p "$REPORT_DIR"
+
+  for project in "${!API_PROJECTS[@]}"; do
+    local entry="${API_PROJECTS[$project]}"
+    local slug="${entry%% - *}"
+    local description="${entry#* - }"
+
+    log_info "Analyzing $project (API): $description"
+
+    local repo_json
+    if ! repo_json=$(gh api "repos/$slug" 2>/dev/null); then
+      log_warning "GitHub API query failed for $slug; skipping"
+      continue
+    fi
+
+    local stars pushed archived release_line
+    stars=$(jq -r '.stargazers_count // "?"' <<<"$repo_json")
+    pushed=$(jq -r '.pushed_at // "?"' <<<"$repo_json")
+    archived=$(jq -r '.archived // "false"' <<<"$repo_json")
+    release_line=$(gh api "repos/$slug/releases/latest" 2>/dev/null \
+      | jq -r '"\(.tag_name) (\(.published_at[0:10]))"' 2>/dev/null || echo "none")
+
+    local prev_pushed changed="unknown"
+    prev_pushed=$(jq -r --arg p "$project" '.api_projects[$p].last_pushed // ""' "$STATE_FILE" 2>/dev/null)
+    if [[ -n "$prev_pushed" ]]; then
+      if [[ "$prev_pushed" == "$pushed" ]]; then changed="no"; else changed="yes"; fi
+    fi
+
+    local report="$REPORT_DIR/${project}_${CURRENT_MONTH}.md"
+    cat > "$report" << EOF
+# ${description} - Update Report (API-tracked)
+
+**Generated:** $(date +%Y-%m-%d\ %H:%M:%S)
+**Tracking Period:** ${since_date:-Since beginning} to $(date +%Y-%m-%d)
+**Repository:** https://github.com/$slug
+
+| Field | Value |
+|-------|-------|
+| Stars | $stars |
+| Pushed at | $pushed |
+| Latest release | $release_line |
+| Archived upstream | $archived |
+| Changed since last check | $changed |
+
+*API-tracked platform (Tier 2 / docs-backed — no local submodule). Data via \`gh api\`; activity measured by \`pushed_at\`.*
+EOF
+
+    # Update state
+    local temp_file=$(mktemp)
+    jq --arg p "$project" --arg pushed "$pushed" \
+      '.api_projects = ((.api_projects // {}) + {($p): {last_pushed: $pushed}})' \
+      "$STATE_FILE" > "$temp_file" && mv "$temp_file" "$STATE_FILE"
+
+    if [[ "$changed" == "yes" ]]; then
+      log_success "$project: upstream activity detected (pushed_at $prev_pushed -> $pushed)"
+    fi
+  done
+}
+
 # Main execution
 main() {
   log_info "=== Agent Updates Tracker ==="
@@ -699,6 +778,9 @@ main() {
       fi
     fi
   done
+
+  # API-tracked projects (no local submodule)
+  track_api_projects "$check_since"
 
   # Update main tracking date
   local temp_file=$(mktemp)

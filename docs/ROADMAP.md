@@ -25,7 +25,7 @@ The initial phase of AllClaws catalogued 34 platforms (reaching 35 by August 202
 ### 1. Complete Unified Platform Comparison
 
 **Status:** Completed ✅
-**Target:** Complete architecture documentation for all 31 platforms (as reconciled by the Q4 2026 governance review and pi's 2026-12-19 admission; 29 after the Q1 2027 review — OpenFang archived §5.0, ClawTeam demoted; the phase originally spanned the 34–35 platform catalog)
+**Target:** Complete architecture documentation for all 31 platforms (as reconciled by the Q4 2026 governance review and pi's 2026-12-19 admission; 29 after the Q1 2027 review — OpenFang archived §5.0, ClawTeam demoted — then 30 with opencode's same-day off-cycle admission (#32); the phase originally spanned the 34–35 platform catalog)
 
 **Deliverables:**
 - [x] `architecture/platform_comparison.md` — Unified comparison of all 31 platforms
@@ -35,7 +35,7 @@ The initial phase of AllClaws catalogued 34 platforms (reaching 35 by August 202
 
 **Scope:**
 - **Claw Ecosystem (9):** OpenClaw, GoClaw, IronClaw, NanoClaw, Nanobot, ZeroClaw, HiClaw, Hermes-Agent, Claw-AI-Lab
-- **CLI Coding Agents (4):** aider, copilot-cli, codex, pi
+- **CLI Coding Agents (5):** aider, copilot-cli, codex, pi, opencode
 - **Personal AI Harness (1):** openhuman
 - **External Frameworks (15):** SmolAgents, LangGraph, CrewAI, Swarms, OpenAgents, kimi-code, AgentScope, Eliza, Agent Zero, PraisonAI, Rocketride, OpenWorker, Dify, Qwen-Agent, browser-use
 
